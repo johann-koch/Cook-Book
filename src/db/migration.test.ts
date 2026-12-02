@@ -45,7 +45,7 @@ describe('database upgrade to v6', () => {
       category: 'main',
       tags: [],
       cookbookIds: [],
-      ingredients: [{ name: 'Eier, zimmerwarm', amount: 2, unit: 'pc' }, { name: 'Milch/Schlagsahne', amount: 1, unit: 'tbsp' }, { name: 'Salz und Pfeffer' }],
+      ingredients: [{ name: 'Eier, zimmerwarm', amount: 2, unit: 'pc' }, { name: 'Milch/Schlagsahne', amount: 1, unit: 'tbsp' }, { name: 'Salz und Pfeffer' }, { name: 'Puderzucker', amount: 20, unit: 'g' }],
       steps: [{ text: 'x' }],
       createdAt: 1,
     });
@@ -58,6 +58,7 @@ describe('database upgrade to v6', () => {
       { name: 'Milch', amount: 1, unit: 'tbsp', note: 'oder Schlagsahne' },
       { name: 'Salz' },
       { name: 'Pfeffer' },
+      { name: 'Staubzucker', amount: 20, unit: 'g' },
     ]);
   });
 });

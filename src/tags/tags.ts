@@ -1,6 +1,6 @@
 import { db } from '../db/db';
 import { lang } from '../i18n/i18n';
-import { TAG_PRESETS, normalizeTags } from './presets';
+import { TAG_PRESETS, normalizeTag, normalizeTags } from './presets';
 
 export { MAX_TAG_LENGTH, TAG_PRESETS, normalizeTag, normalizeTags } from './presets';
 
@@ -13,11 +13,15 @@ export function sortTags(tags: Iterable<string>, presets: readonly string[] = TA
 }
 
 const META_KEY = 'tags';
+/** Presets the user deleted. */
+const HIDDEN_KEY = 'hiddenTags';
 
-async function storedTags(): Promise<string[]> {
-  const value = (await db.meta.get(META_KEY))?.value;
+async function readList(key: string): Promise<string[]> {
+  const value = (await db.meta.get(key))?.value;
   return Array.isArray(value) ? value.filter((t): t is string => typeof t === 'string') : [];
 }
+const storedTags = () => readList(META_KEY);
+const hiddenTags = () => readList(HIDDEN_KEY);
 
 /**
  * Keeps tags known database-wide, also after the last recipe using them is deleted.
@@ -30,10 +34,42 @@ export async function rememberTags(tags: readonly string[]): Promise<void> {
   if (fresh.length) await db.meta.put({ key: META_KEY, value: [...known, ...fresh] });
 }
 
-/** Every tag of the database: presets, remembered tags and tags of all recipes. */
+/** Every tag of the database: presets (minus deleted ones), remembered tags and tags of all recipes. */
 export async function allTags(): Promise<string[]> {
   const used = (await db.recipes.orderBy('tags').uniqueKeys()) as string[];
-  return sortTags([...TAG_PRESETS[lang], ...(await storedTags()), ...used]);
+  const hidden = await hiddenTags();
+  return sortTags([...TAG_PRESETS[lang].filter((t) => !hidden.includes(t)), ...(await storedTags()), ...used]);
+}
+
+/** How many recipes have each tag; tags without a recipe are missing. */
+export async function tagCounts(): Promise<Map<string, number>> {
+  const counts = new Map<string, number>();
+  await db.recipes.each((r) => r.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+  return counts;
+}
+
+/** Adds a tag to the list without any recipe having it yet; brings back a deleted preset. Returns the tag as stored. */
+export async function addTag(text: string): Promise<string | undefined> {
+  const tag = normalizeTag(text);
+  if (!tag) return undefined;
+  await db.transaction('rw', db.meta, async () => {
+    const hidden = await hiddenTags();
+    if (hidden.includes(tag)) await db.meta.put({ key: HIDDEN_KEY, value: hidden.filter((t) => t !== tag) });
+    const known = await storedTags();
+    if (!TAG_PRESETS[lang].includes(tag) && !known.includes(tag)) await db.meta.put({ key: META_KEY, value: [...known, tag] });
+  });
+  return tag;
+}
+
+/** Removes a tag from the list. Only possible while no recipe has it: returns false otherwise. */
+export async function deleteTag(tag: string): Promise<boolean> {
+  return db.transaction('rw', db.meta, db.recipes, async () => {
+    if ((await db.recipes.where('tags').equals(tag).count()) > 0) return false;
+    await db.meta.put({ key: META_KEY, value: (await storedTags()).filter((t) => t !== tag) });
+    const hidden = await hiddenTags();
+    if (TAG_PRESETS[lang].includes(tag) && !hidden.includes(tag)) await db.meta.put({ key: HIDDEN_KEY, value: [...hidden, tag] });
+    return true;
+  });
 }
 
 /** Tags that at least one recipe has, for filtering. */

@@ -1,4 +1,4 @@
-import Dexie, { type EntityTable } from 'dexie';
+import Dexie, { type EntityTable, type Transaction } from 'dexie';
 
 import { CATEGORIES, MEALS, type Category, type Meal } from '../i18n/labels';
 import type { Lang } from '../i18n/i18n';
@@ -235,13 +235,16 @@ db.version(4)
 db.version(5).stores({ photos: 'recipeId' });
 
 // v6: one product per ingredient in the catalog's spelling, descriptions in the note ("Eier, zimmerwarm" > Ei, zimmerwarm).
-db.version(6).upgrade(async (tx) => {
+// v7: the same again after catalog names changed (Puderzucker > Staubzucker). Rename a product: add a version like this.
+const normalizeAll = async (tx: Transaction) => {
   await tx
     .table('recipes')
     .toCollection()
     .modify((r: Recipe) => {
       if (Array.isArray(r.ingredients)) r.ingredients = normalizeIngredients(r.ingredients);
     });
-});
+};
+db.version(6).upgrade(normalizeAll);
+db.version(7).upgrade(normalizeAll);
 
 export const totalMinutes = (r: Pick<Recipe, 'prepMinutes' | 'cookMinutes'>) => r.prepMinutes + r.cookMinutes;

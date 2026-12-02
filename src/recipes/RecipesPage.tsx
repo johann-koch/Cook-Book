@@ -1,11 +1,12 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useSearchParams } from 'react-router-dom';
-import { Check, Heart, Search, X } from 'lucide-react';
+import { Carrot, Check, Heart, Search, X } from 'lucide-react';
 import { CATEGORIES, CATEGORY_LABEL, db, type Category } from '../db/db';
 import { Empty, Page, RecipeRow } from '../ui/ui';
 import { filterRecipes } from './search';
 import { usedTags } from '../tags/tags';
+import { IngredientFilter } from './IngredientFilter';
 
 export function RecipesPage() {
   const [params, setParams] = useSearchParams();
@@ -14,12 +15,15 @@ export function RecipesPage() {
   // Joined to a string so the memo below only changes when the tags do.
   const tagParam = params.getAll('tag').join('\n');
   const chosen = useMemo(() => (tagParam ? tagParam.split('\n') : []), [tagParam]);
+  const ingredientParam = params.getAll('zutat').join('\n');
+  const ingredients = useMemo(() => (ingredientParam ? ingredientParam.split('\n') : []), [ingredientParam]);
+  const [picking, setPicking] = useState(false);
   const all = useLiveQuery(() => db.recipes.orderBy('title').toArray(), []);
   const tags = useLiveQuery(usedTags, []) ?? [];
   const favorites = params.get('favoriten') === '1';
   const recipes = useMemo(
-    () => filterRecipes(all ?? [], query, category, chosen).filter((r) => !favorites || r.favorite),
-    [all, query, category, chosen, favorites],
+    () => filterRecipes(all ?? [], query, category, chosen, ingredients).filter((r) => !favorites || r.favorite),
+    [all, query, category, chosen, ingredients, favorites],
   );
   // Chosen tags first, so they stay in view in the scrolling row.
   const tagRow = [...chosen, ...tags.filter((t) => !chosen.includes(t))];
@@ -29,6 +33,16 @@ export function RecipesPage() {
         const next = chosen.includes(tag) ? chosen.filter((t) => t !== tag) : [...chosen, tag];
         p.delete('tag');
         next.forEach((t) => p.append('tag', t));
+        return p;
+      },
+      { replace: true },
+    );
+
+  const setIngredients = (next: string[]) =>
+    setParams(
+      (p) => {
+        p.delete('zutat');
+        next.forEach((t) => p.append('zutat', t));
         return p;
       },
       { replace: true },
@@ -69,6 +83,32 @@ export function RecipesPage() {
           </button>
         )}
       </label>
+
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setPicking(true)}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium ${
+            ingredients.length ? 'bg-accent/15 text-text ring-1 ring-accent' : 'bg-surface-2 text-text hover:bg-border'
+          }`}
+        >
+          <Carrot size={18} aria-hidden />
+          {ingredients.length ? `Zutaten (${ingredients.length})` : 'Nach Zutaten suchen'}
+        </button>
+        {ingredients.map((i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`${i} aus der Zutatensuche entfernen`}
+            onClick={() => setIngredients(ingredients.filter((t) => t !== i))}
+            className="inline-flex min-h-11 max-w-full items-center gap-1 rounded-full border border-accent bg-accent/15 px-4 text-sm font-semibold break-words"
+          >
+            {i}
+            <X size={16} aria-hidden className="shrink-0" />
+          </button>
+        ))}
+      </div>
+      {picking && all && <IngredientFilter recipes={all} chosen={ingredients} onChange={setIngredients} onClose={() => setPicking(false)} />}
 
       <div role="group" aria-label="Kategorie" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
         {[undefined, ...CATEGORIES].map((c) => {

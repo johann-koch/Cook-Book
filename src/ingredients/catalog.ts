@@ -7,7 +7,8 @@
  * - options: 120g = weight of one piece / can / pack; tbsp=15 = one recipe unit in buy units;
  *   vorrat = usually at home (listed under "Vorrat prüfen"); teil = part of another product (Eigelb > Ei);
  *   dose=Name = product bought instead when a recipe counts it in cans;
- *   ohne = never on the shopping list (water).
+ *   ohne = never on the shopping list (water);
+ *   art=Gruppe,Gruppe = groups for the ingredient search ("Nudeln" finds Spaghetti and Fleckerl).
  * - aliases: other spellings that mean exactly this product (lower or upper case does not matter).
  * Lines starting with "## " start an aisle; aisles are listed in the order of a typical walk through the shop.
  */
@@ -57,7 +58,7 @@ Rotkraut | g | Rotkohl, Blaukraut
 Brokkoli | g pc=500 | Broccoli
 Blumenkohl | g pc=800 | Karfiol
 Spinat | g | Blattspinat, Babyspinat
-Champignons | g | Champignon, Pilze, gemischte Pilze
+Champignons | g art=Pilze | Champignon, Pilze, gemischte Pilze
 Zuckerschoten | g |
 grüne Bohnen | g | Fisolen
 Mais | g dose=Dosenmais |
@@ -101,44 +102,44 @@ Butter | g tbsp=15 tsp=5 | Teebutter
 Butterschmalz | g tbsp=12 tsp=4 |
 Topfen | g tbsp=15 tub=250 | Quark, Magerquark
 Mascarpone | g tub=250 |
-Mozzarella | g pc=125 |
-Feta | g pc=200 | Schafskäse
-Parmesan | g tbsp=5 | Parmigiano, Parmigiano Reggiano
-Pecorino | g tbsp=5 | Pecorino Romano
-Bergkäse | g slice=25 | Emmentaler, Gouda, Reibkäse
-Kochschinken | g slice=25 | Schinken
-Speck | g | durchwachsener Speck, Frühstücksspeck, Bauchspeck
-Guanciale | g |
-Frankfurter | pc | Frankfurter Würstel, Wiener Würstchen, Wiener, Würstel
+Mozzarella | g pc=125 art=Käse |
+Feta | g pc=200 art=Käse | Schafskäse
+Parmesan | g tbsp=5 art=Käse | Parmigiano, Parmigiano Reggiano
+Pecorino | g tbsp=5 art=Käse | Pecorino Romano
+Bergkäse | g slice=25 art=Käse | Emmentaler, Gouda, Reibkäse
+Kochschinken | g slice=25 art=Schweinefleisch | Schinken
+Speck | g art=Schweinefleisch | durchwachsener Speck, Frühstücksspeck, Bauchspeck
+Guanciale | g art=Schweinefleisch |
+Frankfurter | pc art=Schweinefleisch | Frankfurter Würstel, Wiener Würstchen, Wiener, Würstel
 Hefe | pack | frische Hefe, Germ, Trockenhefe
 ## meat
-Hackfleisch | g | Hackfleisch gemischt, Faschiertes, gemischtes Hackfleisch
-Rinderhack | g | Rinderfaschiertes
-Hähnchenbrust | g pc=180 | Hühnerbrust, Hühnerbrustfilet, Hähnchenbrustfilet
-Hähnchenschenkel | g pc=250 | Hühnerkeulen
-Schweinefilet | g | Schweinslungenbraten
-Schweineschnitzel | pc 120g |
-Kalbsschnitzel | pc 120g |
-Rindfleisch | g | Rindergulasch, Gulaschfleisch, Wadschinken
-Beiried | pc 250g | Rumpsteak, Entrecote
-Lachsfilet; Lachsfilets | pc 150g | Lachs, Lachsfilets mit Haut
+Hackfleisch | g art=Schweinefleisch,Rindfleisch | Hackfleisch gemischt, Faschiertes, gemischtes Hackfleisch
+Rinderhack | g art=Rindfleisch | Rinderfaschiertes
+Hähnchenbrust | g pc=180 art=Huhn | Hühnerbrust, Hühnerbrustfilet, Hähnchenbrustfilet
+Hähnchenschenkel | g pc=250 art=Huhn | Hühnerkeulen
+Schweinefilet | g art=Schweinefleisch | Schweinslungenbraten
+Schweineschnitzel | pc 120g art=Schweinefleisch |
+Kalbsschnitzel | pc 120g art=Kalbfleisch |
+Rindfleisch | g art=Rindfleisch | Rindergulasch, Gulaschfleisch, Wadschinken
+Beiried | pc 250g art=Rindfleisch | Rumpsteak, Entrecote
+Lachsfilet; Lachsfilets | pc 150g art=Fisch | Lachs, Lachsfilets mit Haut
 ## dry
-Spaghetti | g |
-Nudeln | g | Pasta, Penne, Fusilli
-Fleckerl | g |
-Suppennudeln | g | kleine Suppennudeln, Fadennudeln
-Reis | g | Langkornreis, Basmatireis
-Jasminreis | g |
-Risottoreis | g | Arborio, Carnaroli
+Spaghetti | g art=Nudeln |
+Nudeln | g art=Nudeln | Pasta, Penne, Fusilli
+Fleckerl | g art=Nudeln |
+Suppennudeln | g art=Nudeln | kleine Suppennudeln, Fadennudeln
+Reis | g art=Reis | Langkornreis, Basmatireis
+Jasminreis | g art=Reis |
+Risottoreis | g art=Reis | Arborio, Carnaroli
 Haferflocken | g tbsp=8 | zarte Haferflocken, kernige Haferflocken
 Weizengrieß | g tbsp=12 | Grieß
-rote Linsen | g |
-Tellerlinsen | g | braune Linsen, Linsen
+rote Linsen | g art=Hülsenfrüchte |
+Tellerlinsen | g art=Hülsenfrüchte | braune Linsen, Linsen
 Couscous | g |
 ## cans
-Kichererbsen | can 240g | Kichererbsen (Dose)
-weiße Bohnen | can 240g | weiße Bohnen (Dose), Cannellini-Bohnen
-Kidneybohnen | can 240g |
+Kichererbsen | can 240g art=Hülsenfrüchte | Kichererbsen (Dose)
+weiße Bohnen | can 240g art=Hülsenfrüchte | weiße Bohnen (Dose), Cannellini-Bohnen
+Kidneybohnen | can 240g art=Hülsenfrüchte |
 gehackte Tomaten | can 400g | Dosentomaten, stückige Tomaten, passierte Tomaten, Tomaten aus der Dose, Pizzatomaten
 Dosenmais | can 285g | Mais (Dose)
 Tomatenmark | g tbsp=15 tsp=5 tub=70 | Tomatenpüree
@@ -169,7 +170,7 @@ Galgant | g |
 Mehl | g tbsp=10 tsp=3 cup=125 | Weizenmehl, glattes Mehl, Weizenmehl (Type 405), Mehl (Type 405), Mehl Type 405
 Zucker | g tbsp=12 tsp=4 pinch=0 | weißer Zucker, Kristallzucker
 brauner Zucker | g tbsp=12 tsp=4 | Rohrzucker
-Puderzucker | g tbsp=8 tsp=3 | Staubzucker
+Staubzucker | g tbsp=8 tsp=3 | Puderzucker
 Vanillezucker | pack |
 Vanilleextrakt | ml tsp=5 | Vanilleessenz
 Backpulver | pack tsp=0.3 |

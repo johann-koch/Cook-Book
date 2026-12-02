@@ -6,6 +6,7 @@ import { db } from '../db/db';
 import { seedIfEmpty } from '../db/seed';
 import { importPrompt } from './prompt';
 import { knownIngredientNames } from '../ingredients/known';
+import { allTags } from '../tags/tags';
 
 const answer = `Klar, hier ist das Rezept:
 \`\`\`json
@@ -24,7 +25,7 @@ describe('ImportPage', () => {
     // The prompt lists the ingredient names of the recipes on this device once they are loaded.
     await waitFor(() => expect(document.querySelector('pre')?.textContent).toContain('Parmesanrinde'));
     await user.click(await screen.findByRole('button', { name: 'Prompt kopieren' }));
-    const prompt = importPrompt(await knownIngredientNames());
+    const prompt = importPrompt(await knownIngredientNames(), await allTags());
     expect(writeText).toHaveBeenCalledWith(prompt);
     // The names the app already uses are in the prompt, so new recipes use the same ones.
     expect(prompt).toContain('Ei, Eigelb, Eiweiß');

@@ -17,6 +17,8 @@
 - Seed-Version 4: Kochbuch "Wie bei Oma" mit 15 österreichischen Rezepten (jetzt 7 Kochbücher, 42 Rezepte). Bücher tragen `since` in `src/db/seed/de.json`; ab installierter Version 3 kommen nur neuere Bücher dazu, gelöschte Startkochbücher bleiben gelöscht. Neue Startrezepte: Buch mit `since: <neue Version>` anhängen und `SEED_VERSION` erhöhen.
 - Rezeptfotos fertig (DB v5): Foto im Rezept (groß, ohne Foto farbiger Platzhalter mit Anfangsbuchstabe und "Foto hinzufügen"), im Editor und als Kachel in Listen (statt Buchstabe, jetzt größer). Fotos werden im Browser verkleinert: groß max. 1280 px, Ziel <= 250 KB, WebP (sonst JPEG), dazu 320-px-Quadrat für Listen; ein 12-MP-Kamerafoto braucht ca. 64 KB. Datenseite zeigt Anzahl und Größe. Sicherung und geteiltes Rezept/Kochbuch/Wochenplan enthalten Fotos als Data-URL, Einkaufsliste nicht.
 - Einheitliche Zutaten fertig (DB v6): Zutatenkatalog `src/ingredients/catalog.ts` (ein Name pro Produkt, Supermarkt-Gang, Einkaufseinheit, Umrechnungen wie EL zu ml, Stück zu g, g zu Dosen; Eigelb/Eiweiß zählen als Ei, pro Rezept nur einmal; Wasser nie auf der Liste; Gewürze ohne Grammangabe). Rezepte behalten Kocheinheiten, nur die Einkaufsliste rechnet um und rundet auf ganze Stück/Dosen, 5 g/10 g. Namen werden beim Import und per Migration vereinheitlicht ("Eier, zimmerwarm" > Ei + Hinweis, "Milch/Sahne" > Milch + "oder Schlagsahne", "Salz und Pfeffer" ohne Menge > zwei Zeilen); Anzeige mit Mehrzahl ("3 Stk Eier"). Die Prompt nennt Regeln und alle bekannten Namen (Katalog + unbekannte aus eigenen Rezepten, `knownIngredientNames`), der Editor schlägt dieselben Namen vor. Einkaufsliste nach Gängen gruppiert, eigene Einträge werden einsortiert. Neues Produkt: eine Zeile im Katalog.
+- Zutatensuche fertig: in der Rezeptliste "Nach Zutaten suchen" (Dialog `src/recipes/IngredientFilter.tsx`, URL-Parameter `zutat`, mehrfach). Alle gewählten Zutaten müssen vorkommen; wählbar sind Produkte und Gruppen aus dem Katalog (`art=`, z. B. Nudeln, Schweinefleisch, Käse), Eigelb zählt als Ei. Angeboten wird nur, was zusammen mit der bisherigen Auswahl vorkommt, mit Anzahl der Rezepte.
+- Stichworte verwalten fertig: im Editor "Stichworte bearbeiten": neue hinzufügen (ohne Rezept, `addTag`), löschen nur ohne Rezept (`deleteTag`; gelöschte Vorgaben in `meta.hiddenTags`). Die Prompt nimmt die Stichwortliste des Geräts. Katalogname "Staubzucker" (DB v7 wendet die Vereinheitlichung erneut an).
 - Danach Phase 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
@@ -44,7 +46,7 @@
 - `src/pwa/` – Service-Worker-Registrierung, Update-Hinweis
 - Tests neben dem Code (`*.test.ts(x)`), Setup `src/test/setup.ts`; Browsertest `tests/e2e/run.mjs`
 
-## Datenmodell (Dexie `cookbook-db`, Version 6)
+## Datenmodell (Dexie `cookbook-db`, Version 7)
 - `cookbooks`: Titel, Autor, Farbe
 - `recipes`: `cookbookIds[]` (Multi-Index; leer = in keinem Kochbuch, wie ein Song ohne Album in der Sammlung), `favorite?`, Kategorie (feste Liste `CATEGORIES`), Portionen, Zeiten, Schwierigkeit 1–3, Tags, `ingredients[]` {name, amount?, unit?, note?, group?}, `steps[]` {text, minutes?, tip?, technique?, mistake?, speed?, check?}, `trainer?` {targetMinutes?, skills, miseEnPlace, workflow, progression}, `nutrition?` {kcal, protein, carbs, fat, fiber?, sugar?, salt?, note?} pro Portion (ohne Index, daher keine neue DB-Version), `language?`. Kategorie als Id (`main`), Einheit als Code (`tbsp`), Anzeige über `labels.ts`
 - `plans`: Name, Kochtage (`days`: Wochentage 0 = Montag, z. B. [0, 1, 4]), Mahlzeiten, Personen (Standard-Portionen)
@@ -53,6 +55,7 @@
 - `sessions`: Kochtrainer-Durchläufe (Gesamtzeit, Zeit je Schritt, Notiz; Sterne-Bewertung nur noch in alten Einträgen)
 - `photos` (Schlüssel `recipeId`): `type`, `full`, `thumb` als ArrayBuffer (nicht Blob: Safari/Tests). `recipe.photo` ist nur ein Zeitstempel, damit Listen ohne Bilddaten wissen, ob es ein Foto gibt, und neu laden, wenn es sich ändert. Rezept/Kochbuch löschen löscht die Fotos mit.
 - `meta`: z. B. `seedVersion`
+- Version 7 wiederholt das nach Umbenennungen im Katalog (Puderzucker > Staubzucker). Wird ein Produkt umbenannt: neue Version mit `normalizeAll`.
 - Version 6 vereinheitlicht die Zutatennamen aller Rezepte (`normalizeIngredients`). Haken der Einkaufsliste hängen am Produktnamen.
 - Version 5 legt `photos` an.
 - Version 4 wandelt `cookbookId` in `cookbookIds` um. Kochbuch löschen "mit Rezepten" löscht nur Rezepte, die in keinem anderen Kochbuch stehen. Dateien tragen `cookbookRefs` (alte Dateien `cookbookRef`); ein bekanntes Rezept tritt beim Import den Kochbüchern der Datei bei.

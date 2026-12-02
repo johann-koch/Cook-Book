@@ -288,6 +288,22 @@ for (const vp of VIEWPORTS) {
   await noOverflow('recipes by tag');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipes-tag.png` });
 
+  // Ingredient search: choose a group and a product, see the matching recipes.
+  await page.goto(`${base}#/rezepte`, { waitUntil: 'networkidle0' });
+  await page.locator('button ::-p-text(Nach Zutaten suchen)').click();
+  await page.waitForSelector('[role=dialog] [aria-label=Gruppen]');
+  await page.locator('[role=dialog] [aria-label=Gruppen] button ::-p-text(Nudeln)').click();
+  await page.locator('[role=dialog] button ::-p-text(Pecorino)').click();
+  await noOverflow('ingredient search');
+  const smallIng = await smallTargets();
+  check('ingredient search touch targets >= 44px', smallIng.length === 0, smallIng.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-ingredients.png` });
+  await page.locator('[role=dialog] button ::-p-text(anzeigen)').click();
+  await page.waitForFunction(() => !document.querySelector('[role=dialog]') && document.body.innerText.includes('Spaghetti Carbonara'));
+  check('ingredient search filters recipes', !(await page.evaluate(() => document.body.innerText.includes('Hummus'))));
+  await noOverflow('recipes by ingredient');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipes-ingredients.png` });
+
   // Import: paste an AI answer, check the preview, save, then open the editor.
   await page.goto(`${base}#/neu`, { waitUntil: 'networkidle0' });
   await page.waitForSelector('textarea');
@@ -311,6 +327,12 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor-nutrition.png` });
   await page.evaluate(() => document.getElementById('tags-label')?.scrollIntoView({ block: 'center' }));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor-tags.png` });
+  await page.locator('button ::-p-text(Stichworte bearbeiten)').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Löschen geht'));
+  await page.evaluate(() => document.getElementById('tags-label')?.scrollIntoView({ block: 'start' }));
+  await noOverflow('editing tags');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor-tags-edit.png` });
+  await page.locator('button ::-p-text(Fertig)').click();
   await page.evaluate(() => [...document.querySelectorAll('h2')].find((h) => h.textContent === 'Zutaten')?.scrollIntoView());
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor.png` });
   await page.goto(base, { waitUntil: 'networkidle0' });

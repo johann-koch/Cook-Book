@@ -12,6 +12,7 @@ import { Page } from '../ui/ui';
 import { parseImport, type RecipeData } from './parse';
 import { importPrompt } from './prompt';
 import { knownIngredientNames } from '../ingredients/known';
+import { allTags } from '../tags/tags';
 import { NutritionCard } from '../nutrition/NutritionCard';
 
 export function ImportPage() {
@@ -19,7 +20,8 @@ export function ImportPage() {
   const [params] = useSearchParams();
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null);
   const names = useLiveQuery(knownIngredientNames, []);
-  const prompt = useMemo(() => importPrompt(names), [names]);
+  const tags = useLiveQuery(allTags, []);
+  const prompt = useMemo(() => importPrompt(names, tags), [names, tags]);
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
   const firstBookId = useLiveQuery(async () => (await db.cookbooks.orderBy('createdAt').first())?.id ?? 'new', []);

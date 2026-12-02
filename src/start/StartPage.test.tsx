@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { DAY_LONG, db } from '../db/db';
@@ -64,7 +64,7 @@ describe('StartPage', () => {
     render(<App />);
     const heart = await screen.findByRole('button', { name: 'Favorit' });
     await user.click(heart);
-    expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await waitFor(() => expect(heart).toHaveAttribute('aria-pressed', 'true'));
 
     window.location.hash = `#/kochbuch/${italian.id}`;
     await user.click(await screen.findByRole('button', { name: 'Auf Startseite anpinnen' }));

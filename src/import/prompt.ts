@@ -85,7 +85,7 @@ const EXAMPLE_EN = {
 /** Catalog names, for when there is no database (tests, first start). */
 const CATALOG_NAMES = PRODUCTS.filter((p) => !p.skip).map((p) => p.name);
 
-const de = (names: readonly string[]) => `Du wandelst Rezepte in ein festes JSON-Format für eine Kochbuch-App um. Die App hat einen Kochmodus für Anfänger und einen Kochtrainer, der Fortgeschrittene besser und schneller macht.
+const de = (names: readonly string[], tags: readonly string[]) => `Du wandelst Rezepte in ein festes JSON-Format für eine Kochbuch-App um. Die App hat einen Kochmodus für Anfänger und einen Kochtrainer, der Fortgeschrittene besser und schneller macht.
 
 AUFGABE
 Lies das Rezept (oder die Rezepte) am Ende dieser Nachricht und gib es als JSON zurück.
@@ -104,7 +104,7 @@ FELDER
 - prep_minutes: aktive Arbeitszeit in Minuten (Zahl).
 - cook_minutes: Koch-, Back-, Ruhe- und Wartezeit in Minuten (Zahl, 0 wenn keine).
 - difficulty: 1 = einfach, 2 = mittel, 3 = anspruchsvoll.
-- tags: 2 bis 6 kurze Stichworte in Kleinbuchstaben. Nimm zuerst alle passenden aus dieser Liste (genau so geschrieben): ${TAG_PRESETS.de.join(', ')}. Ergänze bei Bedarf eigene, z. B. Küche (italienisch) oder Hauptzutat (pilze).
+- tags: 2 bis 6 kurze Stichworte in Kleinbuchstaben. Nimm zuerst alle passenden aus dieser Liste (genau so geschrieben): ${tags.join(', ')}. Ergänze bei Bedarf eigene, z. B. Küche (italienisch) oder Hauptzutat (pilze).
 - source: Buchtitel und Seite, falls im Text genannt, sonst weglassen.
 - ingredients: Liste. Jede Zutat: amount (Zahl mit Punkt als Dezimaltrenner, z. B. 0.5; weglassen bei 'nach Geschmack'), unit (eine von: ${unitList('de')}; weglassen wenn keine), name (genau eine Zutat, siehe ZUTATEN), note (optional, z. B. 'fein gewürfelt'), group (optional, nur wenn das Rezept Zutaten in Abschnitte teilt, z. B. 'Für die Soße').
 - steps: Liste in der richtigen Reihenfolge. Jeder Schritt:
@@ -201,11 +201,11 @@ RECIPE TEXT
 `;
 
 /** The prompt for a language; `names` are the ingredient names the app already uses (German only, see knownIngredientNames). */
-export function buildPrompt(language: Lang, names: readonly string[] = CATALOG_NAMES): string {
-  return language === 'de' ? de(names) : en;
+export function buildPrompt(language: Lang, names: readonly string[] = CATALOG_NAMES, tags: readonly string[] = TAG_PRESETS[language]): string {
+  return language === 'de' ? de(names, tags) : en;
 }
 
 export const PROMPTS: Record<Lang, string> = { de: buildPrompt('de'), en: buildPrompt('en') };
 
-/** The prompt shown in the app, in the app language, with the given ingredient names. */
-export const importPrompt = (names?: readonly string[]) => buildPrompt(appLang, names);
+/** The prompt shown in the app, in the app language, with the ingredient names and tags of this device. */
+export const importPrompt = (names?: readonly string[], tags?: readonly string[]) => buildPrompt(appLang, names, tags);

@@ -19,6 +19,8 @@ export interface Product {
   /** Product bought instead when a recipe counts it in cans (fresh tomatoes > canned tomatoes). */
   canned?: string;
   aliases: string[];
+  /** Groups for the ingredient search ("Nudeln", "Schweinefleisch"). */
+  groups: string[];
 }
 
 const lower = (s: string) => s.toLocaleLowerCase('de-DE').replace(/\s+/g, ' ').trim();
@@ -38,10 +40,11 @@ function parseCatalog(text: string): Product[] {
     // "dose=" is always last and may contain spaces ("dose=gehackte Tomaten").
     const [head = '', canned] = spec.split(/\s*dose=/);
     const [buy = 'g', ...options] = head.split(/\s+/);
-    const product: Product = { name, plural, aisle, buy, per: {}, pantry: false, skip: false, aliases: aliases ? aliases.split(',').map((a) => a.trim()) : [] };
+    const product: Product = { name, plural, aisle, buy, per: {}, pantry: false, skip: false, groups: [], aliases: aliases ? aliases.split(',').map((a) => a.trim()) : [] };
     for (const o of options) {
       if (o === 'vorrat') product.pantry = true;
       else if (o === 'ohne') product.skip = true;
+      else if (o.startsWith('art=')) product.groups = o.slice(4).split(',');
       else if (o.startsWith('teil=')) product.partOf = o.slice(5);
       else if (/^\d+(\.\d+)?g$/.test(o)) product.size = Number(o.slice(0, -1));
       else if (o.includes('=')) {
@@ -169,6 +172,29 @@ function strip(ing: Ingredient): Omit<Ingredient, 'name'> {
 }
 
 export const normalizeIngredients = (list: Ingredient[]): Ingredient[] => list.flatMap(normalizeIngredient);
+
+/** Groups of the catalog, for the ingredient search. */
+export const GROUPS = [...new Set(PRODUCTS.flatMap((p) => p.groups))];
+
+/**
+ * What an ingredient list can be searched by: products ("Ei" also for Eigelb), their groups ("Nudeln"),
+ * and the plain name of unknown ingredients. Water and the like are left out.
+ */
+export function ingredientTerms(ingredients: readonly Pick<Ingredient, 'name'>[]): Set<string> {
+  const terms = new Set<string>();
+  for (const ing of ingredients) {
+    const p = findProduct(ing.name);
+    if (p?.skip) continue;
+    if (!p) {
+      const name = ing.name.replace(/\([^)]*\)/g, ' ').split(',')[0]!.replace(/\s+/g, ' ').trim();
+      if (name) terms.add(name);
+      continue;
+    }
+    terms.add(p.partOf ?? p.name);
+    for (const g of p.groups) terms.add(g);
+  }
+  return terms;
+}
 
 const MASS: Record<string, number> = { mg: 0.001, g: 1, kg: 1000 };
 const VOLUME: Record<string, number> = { ml: 1, cl: 10, dl: 100, l: 1000 };
