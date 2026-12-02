@@ -3,7 +3,7 @@ import { Share2 } from 'lucide-react';
 import type { SharePackage } from './package';
 import { sendPackage } from './send';
 
-const DOWNLOADED = 'Datei gespeichert (meist im Ordner Downloads). Du kannst sie jetzt per Mail, Messenger oder Bluetooth verschicken.';
+const DOWNLOADED = 'Datei gespeichert (meist im Ordner Downloads). Du kannst sie jetzt teilen.';
 
 /** Exports on tap (the share sheet must open in direct response to it) and reports what happened. */
 export function ShareButton({ load, label = 'Teilen', className }: { load: () => Promise<SharePackage>; label?: string; className?: string }) {

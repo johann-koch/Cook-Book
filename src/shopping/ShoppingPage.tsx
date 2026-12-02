@@ -111,7 +111,7 @@ export function ShoppingPage() {
             </button>
             <ShareButton
               load={() => exportPlan(plan.id, 'shopping')}
-              label="Als Datei"
+              label="Teilen"
               className="flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 font-medium hover:bg-border disabled:opacity-50"
             />
           </div>
