@@ -1,0 +1,155 @@
+import { useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Link, useParams } from 'react-router-dom';
+import { ChefHat, Clock, Gauge, Lightbulb, Minus, Plus } from 'lucide-react';
+import { DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
+import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
+import { formatMinutes, formatQuantity, groupIngredients } from './format';
+
+export function RecipePage() {
+  const id = Number(useParams().id);
+  const recipe = useLiveQuery(async () => (await db.recipes.get(id)) ?? null, [id]);
+
+  if (recipe === undefined) return null;
+  if (recipe === null) {
+    return (
+      <Page>
+        <BackButton />
+        <Empty>Rezept nicht gefunden.</Empty>
+      </Page>
+    );
+  }
+  return <RecipeView key={recipe.id} recipe={recipe} />;
+}
+
+function RecipeView({ recipe }: { recipe: Recipe }) {
+  const [servings, setServings] = useState(recipe.servings);
+  const factor = servings / recipe.servings;
+
+  return (
+    <Page wide>
+      <BackButton fallback="/rezepte" />
+      <header className="mt-2 mb-6">
+        <p className="text-sm font-medium" style={{ color: categoryColor(recipe.category) }}>
+          {recipe.category}
+        </p>
+        <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{recipe.title}</h1>
+        {recipe.description && <p className="mt-2 max-w-2xl text-muted">{recipe.description}</p>}
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <li className="flex items-center gap-2">
+            <Clock size={18} aria-hidden className="text-muted" />
+            {formatMinutes(recipe.prepMinutes + recipe.cookMinutes)}
+            {recipe.cookMinutes > 0 && (
+              <span className="text-muted">
+                ({formatMinutes(recipe.prepMinutes)} Vorbereitung)
+              </span>
+            )}
+          </li>
+          <li className="flex items-center gap-2">
+            <Gauge size={18} aria-hidden className="text-muted" />
+            {DIFFICULTY_LABEL[recipe.difficulty]}
+          </li>
+        </ul>
+        <Link
+          to={`/rezept/${recipe.id}/kochen?portionen=${servings}`}
+          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:brightness-110"
+        >
+          <ChefHat size={20} aria-hidden />
+          Kochmodus starten
+        </Link>
+      </header>
+
+      <div className="grid gap-8 md:grid-cols-[minmax(15rem,19rem)_1fr] lg:gap-12">
+        <aside className="md:sticky md:top-4 md:self-start">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold">Zutaten</h2>
+            <ServingsStepper value={servings} onChange={setServings} />
+          </div>
+          <Ingredients recipe={recipe} factor={factor} />
+        </aside>
+
+        <section aria-labelledby="h-steps">
+          <h2 id="h-steps" className="mb-3 text-xl font-semibold">
+            Zubereitung
+          </h2>
+          <ol className="flex flex-col gap-5">
+            {recipe.steps.map((step, i) => (
+              <li key={i} className="flex gap-4">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-2 font-semibold">{i + 1}</span>
+                <div className="min-w-0 flex-1 pt-1.5">
+                  <p className="leading-relaxed">{step.text}</p>
+                  {step.minutes ? <p className="mt-1 text-sm text-muted">ca. {formatMinutes(step.minutes)}</p> : null}
+                  {step.tip && <Tip text={step.tip} />}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </Page>
+  );
+}
+
+export function ServingsStepper({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  return (
+    <div className="flex items-center rounded-full bg-surface-2" role="group" aria-label="Portionen">
+      <button
+        type="button"
+        aria-label="Weniger Portionen"
+        disabled={value <= 1}
+        onClick={() => onChange(value - 1)}
+        className="grid size-11 place-items-center rounded-full disabled:opacity-30"
+      >
+        <Minus size={18} aria-hidden />
+      </button>
+      <span className="min-w-[5.5rem] text-center text-sm tabular-nums" aria-live="polite">
+        {value} {value === 1 ? 'Portion' : 'Portionen'}
+      </span>
+      <button
+        type="button"
+        aria-label="Mehr Portionen"
+        disabled={value >= 50}
+        onClick={() => onChange(value + 1)}
+        className="grid size-11 place-items-center rounded-full disabled:opacity-30"
+      >
+        <Plus size={18} aria-hidden />
+      </button>
+    </div>
+  );
+}
+
+export function Ingredients({ recipe, factor }: { recipe: Recipe; factor: number }) {
+  return (
+    <div className="flex flex-col gap-4">
+      {groupIngredients(recipe.ingredients).map(({ group, items }) => (
+        <div key={group ?? ''}>
+          {group && <h3 className="mb-1 text-sm font-semibold text-muted">{group}</h3>}
+          <ul className="divide-y divide-border">
+            {items.map((ing, i) => (
+              <li key={i} className="grid grid-cols-[5.5rem_1fr] gap-3 py-2.5">
+                <span className="text-right font-medium tabular-nums">{formatQuantity(ing, factor)}</span>
+                <span>
+                  {ing.name}
+                  {ing.note && <span className="text-muted">, {ing.note}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Tip({ text }: { text: string }) {
+  return (
+    <details className="group mt-2">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full text-sm font-medium text-accent">
+        <Lightbulb size={16} aria-hidden />
+        <span className="group-open:hidden">Tipp anzeigen</span>
+        <span className="hidden group-open:inline">Tipp</span>
+      </summary>
+      <p className="rounded-xl bg-surface p-3 text-sm leading-relaxed">{text}</p>
+    </details>
+  );
+}

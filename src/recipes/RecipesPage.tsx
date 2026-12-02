@@ -1,0 +1,75 @@
+import { useMemo } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useSearchParams } from 'react-router-dom';
+import { Search, X } from 'lucide-react';
+import { CATEGORIES, db, type Category } from '../db/db';
+import { Empty, Page, RecipeRow } from '../ui/ui';
+import { filterRecipes } from './search';
+
+export function RecipesPage() {
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const category = (params.get('kategorie') as Category | null) ?? undefined;
+  const all = useLiveQuery(() => db.recipes.orderBy('title').toArray(), []);
+  const recipes = useMemo(() => filterRecipes(all ?? [], query, category), [all, query, category]);
+
+  const update = (key: string, value?: string) =>
+    setParams(
+      (p) => {
+        if (value) p.set(key, value);
+        else p.delete(key);
+        return p;
+      },
+      { replace: true },
+    );
+
+  return (
+    <Page>
+      <h1 className="mb-4 text-3xl font-bold tracking-tight">Rezepte</h1>
+
+      <label className="relative mb-3 block">
+        <span className="sr-only">Rezepte durchsuchen</span>
+        <Search size={20} aria-hidden className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => update('q', e.target.value)}
+          placeholder="Titel, Zutat oder Stichwort"
+          className="min-h-12 w-full rounded-full border border-border bg-surface pr-12 pl-12 text-base outline-none focus:border-accent"
+        />
+        {query && (
+          <button
+            type="button"
+            aria-label="Suche leeren"
+            onClick={() => update('q')}
+            className="absolute top-1/2 right-1 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-text"
+          >
+            <X size={18} aria-hidden />
+          </button>
+        )}
+      </label>
+
+      <div role="group" aria-label="Kategorie" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {[undefined, ...CATEGORIES].map((c) => {
+          const active = c === category;
+          return (
+            <button
+              key={c ?? 'alle'}
+              type="button"
+              aria-pressed={active}
+              onClick={() => update('kategorie', c)}
+              className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-medium ${
+                active ? 'bg-accent text-accent-contrast' : 'bg-surface-2 text-text hover:bg-border'
+              }`}
+            >
+              {c ?? 'Alle'}
+            </button>
+          );
+        })}
+      </div>
+
+      {all && recipes.length === 0 && <Empty>Keine passenden Rezepte.</Empty>}
+      <ul className="grid gap-1 lg:grid-cols-2">{recipes.map((r) => <RecipeRow key={r.id} recipe={r} />)}</ul>
+    </Page>
+  );
+}
