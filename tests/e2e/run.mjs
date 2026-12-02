@@ -83,8 +83,8 @@ for (const vp of VIEWPORTS) {
         .map((el) => el.textContent.trim().slice(0, 20) || el.getAttribute('aria-label')),
     );
 
-  // Start page (empty: no plan, favorites or pins yet), then the library.
-  await page.waitForFunction(() => document.body.innerText.includes('Favoriten'));
+  // Start page (empty: no plan or pins yet), then the library.
+  await page.waitForFunction(() => document.body.innerText.includes('Angepinnte Kochbücher'));
   await noOverflow('start');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-start-empty.png` });
   await page.goto(`${base}#/bibliothek`, { waitUntil: 'networkidle0' });
@@ -279,7 +279,7 @@ for (const vp of VIEWPORTS) {
 
   // Start page with plan, favorite and pinned cookbook from the steps above.
   await page.goto(base, { waitUntil: 'networkidle0' });
-  await page.waitForFunction(() => document.body.innerText.includes('Kürbissuppe') && document.body.innerText.includes('Gemüseküche'));
+  await page.waitForFunction(() => document.body.innerText.includes('Angepinnte Kochbücher') && document.body.innerText.includes('Gemüseküche'));
   await noOverflow('start filled');
   const smallStart = await smallTargets();
   check('start touch targets >= 44px', smallStart.length === 0, smallStart.join(', '));
@@ -329,7 +329,7 @@ for (const vp of VIEWPORTS) {
   await page.reload({ waitUntil: 'networkidle0' });
   check('warm theme applied', await page.evaluate(() => document.documentElement.dataset.theme === 'warm'));
   for (const [name, hash, text] of [
-    ['start', '', 'Favoriten'],
+    ['start', '', 'Angepinnte Kochbücher'],
     ['library', 'bibliothek', 'Kochbücher'],
     ['recipes', 'rezepte', 'Rezepte'],
     ['plans', 'plaene', 'Wochenpl'],

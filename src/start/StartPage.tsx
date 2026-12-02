@@ -1,22 +1,20 @@
 import type { ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
-import { CalendarDays, ChefHat, ChevronRight, Heart, Pin, PlusCircle, Settings, ShoppingCart } from 'lucide-react';
+import { CalendarDays, ChefHat, ChevronRight, Pin, PlusCircle, Settings, ShoppingCart } from 'lucide-react';
 import { DAY_LONG, MEAL_LABEL, MEALS, db, type PlanEntry, type Recipe, type WeekPlan } from '../db/db';
 import { CookbookTile, TILE_GRID } from '../library/CookbookTile';
 import { currentPlan, upcomingDays, weekday } from '../plans/current';
 import { NewPlanButton } from '../plans/PlansPage';
 import { InstallHint } from '../pwa/InstallHint';
-import { Empty, Page, RecipeRow } from '../ui/ui';
+import { Empty, Page } from '../ui/ui';
 
-const MAX_FAVORITES = 6;
 /** Days shown after today; the full week is one tap away. */
 const NEXT_DAYS = 3;
 
 export function StartPage() {
   const plans = useLiveQuery(() => db.plans.toArray(), []);
   const plan = plans && currentPlan(plans);
-  const favorites = useLiveQuery(async () => (await db.recipes.filter((r) => !!r.favorite).toArray()).sort((a, b) => a.title.localeCompare(b.title, 'de')), []);
   const pinned = useLiveQuery(async () => {
     const books = (await db.cookbooks.filter((b) => !!b.pinned).toArray()).sort((a, b) => a.title.localeCompare(b.title, 'de'));
     const counts = await Promise.all(books.map((b) => db.recipes.where('cookbookIds').equals(b.id).count()));
@@ -55,18 +53,6 @@ export function StartPage() {
           </>
         )}
         {plan && <WeekOverview plan={plan} today={weekday(today)} otherPlans={plans!.length > 1} />}
-      </section>
-
-      <section aria-labelledby="h-favorites" className="mb-10">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="h-favorites" className="flex items-center gap-2 text-xl font-semibold">
-            <Heart size={20} aria-hidden className="text-accent" />
-            Favoriten
-          </h2>
-          {favorites && favorites.length > MAX_FAVORITES && <MoreLink to="/favoriten">Alle {favorites.length}</MoreLink>}
-        </div>
-        {favorites?.length === 0 && <Empty>Noch keine Favoriten. Im Rezept auf das Herz tippen.</Empty>}
-        <ul className="grid gap-1 lg:grid-cols-2">{favorites?.slice(0, MAX_FAVORITES).map((r) => <RecipeRow key={r.id} recipe={r} />)}</ul>
       </section>
 
       <section aria-labelledby="h-pinned">

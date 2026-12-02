@@ -55,7 +55,7 @@ describe('StartPage', () => {
     expect(await screen.findByText('Heute ist kein Kochtag in diesem Plan.')).toBeInTheDocument();
   });
 
-  it('collects favorites and pinned cookbooks marked elsewhere in the app', async () => {
+  it('shows pinned cookbooks but no favorites', async () => {
     await seedIfEmpty();
     const hummus = await byTitle('Hummus');
     const italian = await book('Italienisch');
@@ -71,10 +71,11 @@ describe('StartPage', () => {
     expect(await screen.findByText('Angepinnt')).toBeInTheDocument();
 
     window.location.hash = '#/';
-    const favorites = within(await screen.findByRole('region', { name: 'Favoriten' }));
-    expect(await favorites.findByRole('link', { name: /Hummus/ })).toBeInTheDocument();
-    const pinned = within(screen.getByRole('region', { name: 'Angepinnte Kochbücher' }));
+    const pinned = within(await screen.findByRole('region', { name: 'Angepinnte Kochbücher' }));
     expect(await pinned.findByRole('link', { name: /Italienisch/ })).toBeInTheDocument();
+    // Favorites live in their own cookbook in the library, not on the start page.
+    expect(screen.queryByRole('region', { name: 'Favoriten' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Hummus')).not.toBeInTheDocument();
 
     window.location.hash = '#/rezepte';
     await user.click(await screen.findByRole('button', { name: 'Favoriten' }));
