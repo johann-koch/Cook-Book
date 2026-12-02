@@ -93,4 +93,21 @@ describe('PlanPage', () => {
     const entry = await db.planEntries.toCollection().first();
     expect(entry).toMatchObject({ day: 4, meal: 'fruehstueck', recipeId: oats.id, servings: 2 });
   });
+
+  it('lets you pick individual cooking days', async () => {
+    const id = await createPlan();
+    window.location.hash = `#/plan/${id}`;
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(await screen.findByRole('button', { name: /Einstellungen/ }));
+    const days = within(await screen.findByRole('group', { name: 'Kochtage' }));
+    for (const d of ['Mittwoch', 'Donnerstag', 'Samstag', 'Sonntag']) await user.click(days.getByRole('button', { name: d }));
+    expect(days.getByRole('button', { name: 'Freitag' })).toHaveAttribute('aria-pressed', 'true');
+    await user.keyboard('{Escape}');
+
+    expect(await screen.findByText(/Mo, Di, Fr ·/)).toBeInTheDocument();
+    expect(narrow().getAllByRole('tab').map((t) => t.getAttribute('aria-label'))).toEqual(['Montag', 'Dienstag', 'Freitag']);
+    expect((await db.plans.get(id))!.days).toEqual([0, 1, 4]);
+  });
 });

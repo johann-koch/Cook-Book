@@ -5,7 +5,7 @@ export async function createPlan(): Promise<number> {
   const count = await db.plans.count();
   return db.plans.add({
     name: count ? `Wochenplan ${count + 1}` : 'Mein Wochenplan',
-    days: 7,
+    days: [0, 1, 2, 3, 4, 5, 6],
     meals: [...MEALS],
     servings: 2,
     createdAt: Date.now(),

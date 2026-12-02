@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import Dexie from 'dexie';
 import { db } from './db';
 
-describe('database upgrade v1 -> v2', () => {
+describe('database upgrade from v1', () => {
   it('maps German categories and units to language-neutral ids', async () => {
     db.close();
     await Dexie.delete('cookbook-db');
@@ -16,11 +16,13 @@ describe('database upgrade v1 -> v2', () => {
       steps: [{ text: 'x' }],
       createdAt: 1,
     });
+    await old.table('plans').add({ name: 'Alt', days: 3, meals: ['abend'], servings: 2, createdAt: 1 });
     old.close();
 
     await db.open();
     const r = (await db.recipes.toArray())[0]!;
     expect(r.category).toBe('main');
     expect(r.ingredients.map((i) => i.unit)).toEqual(['tbsp', undefined, 'Glas']);
+    expect((await db.plans.toArray())[0]!.days).toEqual([0, 1, 2]);
   });
 });

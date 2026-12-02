@@ -58,7 +58,7 @@ export function GenerateDialog({ plan, entries, onClose }: { plan: WeekPlan; ent
   const run = async () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(options));
     const recipes = await db.recipes.toArray();
-    const visible = entries.filter((e) => e.day < plan.days && plan.meals.includes(e.meal));
+    const visible = entries.filter((e) => plan.days.includes(e.day) && plan.meals.includes(e.meal));
     const r = generatePlan(plan, recipes, visible, options);
     await applyGenerated(plan.id, r.entries, r.replace);
     if (r.missing.length === 0) onClose();

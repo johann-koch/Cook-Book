@@ -1,3 +1,4 @@
+import { daysSummary, pickDay } from './days';
 import { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
@@ -32,11 +33,11 @@ export function PlanPage() {
 
 function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEntry[]; recipes: Map<number, Recipe> }) {
   const today = (new Date().getDay() + 6) % 7;
-  const [day, setDay] = useState(today < plan.days ? today : 0);
+  const [day, setDay] = useState(today);
   const [adding, setAdding] = useState<Slot | null>(null);
   const [editing, setEditing] = useState<PlanEntry | null>(null);
   const [dialog, setDialog] = useState<'generate' | 'settings' | null>(null);
-  const shownDay = Math.min(day, plan.days - 1);
+  const shownDay = pickDay(plan.days, day);
 
   const bySlot = useMemo(() => {
     const map = new Map<string, PlanEntry[]>();
@@ -49,7 +50,7 @@ function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEnt
     return map;
   }, [entries, recipes]);
   const meals = MEALS.filter((m) => plan.meals.includes(m));
-  const visibleCount = entries.filter((e) => e.day < plan.days && plan.meals.includes(e.meal) && recipes.has(e.recipeId)).length;
+  const visibleCount = entries.filter((e) => plan.days.includes(e.day) && plan.meals.includes(e.meal) && recipes.has(e.recipeId)).length;
   const countFor = (d: number) => meals.reduce((n, m) => n + (bySlot.get(`${d}|${m}`)?.length ?? 0), 0);
 
   const column = (d: number) => (
@@ -72,7 +73,7 @@ function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEnt
           <p className="text-sm text-muted">Wochenplan</p>
           <h1 className="text-3xl font-bold tracking-tight break-words">{plan.name}</h1>
           <p className="text-sm text-muted">
-            {plan.days} {plan.days === 1 ? 'Tag' : 'Tage'} · {plan.servings} {plan.servings === 1 ? 'Person' : 'Personen'} · {visibleCount} Rezepte
+            {daysSummary(plan.days)} · {plan.servings} {plan.servings === 1 ? 'Person' : 'Personen'} · {visibleCount} Rezepte
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -98,7 +99,7 @@ function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEnt
       {/* Narrow: one day at a time with day tabs. */}
       <div className="md:hidden" data-view="narrow">
         <div role="tablist" aria-label="Tag" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1" data-scroll-x>
-          {Array.from({ length: plan.days }, (_, d) => (
+          {plan.days.map((d) => (
             <button
               key={d}
               type="button"
@@ -120,7 +121,7 @@ function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEnt
 
       {/* Wide: days side by side, scrolls sideways when they do not fit. */}
       <div className="hidden snap-x gap-3 overflow-x-auto pb-2 md:flex" data-scroll-x>
-        {Array.from({ length: plan.days }, (_, d) => (
+        {plan.days.map((d) => (
           <div key={d} className="w-52 shrink-0 snap-start xl:w-auto xl:min-w-0 xl:flex-1 xl:shrink">
             {column(d)}
           </div>

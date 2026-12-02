@@ -81,8 +81,8 @@ export interface Recipe {
 export interface WeekPlan {
   id: number;
   name: string;
-  /** Number of days, 1–7, labelled from Monday. */
-  days: number;
+  /** Weekdays the plan covers, 0 = Monday, sorted; at least one. */
+  days: number[];
   /** Meals shown in this plan, in MEALS order. */
   meals: Meal[];
   /** Default servings for new entries (people eating). */
@@ -169,5 +169,15 @@ db.version(2)
         }
       });
   });
+
+// v3: plans pick individual weekdays instead of "the first n days".
+db.version(3).upgrade(async (tx) => {
+  await tx
+    .table('plans')
+    .toCollection()
+    .modify((p: { days: number | number[] }) => {
+      if (typeof p.days === 'number') p.days = Array.from({ length: Math.min(7, Math.max(1, p.days)) }, (_, d) => d);
+    });
+});
 
 export const totalMinutes = (r: Pick<Recipe, 'prepMinutes' | 'cookMinutes'>) => r.prepMinutes + r.cookMinutes;

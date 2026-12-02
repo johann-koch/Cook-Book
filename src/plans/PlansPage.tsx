@@ -1,3 +1,4 @@
+import { daysSummary } from './days';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate } from 'react-router-dom';
 import { CalendarDays, Plus } from 'lucide-react';
@@ -24,7 +25,7 @@ export function PlanCard({ plan, count }: { plan: WeekPlan; count: number }) {
         <span className="flex flex-col">
           <span className="truncate font-medium">{plan.name}</span>
           <span className="text-sm text-muted">
-            {plan.days} {plan.days === 1 ? 'Tag' : 'Tage'} · {count} Rezepte
+            {daysSummary(plan.days)} · {count} Rezepte
           </span>
         </span>
       </Link>

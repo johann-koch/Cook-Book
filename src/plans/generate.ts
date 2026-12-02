@@ -48,7 +48,7 @@ export function generatePlan(
 
   const entries: NewEntry[] = [];
   const missing = new Set<Category>();
-  for (let day = 0; day < plan.days; day++) {
+  for (const day of plan.days) {
     for (const meal of MEALS) {
       if (!plan.meals.includes(meal) || filled.has(`${day}|${meal}`)) continue;
       const usedHere = new Set<number>();

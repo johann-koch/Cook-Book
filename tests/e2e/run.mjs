@@ -154,6 +154,16 @@ for (const vp of VIEWPORTS) {
   await page.waitForSelector('[role=dialog]');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-generate.png` });
   await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('[role=dialog]'));
+  // Plan settings: cook only on Mo, Di, Fr.
+  await page.locator('button ::-p-text(Einstellungen)').click();
+  await page.waitForSelector('[aria-label=Kochtage]');
+  for (const d of ['Mittwoch', 'Donnerstag', 'Samstag', 'Sonntag']) await page.locator(`[aria-label=Kochtage] button[aria-label=${d}]`).click();
+  await noOverflow('plan settings');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-plan-settings.png` });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.body.innerText.includes('Mo, Di, Fr'));
+  check('cooking days selectable', true);
 
   // Import: paste an AI answer, check the preview, save, then open the editor.
   await page.goto(`${base}#/neu`, { waitUntil: 'networkidle0' });

@@ -1,7 +1,8 @@
+import { ALL_DAYS, toggleDay } from './days';
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Copy, Eraser, Minus, Plus, Trash2 } from 'lucide-react';
-import { MEALS, MEAL_LABEL, type WeekPlan } from '../db/db';
+import { Copy, Eraser, Trash2 } from 'lucide-react';
+import { DAY_LONG, DAY_SHORT, MEALS, MEAL_LABEL, type WeekPlan } from '../db/db';
 import { ServingsStepper } from '../recipes/RecipePage';
 import { fieldClass } from '../ui/CookbookPicker';
 import { Sheet } from '../ui/Sheet';
@@ -26,30 +27,25 @@ export function PlanSettings({ plan, onClose }: { plan: WeekPlan; onClose: () =>
           <input value={name} onChange={(e) => setName(e.target.value)} onBlur={saveName} className={`${fieldClass} bg-bg`} />
         </label>
 
-        <div className="flex items-center justify-between gap-3">
-          <span>Tage</span>
-          <div className="flex items-center rounded-full bg-surface-2" role="group" aria-label="Tage">
-            <button
-              type="button"
-              aria-label="Weniger Tage"
-              disabled={plan.days <= 1}
-              onClick={() => void updatePlan(plan.id, { days: plan.days - 1 })}
-              className="grid size-11 place-items-center rounded-full disabled:opacity-30"
-            >
-              <Minus size={18} aria-hidden />
-            </button>
-            <span className="min-w-[5.5rem] text-center text-sm tabular-nums">
-              {plan.days} {plan.days === 1 ? 'Tag' : 'Tage'}
-            </span>
-            <button
-              type="button"
-              aria-label="Mehr Tage"
-              disabled={plan.days >= 7}
-              onClick={() => void updatePlan(plan.id, { days: plan.days + 1 })}
-              className="grid size-11 place-items-center rounded-full disabled:opacity-30"
-            >
-              <Plus size={18} aria-hidden />
-            </button>
+        <div className="flex flex-col gap-1">
+          <span className="text-sm text-muted">Kochtage</span>
+          <div role="group" aria-label="Kochtage" className="grid grid-cols-4 gap-1 rounded-xl bg-bg p-1 sm:grid-cols-7">
+            {ALL_DAYS.map((d) => {
+              const on = plan.days.includes(d);
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={DAY_LONG[d]}
+                  disabled={on && plan.days.length === 1}
+                  onClick={() => void updatePlan(plan.id, { days: toggleDay(plan.days, d) })}
+                  className={`min-h-11 rounded-lg text-sm font-medium ${on ? 'bg-accent text-accent-contrast' : 'text-muted hover:text-text'}`}
+                >
+                  {DAY_SHORT[d]}
+                </button>
+              );
+            })}
           </div>
         </div>
 

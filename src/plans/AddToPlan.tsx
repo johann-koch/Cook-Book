@@ -1,3 +1,4 @@
+import { pickDay } from './days';
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
@@ -18,7 +19,7 @@ export function AddToPlan({ recipe, servings, onClose }: { recipe: Recipe; servi
 
   const plan = plans?.find((p) => p.id === planId) ?? plans?.[0];
   const meals = MEALS.filter((m) => plan?.meals.includes(m));
-  const shownDay = plan ? Math.min(day, plan.days - 1) : day;
+  const shownDay = plan ? pickDay(plan.days, day) : day;
   const shownMeal = meals.includes(meal) ? meal : meals[0];
 
   const add = async () => {
@@ -93,7 +94,7 @@ export function AddToPlan({ recipe, servings, onClose }: { recipe: Recipe; servi
         <div className="flex flex-col gap-1">
           <span className="text-sm text-muted">Tag</span>
           <div role="radiogroup" aria-label="Tag" className="grid grid-cols-4 gap-1 sm:grid-cols-7">
-            {Array.from({ length: plan.days }, (_, d) => (
+            {plan.days.map((d) => (
               <button
                 key={d}
                 type="button"
