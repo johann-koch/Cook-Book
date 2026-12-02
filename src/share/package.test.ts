@@ -88,7 +88,7 @@ describe('share package', () => {
     await importPackage(backup, { replace: true });
     expect(await db.recipes.count()).toBe(backup.recipes.length);
     expect(await db.recipes.where('title').equals('Wird ersetzt').count()).toBe(0);
-    expect(await db.cookbooks.count()).toBe(6);
+    expect(await db.cookbooks.count()).toBe(backup.cookbooks.length);
     const [session] = await db.sessions.toArray();
     expect(session).toMatchObject({ recipeId: (await byTitle('Minestrone')).id, note: 'Schneller schneiden' });
     await seedIfEmpty();

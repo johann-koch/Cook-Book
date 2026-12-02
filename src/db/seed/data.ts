@@ -6,6 +6,8 @@ export interface SeedBook {
   title: string;
   description: string;
   color: string;
+  /** Seed version that added this book; books of the first seeds have none (= 2). */
+  since: number;
   recipes: RecipeData[];
 }
 
@@ -16,7 +18,7 @@ function load(raw: typeof de): SeedBook[] {
     const warnings: string[] = [];
     const recipes = book.recipes.map((r, i) => parseRecipe(r, `${book.key} #${i + 1}`, errors, warnings));
     if (errors.length || warnings.length) throw new Error(`Seed data invalid: ${[...errors, ...warnings].join(' ')}`);
-    return { ...book, recipes: recipes.map((r) => ({ ...r!, language: 'de' as const })) };
+    return { ...book, since: 'since' in book ? Number(book.since) : 2, recipes: recipes.map((r) => ({ ...r!, language: 'de' as const })) };
   });
 }
 

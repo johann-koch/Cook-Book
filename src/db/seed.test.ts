@@ -74,4 +74,23 @@ describe('seedIfEmpty', () => {
     expect((await db.recipes.get(hummus.id))!.nutrition?.note).toBe('Meins');
     expect(await db.recipes.count()).toBe(SEED_RECIPES.length);
   });
+
+  it('upgrades a version 3 database: adds only the new cookbook, deleted ones stay deleted', async () => {
+    await seedIfEmpty();
+    const oma = (await db.cookbooks.where('title').equals('Wie bei Oma').first())!;
+    const omaRecipes = await db.recipes.where('cookbookIds').equals(oma.id).primaryKeys();
+    await db.recipes.bulkDelete(omaRecipes);
+    await db.cookbooks.delete(oma.id);
+    const italian = (await db.cookbooks.where('title').equals('Italienisch').first())!;
+    await db.recipes.bulkDelete(await db.recipes.where('cookbookIds').equals(italian.id).primaryKeys());
+    await db.cookbooks.delete(italian.id);
+    await db.meta.put({ key: 'seedVersion', value: 3 });
+
+    await seedIfEmpty();
+    expect(await db.cookbooks.where('title').equals('Italienisch').count()).toBe(0);
+    const added = (await db.cookbooks.where('title').equals('Wie bei Oma').first())!;
+    expect(await db.recipes.where('cookbookIds').equals(added.id).count()).toBe(omaRecipes.length);
+    expect(omaRecipes.length).toBeGreaterThanOrEqual(15);
+    expect((await db.meta.get('seedVersion'))?.value).toBe(SEED_VERSION);
+  });
 });

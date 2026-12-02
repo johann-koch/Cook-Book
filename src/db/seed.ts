@@ -4,8 +4,9 @@ import { db, type Recipe } from './db';
  * 1: "Starter" cookbook with three recipes.
  * 2: six themed cookbooks; the three starter recipes move into them and get trainer data.
  * 3: nutrition per serving and the preset tags (onepot, high protein ...).
+ * 4: "Wie bei Oma" cookbook (Austrian home cooking). Only books newer than the installed version are added.
  */
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 /** Tags first shipped with version 3; only these are added to existing recipes, so removed tags stay removed. */
 const V3_TAGS = ['onepot', 'meal prep', 'glutenfrei', 'laktosefrei', 'high protein', 'low calorie'];
 const LEGACY_BOOK = 'Starter';
@@ -30,6 +31,9 @@ export async function seedIfEmpty(): Promise<void> {
     const legacy = version === 1 ? await db.cookbooks.where('title').equals(LEGACY_BOOK).first() : undefined;
 
     for (const book of SEED_BOOKS) {
+      // From version 3 on only books newer than the installed seed are added, so cookbooks
+      // and recipes the user deleted on purpose do not come back.
+      if (version >= 3 && book.since <= version) continue;
       const existing = version === 0 ? undefined : await db.cookbooks.where('title').equals(book.title).first();
       const cookbookId =
         existing?.id ?? (await db.cookbooks.add({ title: book.title, description: book.description, color: book.color, createdAt: now + order++ }));

@@ -1519,6 +1519,1803 @@
           }
         }
       ]
+    },
+    {
+      "key": "oma",
+      "title": "Wie bei Oma",
+      "description": "Österreichische Hausmannskost: einfach, schnell und wie früher.",
+      "color": "#b8865b",
+      "since": 4,
+      "recipes": [
+        {
+          "title": "Schweinsmedaillons in Champignonrahmsauce",
+          "description": "Zarte Filetstücke in cremiger Pilzsauce, in 25 Minuten am Tisch.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 15,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "fleisch",
+            "schnell",
+            "pilze",
+            "high protein",
+            "glutenfrei"
+          ],
+          "nutrition": {
+            "kcal": 562,
+            "protein": 48,
+            "carbs": 7,
+            "fat": 38,
+            "fiber": 2,
+            "sugar": 4,
+            "salt": 1.8,
+            "note": "Pro Portion: 200 g Schweinefilet, 75 ml Sahne, Pilze und Bratfett."
+          },
+          "ingredients": [
+            {
+              "amount": 400,
+              "unit": "g",
+              "name": "Schweinefilet"
+            },
+            {
+              "amount": 250,
+              "unit": "g",
+              "name": "Champignons"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Zwiebel"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Butterschmalz"
+            },
+            {
+              "amount": 10,
+              "unit": "g",
+              "name": "Butter"
+            },
+            {
+              "amount": 100,
+              "unit": "ml",
+              "name": "Rindsuppe",
+              "note": "oder Gemüsebrühe"
+            },
+            {
+              "amount": 150,
+              "unit": "ml",
+              "name": "Sahne",
+              "note": "Schlagobers"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Senf"
+            },
+            {
+              "amount": 0.5,
+              "unit": "Bund",
+              "name": "Petersilie"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Filet von Sehnen befreien und in 3 cm dicke Medaillons schneiden. Mit der Handfläche leicht flach drücken.",
+              "technique": "Die silbrige Haut mit einem spitzen Messer flach abziehen, sonst zieht sich das Fleisch beim Braten zusammen."
+            },
+            {
+              "text": "Champignons blättrig schneiden, Zwiebel fein würfeln."
+            },
+            {
+              "text": "Medaillons salzen und pfeffern. Butterschmalz in einer Pfanne stark erhitzen und die Medaillons pro Seite 2 bis 3 Minuten braten. Herausnehmen und auf einem Teller in Alufolie warm halten.",
+              "minutes": 5,
+              "mistake": "Zu früh wenden: Das Fleisch klebt und bekommt keine Kruste. Erst wenden, wenn es sich von selbst löst.",
+              "check": "Auf Druck gibt das Fleisch noch leicht nach, innen ist es zartrosa."
+            },
+            {
+              "text": "Butter in dieselbe Pfanne geben, Zwiebel und Champignons darin bei starker Hitze 4 Minuten anbraten.",
+              "minutes": 4,
+              "tip": "Die Pilze nicht salzen, bevor sie braun sind, sonst ziehen sie Wasser und dünsten nur."
+            },
+            {
+              "text": "Mit Suppe ablöschen, den Bratrückstand lösen. Sahne und Senf einrühren und 3 Minuten sämig einkochen.",
+              "minutes": 3,
+              "check": "Die Sauce überzieht einen Löffelrücken."
+            },
+            {
+              "text": "Medaillons samt Fleischsaft zurück in die Sauce legen, 1 Minute ziehen lassen, mit Salz, Pfeffer und gehackter Petersilie abschmecken.",
+              "tip": "Dazu passen Butternockerl, Reis oder Petersilerdäpfel."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 25,
+            "skills": [
+              "Fleisch auf den Punkt braten",
+              "Bratrückstand ablöschen",
+              "Rahmsauce einkochen"
+            ],
+            "mise_en_place": [
+              "Medaillons geschnitten und gewürzt",
+              "Pilze und Zwiebel geschnitten",
+              "Suppe und Sahne abgemessen",
+              "Teller mit Alufolie bereit"
+            ],
+            "workflow": [
+              "Beilage zuerst aufsetzen, sie braucht länger als das Fleisch.",
+              "Während das Fleisch ruht, die Sauce in derselben Pfanne machen."
+            ],
+            "progression": [
+              "Garpunkt ohne Thermometer über den Drucktest bestimmen.",
+              "Sauce statt mit Sahne mit einem Teil Crème fraîche binden."
+            ]
+          }
+        },
+        {
+          "title": "Faschierte Laibchen mit Erdäpfelpüree",
+          "description": "Saftige Fleischlaibchen mit cremigem Püree, das Lieblingsessen vieler Kinder.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 20,
+          "cook_minutes": 25,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "fleisch",
+            "klassiker",
+            "günstig"
+          ],
+          "nutrition": {
+            "kcal": 568,
+            "protein": 30,
+            "carbs": 40,
+            "fat": 32,
+            "fiber": 4,
+            "sugar": 4,
+            "salt": 2.2,
+            "note": "Pro Portion: 125 g Hackfleisch, 250 g Kartoffeln, Milch, Butter und Bratfett."
+          },
+          "ingredients": [
+            {
+              "amount": 500,
+              "unit": "g",
+              "name": "Hackfleisch gemischt",
+              "note": "Faschiertes"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Semmel",
+              "note": "vom Vortag"
+            },
+            {
+              "amount": 100,
+              "unit": "ml",
+              "name": "Milch",
+              "note": "zum Einweichen"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Zwiebel"
+            },
+            {
+              "amount": 1,
+              "unit": "Zehe",
+              "name": "Knoblauch"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Ei"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Senf"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Majoran",
+              "note": "getrocknet"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Semmelbrösel"
+            },
+            {
+              "amount": 3,
+              "unit": "EL",
+              "name": "Rapsöl"
+            },
+            {
+              "amount": 1,
+              "unit": "kg",
+              "name": "Kartoffeln",
+              "note": "mehlig kochend"
+            },
+            {
+              "amount": 200,
+              "unit": "ml",
+              "name": "Milch",
+              "note": "für das Püree"
+            },
+            {
+              "amount": 40,
+              "unit": "g",
+              "name": "Butter"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Muskatnuss"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Kartoffeln schälen, vierteln und in Salzwasser 20 Minuten weich kochen.",
+              "minutes": 20,
+              "speed": "Kartoffeln zuerst aufsetzen, die Laibchen entstehen während sie kochen."
+            },
+            {
+              "text": "Semmel klein schneiden und in Milch einweichen. Zwiebel fein würfeln und in 1 EL Öl glasig anschwitzen.",
+              "minutes": 3
+            },
+            {
+              "text": "Hackfleisch mit ausgedrückter Semmel, Zwiebel, gepresstem Knoblauch, Ei, Senf, Majoran, 1 TL Salz und Pfeffer verkneten.",
+              "technique": "Mit nassen Händen kurz kneten, bis die Masse bindet. Zu langes Kneten macht die Laibchen fest."
+            },
+            {
+              "text": "Mit nassen Händen 8 flache Laibchen formen und leicht in Semmelbröseln wenden.",
+              "check": "Die Laibchen sind etwa 2 cm dick und in der Mitte etwas dünner, dann wölben sie sich nicht."
+            },
+            {
+              "text": "Restliches Öl erhitzen und die Laibchen bei mittlerer Hitze pro Seite 5 Minuten braten.",
+              "minutes": 10,
+              "mistake": "Zu heiß braten: außen schwarz, innen roh. Mittlere Hitze und Geduld.",
+              "check": "Klarer Fleischsaft tritt aus, wenn man in die Mitte drückt."
+            },
+            {
+              "text": "Kartoffeln abgießen, kurz ausdampfen lassen. Heiße Milch und Butter zugeben, mit dem Stampfer zerdrücken und mit Salz und Muskat abschmecken.",
+              "technique": "Nie mit dem Pürierstab: Er macht das Püree kleistrig.",
+              "tip": "Dazu passt grüner Salat oder Gurkensalat."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 45,
+            "skills": [
+              "Fleischteig binden",
+              "Laibchen gleichmäßig braten",
+              "Püree ohne Klumpen"
+            ],
+            "mise_en_place": [
+              "Kartoffeln geschält im Topf",
+              "Semmel eingeweicht",
+              "Zwiebel angeschwitzt und abgekühlt",
+              "Schüssel mit Wasser für nasse Hände"
+            ],
+            "workflow": [
+              "Kartoffeln kochen, während der Fleischteig entsteht.",
+              "Püree erst stampfen, wenn die Laibchen in der Pfanne sind."
+            ],
+            "progression": [
+              "Laibchen exakt gleich groß formen, damit alle gleichzeitig fertig sind.",
+              "Bratensaft mit etwas Suppe zu einem Saft aufgießen."
+            ]
+          }
+        },
+        {
+          "title": "Eiernockerl",
+          "description": "Nockerl in Butter geschwenkt und mit Ei gestockt, dazu grüner Salat.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 15,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "vegetarisch",
+            "schnell",
+            "eier",
+            "günstig"
+          ],
+          "nutrition": {
+            "kcal": 717,
+            "protein": 28,
+            "carbs": 95,
+            "fat": 25,
+            "fiber": 4,
+            "sugar": 3,
+            "salt": 2,
+            "note": "Pro Portion: 125 g Mehl, 2,5 Eier, Milch und Butter, ohne Salat."
+          },
+          "ingredients": [
+            {
+              "amount": 250,
+              "unit": "g",
+              "name": "Mehl",
+              "note": "griffig oder Universal"
+            },
+            {
+              "amount": 2,
+              "unit": "Stk",
+              "name": "Eier",
+              "note": "für den Teig"
+            },
+            {
+              "amount": 125,
+              "unit": "ml",
+              "name": "Milch"
+            },
+            {
+              "amount": 3,
+              "unit": "Stk",
+              "name": "Eier",
+              "note": "zum Stocken"
+            },
+            {
+              "amount": 30,
+              "unit": "g",
+              "name": "Butter"
+            },
+            {
+              "amount": 0.5,
+              "unit": "Bund",
+              "name": "Schnittlauch"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Muskatnuss"
+            },
+            {
+              "name": "Salz"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Reichlich Salzwasser zum Kochen bringen."
+            },
+            {
+              "text": "Mehl, 2 Eier, Milch, 1 TL Salz und Muskat mit einem Kochlöffel zu einem zähen Teig schlagen, bis er Blasen wirft.",
+              "technique": "Kräftig schlagen, nicht nur rühren: So bildet sich Kleber und die Nockerl werden locker und halten.",
+              "check": "Der Teig reißt vom Löffel und fällt in Fetzen."
+            },
+            {
+              "text": "Teig portionsweise durch einen Nockerlhobel ins kochende Wasser streichen. Aufkochen lassen, bis die Nockerl oben schwimmen, dann abseihen.",
+              "minutes": 3,
+              "tip": "Ohne Hobel: Teig auf ein nasses Brett streichen und mit einem Messer schmale Streifen ins Wasser schaben."
+            },
+            {
+              "text": "Butter in einer großen Pfanne schmelzen, die Nockerl darin 3 Minuten schwenken, bis sie leicht Farbe nehmen.",
+              "minutes": 3
+            },
+            {
+              "text": "3 Eier mit einer Prise Salz verquirlen, über die Nockerl gießen und bei kleiner Hitze unter Wenden gerade eben stocken lassen.",
+              "minutes": 2,
+              "mistake": "Zu lange braten: Das Ei wird trocken und krümelig. Vom Herd nehmen, solange es noch glänzt."
+            },
+            {
+              "text": "Mit Schnittlauch bestreuen und sofort servieren.",
+              "tip": "Klassisch dazu: grüner Salat mit Kernöl oder Essig-Öl-Marinade."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 25,
+            "skills": [
+              "Nockerlteig schlagen",
+              "Nockerl hobeln",
+              "Ei cremig stocken"
+            ],
+            "mise_en_place": [
+              "Wasser kocht",
+              "Nockerlhobel und Sieb bereit",
+              "Eier zum Stocken verquirlt",
+              "Schnittlauch geschnitten"
+            ],
+            "workflow": [
+              "Salat anmachen, während das Wasser aufkocht.",
+              "Pfanne mit Butter erhitzen, während die letzte Portion Nockerl kocht."
+            ],
+            "progression": [
+              "Nockerl ohne Hobel vom Brett schaben.",
+              "Ei so stocken, dass es noch cremig glänzt."
+            ]
+          }
+        },
+        {
+          "title": "Tiroler Gröstl",
+          "description": "Geröstete Erdäpfel mit Speck und Zwiebel, obenauf ein Spiegelei. Ideal für Reste.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 25,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "fleisch",
+            "resteverwertung",
+            "einfach",
+            "glutenfrei",
+            "laktosefrei"
+          ],
+          "nutrition": {
+            "kcal": 562,
+            "protein": 28,
+            "carbs": 45,
+            "fat": 30,
+            "fiber": 5,
+            "sugar": 3,
+            "salt": 2.5,
+            "note": "Pro Portion: 300 g Kartoffeln, 75 g Speck, 1 Ei und Bratfett."
+          },
+          "ingredients": [
+            {
+              "amount": 600,
+              "unit": "g",
+              "name": "Kartoffeln",
+              "note": "gekocht, vom Vortag"
+            },
+            {
+              "amount": 150,
+              "unit": "g",
+              "name": "Speck",
+              "note": "oder Bratenreste"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Zwiebel"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Rapsöl"
+            },
+            {
+              "amount": 2,
+              "unit": "Stk",
+              "name": "Eier"
+            },
+            {
+              "amount": 0.5,
+              "unit": "TL",
+              "name": "Kümmel",
+              "note": "ganz"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Majoran",
+              "note": "getrocknet"
+            },
+            {
+              "amount": 0.5,
+              "unit": "Bund",
+              "name": "Petersilie"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Kartoffeln schälen und in Scheiben schneiden. Speck in Streifen, Zwiebel in feine Streifen schneiden.",
+              "tip": "Frisch gekochte Kartoffeln zerfallen. Am besten am Vortag kochen und kalt stellen."
+            },
+            {
+              "text": "1 EL Öl in einer großen Pfanne erhitzen, die Kartoffeln darin bei mittlerer bis starker Hitze 10 Minuten rösten, nur alle paar Minuten wenden.",
+              "minutes": 10,
+              "technique": "Kartoffeln in einer Lage verteilen und in Ruhe lassen. Ständiges Rühren verhindert die Kruste."
+            },
+            {
+              "text": "Speck und Zwiebel zugeben und weitere 6 Minuten mitrösten. Mit Kümmel, Majoran, Salz und Pfeffer würzen.",
+              "minutes": 6,
+              "check": "Die Kartoffeln sind rundum goldbraun, der Speck knusprig."
+            },
+            {
+              "text": "In einer zweiten Pfanne im restlichen Öl zwei Spiegeleier braten.",
+              "minutes": 4
+            },
+            {
+              "text": "Gröstl auf Teller verteilen, mit Petersilie bestreuen und je ein Spiegelei daraufsetzen.",
+              "tip": "Dazu passt Krautsalat oder ein Glas Buttermilch."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 30,
+            "skills": [
+              "Kartoffeln knusprig rösten",
+              "Zwei Pfannen parallel führen"
+            ],
+            "mise_en_place": [
+              "Kartoffeln geschnitten",
+              "Speck und Zwiebel geschnitten",
+              "Gewürze abgemessen",
+              "zweite Pfanne bereit"
+            ],
+            "workflow": [
+              "Spiegeleier erst starten, wenn das Gröstl fast fertig ist."
+            ],
+            "progression": [
+              "Mit rohen Kartoffeln: dünn hobeln und zugedeckt vorgaren.",
+              "Mit Bratenresten statt Speck."
+            ]
+          }
+        },
+        {
+          "title": "Frittatensuppe",
+          "description": "Klare Rindsuppe mit feinen Palatschinkenstreifen, der Klassiker zum Sonntagsessen.",
+          "category": "soup",
+          "servings": 4,
+          "prep_minutes": 10,
+          "cook_minutes": 15,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "suppe",
+            "klassiker",
+            "schnell"
+          ],
+          "nutrition": {
+            "kcal": 163,
+            "protein": 9,
+            "carbs": 16,
+            "fat": 7,
+            "fiber": 1,
+            "sugar": 3,
+            "salt": 2.4,
+            "note": "Pro Portion: 250 ml Rindsuppe und ein Viertel des Teigs."
+          },
+          "ingredients": [
+            {
+              "amount": 1,
+              "unit": "l",
+              "name": "Rindsuppe",
+              "note": "kräftig, selbst gemacht oder fertig"
+            },
+            {
+              "amount": 80,
+              "unit": "g",
+              "name": "Mehl"
+            },
+            {
+              "amount": 150,
+              "unit": "ml",
+              "name": "Milch"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Ei"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Rapsöl"
+            },
+            {
+              "amount": 0.5,
+              "unit": "Bund",
+              "name": "Schnittlauch"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Muskatnuss"
+            },
+            {
+              "name": "Salz"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Mehl, Milch, Ei und eine Prise Salz zu einem glatten, dünnflüssigen Teig rühren und 5 Minuten quellen lassen.",
+              "minutes": 5,
+              "check": "Der Teig fließt wie Sahne vom Löffel."
+            },
+            {
+              "text": "Eine beschichtete Pfanne dünn mit Öl ausstreichen und erhitzen. Jeweils eine dünne Schicht Teig eingießen und durch Schwenken verteilen, pro Seite 1 Minute backen.",
+              "minutes": 6,
+              "technique": "Nur so viel Teig, dass der Boden gerade bedeckt ist. Dünne Frittaten werden zart."
+            },
+            {
+              "text": "Palatschinken etwas abkühlen lassen, eng einrollen und in 3 mm feine Streifen schneiden.",
+              "speed": "Alle Palatschinken übereinander legen und gemeinsam einrollen."
+            },
+            {
+              "text": "Suppe aufkochen, mit Salz und Muskat abschmecken.",
+              "minutes": 3
+            },
+            {
+              "text": "Frittaten in vorgewärmte Teller geben, mit heißer Suppe übergießen und mit Schnittlauch bestreuen.",
+              "mistake": "Frittaten in der Suppe mitkochen: Sie werden weich und lappig. Erst im Teller übergießen."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 25,
+            "skills": [
+              "Dünne Palatschinken backen",
+              "Feine Streifen schneiden"
+            ],
+            "mise_en_place": [
+              "Teig gerührt",
+              "Pfanne und Pinsel mit Öl bereit",
+              "Suppe im Topf",
+              "Teller vorgewärmt"
+            ],
+            "workflow": [
+              "Suppe erst aufkochen, wenn alle Frittaten geschnitten sind."
+            ],
+            "progression": [
+              "Frittaten auf Vorrat backen und einfrieren.",
+              "Rindsuppe selbst aus Suppenfleisch und Wurzelgemüse kochen."
+            ]
+          }
+        },
+        {
+          "title": "Grießnockerlsuppe",
+          "description": "Flaumige Grießnockerl in klarer Suppe, wie bei Oma.",
+          "category": "soup",
+          "servings": 4,
+          "prep_minutes": 30,
+          "cook_minutes": 20,
+          "difficulty": 2,
+          "tags": [
+            "österreichisch",
+            "suppe",
+            "klassiker"
+          ],
+          "nutrition": {
+            "kcal": 200,
+            "protein": 8,
+            "carbs": 15,
+            "fat": 12,
+            "fiber": 1,
+            "sugar": 1,
+            "salt": 2.3,
+            "note": "Pro Portion: 250 ml Suppe und 2 Nockerl."
+          },
+          "ingredients": [
+            {
+              "amount": 40,
+              "unit": "g",
+              "name": "Butter",
+              "note": "weich"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Ei"
+            },
+            {
+              "amount": 80,
+              "unit": "g",
+              "name": "Weizengrieß"
+            },
+            {
+              "amount": 1,
+              "unit": "l",
+              "name": "Rindsuppe"
+            },
+            {
+              "amount": 0.5,
+              "unit": "Bund",
+              "name": "Schnittlauch"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Muskatnuss"
+            },
+            {
+              "name": "Salz"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Weiche Butter schaumig rühren, Ei einrühren, dann Grieß, eine Prise Salz und Muskat unterrühren.",
+              "technique": "Butter und Ei müssen Zimmertemperatur haben, sonst gerinnt die Masse."
+            },
+            {
+              "text": "Masse 20 Minuten im Kühlschrank rasten lassen.",
+              "minutes": 20,
+              "mistake": "Ohne Rasten: Der Grieß quillt erst in der Suppe und die Nockerl zerfallen."
+            },
+            {
+              "text": "In einem breiten Topf Salzwasser oder einen Teil der Suppe zum Sieden bringen. Mit zwei in heißes Wasser getauchten Teelöffeln 8 Nockerl formen und einlegen.",
+              "technique": "Masse mit einem Löffel abstechen, mit dem zweiten Löffel drei- bis viermal hin- und herstreichen, bis eine glatte Nocke entsteht."
+            },
+            {
+              "text": "Nockerl zugedeckt 10 Minuten leise sieden, dann vom Herd nehmen und weitere 10 Minuten ziehen lassen.",
+              "minutes": 20,
+              "check": "Die Nockerl sind auf das Doppelte aufgegangen und innen durchgehend hell."
+            },
+            {
+              "text": "Suppe aufkochen, abschmecken, Nockerl mit dem Schaumlöffel in Teller setzen, Suppe angießen und mit Schnittlauch bestreuen."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 50,
+            "skills": [
+              "Masse schaumig rühren",
+              "Nocken mit zwei Löffeln formen",
+              "Leise sieden lassen"
+            ],
+            "mise_en_place": [
+              "Butter und Ei auf Zimmertemperatur",
+              "Glas mit heißem Wasser für die Löffel",
+              "breiter Topf mit siedendem Wasser"
+            ],
+            "workflow": [
+              "Masse zuerst machen, in der Rastzeit Suppe und Tisch vorbereiten."
+            ],
+            "progression": [
+              "Nocken in exakt gleicher Größe formen.",
+              "Nockerl auf Vorrat garen und in der Suppe nur erwärmen."
+            ]
+          }
+        },
+        {
+          "title": "Krautfleckerl",
+          "description": "Fleckerl mit karamellisiertem Weißkraut, süßlich, pfeffrig, unschlagbar günstig.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 10,
+          "cook_minutes": 30,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "vegetarisch",
+            "pasta",
+            "günstig",
+            "laktosefrei"
+          ],
+          "nutrition": {
+            "kcal": 478,
+            "protein": 13,
+            "carbs": 75,
+            "fat": 14,
+            "fiber": 7,
+            "sugar": 11,
+            "salt": 1.5,
+            "note": "Pro Portion: 75 g Fleckerl, 200 g Kraut, Öl und Zucker."
+          },
+          "ingredients": [
+            {
+              "amount": 800,
+              "unit": "g",
+              "name": "Weißkraut"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Zwiebel"
+            },
+            {
+              "amount": 4,
+              "unit": "EL",
+              "name": "Rapsöl"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Zucker"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Kümmel",
+              "note": "ganz"
+            },
+            {
+              "amount": 100,
+              "unit": "ml",
+              "name": "Gemüsebrühe"
+            },
+            {
+              "amount": 300,
+              "unit": "g",
+              "name": "Fleckerl",
+              "note": "oder kleine Nudelflecken"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Kraut vierteln, den Strunk entfernen und das Kraut in 1 cm große Flecken schneiden. Zwiebel fein würfeln."
+            },
+            {
+              "text": "Öl in einem breiten Topf erhitzen, Zucker darin hellbraun karamellisieren lassen und die Zwiebel kurz mitrösten.",
+              "minutes": 3,
+              "mistake": "Zucker zu dunkel: Er wird bitter. Sobald er goldgelb ist, sofort die Zwiebel zugeben."
+            },
+            {
+              "text": "Kraut und Kümmel zugeben, salzen und bei mittlerer Hitze unter gelegentlichem Rühren 20 Minuten braten. Wenn es ansetzt, einen Schuss Brühe angießen.",
+              "minutes": 20,
+              "check": "Das Kraut ist weich, goldbraun und riecht süßlich."
+            },
+            {
+              "text": "Inzwischen die Fleckerl in Salzwasser bissfest kochen und abgießen.",
+              "minutes": 8
+            },
+            {
+              "text": "Fleckerl unter das Kraut mischen und kräftig mit Pfeffer und Salz abschmecken.",
+              "tip": "Ordentlich Pfeffer gehört dazu. Wer mag, gibt Speckwürfel mit dem Kraut in den Topf."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 40,
+            "skills": [
+              "Zucker karamellisieren",
+              "Kraut langsam bräunen"
+            ],
+            "mise_en_place": [
+              "Kraut geschnitten",
+              "Zwiebel gewürfelt",
+              "Nudelwasser aufgesetzt"
+            ],
+            "workflow": [
+              "Nudelwasser erst aufsetzen, wenn das Kraut 10 Minuten brät."
+            ],
+            "progression": [
+              "Kraut so bräunen, dass es nicht ansetzt, ohne viel Flüssigkeit."
+            ]
+          }
+        },
+        {
+          "title": "Schinkenfleckerl",
+          "description": "Überbackene Nudeln mit Schinken und Eiern, außen knusprig, innen saftig.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 30,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "fleisch",
+            "ofen",
+            "auflauf",
+            "klassiker"
+          ],
+          "nutrition": {
+            "kcal": 642,
+            "protein": 30,
+            "carbs": 72,
+            "fat": 26,
+            "fiber": 3,
+            "sugar": 4,
+            "salt": 2.4,
+            "note": "Pro Portion: 75 g Fleckerl, 75 g Schinken, 1 Ei, Sauerrahm und Butter."
+          },
+          "ingredients": [
+            {
+              "amount": 300,
+              "unit": "g",
+              "name": "Fleckerl"
+            },
+            {
+              "amount": 300,
+              "unit": "g",
+              "name": "Kochschinken"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Zwiebel"
+            },
+            {
+              "amount": 30,
+              "unit": "g",
+              "name": "Butter"
+            },
+            {
+              "amount": 4,
+              "unit": "Stk",
+              "name": "Eier"
+            },
+            {
+              "amount": 250,
+              "unit": "g",
+              "name": "Sauerrahm"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Semmelbrösel"
+            },
+            {
+              "amount": 0.5,
+              "unit": "Bund",
+              "name": "Petersilie"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Muskatnuss"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Backofen auf 190 °C Ober- und Unterhitze vorheizen. Fleckerl in Salzwasser 2 Minuten kürzer als angegeben kochen, abgießen.",
+              "minutes": 8,
+              "technique": "Die Nudeln garen im Ofen nach. Voll gekocht werden sie weich."
+            },
+            {
+              "text": "Schinken klein würfeln, Zwiebel fein hacken und in der Hälfte der Butter glasig dünsten.",
+              "minutes": 3
+            },
+            {
+              "text": "Eier mit Sauerrahm, Petersilie, Salz, Pfeffer und Muskat verquirlen. Mit Fleckerl, Schinken und Zwiebel vermischen."
+            },
+            {
+              "text": "Eine Auflaufform mit Butter ausstreichen, die Masse einfüllen, mit Bröseln bestreuen und restliche Butter in Flocken darauf verteilen."
+            },
+            {
+              "text": "Im Ofen 25 Minuten goldbraun backen.",
+              "minutes": 25,
+              "check": "Die Oberfläche ist knusprig und die Masse in der Mitte gestockt."
+            },
+            {
+              "text": "Kurz rasten lassen und mit grünem Salat servieren.",
+              "tip": "Schmeckt aufgewärmt fast noch besser. Gut zum Vorkochen."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 50,
+            "skills": [
+              "Nudeln für den Ofen vorgaren",
+              "Eiermasse abschmecken"
+            ],
+            "mise_en_place": [
+              "Ofen vorgeheizt",
+              "Form ausgebuttert",
+              "Schinken und Zwiebel geschnitten",
+              "Eiermasse verquirlt"
+            ],
+            "workflow": [
+              "Eiermasse anrühren, während die Nudeln kochen.",
+              "Salat anmachen, während der Auflauf im Ofen ist."
+            ],
+            "progression": [
+              "Mit Eischnee lockern: Eier trennen, Eiweiß steif unterheben."
+            ]
+          }
+        },
+        {
+          "title": "Erdäpfelgulasch",
+          "description": "Würziges Kartoffelgulasch mit Paprika und Würstel, alles aus einem Topf.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 30,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "onepot",
+            "eintopf",
+            "günstig",
+            "winter",
+            "laktosefrei"
+          ],
+          "nutrition": {
+            "kcal": 378,
+            "protein": 14,
+            "carbs": 40,
+            "fat": 18,
+            "fiber": 5,
+            "sugar": 5,
+            "salt": 2.6,
+            "note": "Pro Portion: 250 g Kartoffeln, 1 Paar Würstel, Zwiebel und Öl."
+          },
+          "ingredients": [
+            {
+              "amount": 1,
+              "unit": "kg",
+              "name": "Kartoffeln",
+              "note": "festkochend"
+            },
+            {
+              "amount": 2,
+              "unit": "Stk",
+              "name": "Zwiebeln"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Rapsöl"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Tomatenmark"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Paprikapulver",
+              "note": "edelsüß"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Kümmel",
+              "note": "gemahlen"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Majoran",
+              "note": "getrocknet"
+            },
+            {
+              "amount": 1,
+              "unit": "Zehe",
+              "name": "Knoblauch"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Essig"
+            },
+            {
+              "amount": 800,
+              "unit": "ml",
+              "name": "Gemüsebrühe"
+            },
+            {
+              "amount": 4,
+              "unit": "Stk",
+              "name": "Frankfurter Würstel"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Zwiebeln fein würfeln, Kartoffeln schälen und in 2 cm große Würfel schneiden."
+            },
+            {
+              "text": "Öl erhitzen und die Zwiebeln darin 8 Minuten goldbraun rösten. Tomatenmark kurz mitrösten.",
+              "minutes": 8,
+              "technique": "Die Zwiebeln sind die Basis jedes Gulaschs. Je brauner, desto kräftiger der Geschmack."
+            },
+            {
+              "text": "Topf vom Herd ziehen, Paprikapulver einrühren und sofort mit Essig und einem Schuss Brühe ablöschen.",
+              "mistake": "Paprika auf voller Hitze: Er verbrennt in Sekunden und wird bitter."
+            },
+            {
+              "text": "Kartoffeln, Kümmel, Majoran, gepressten Knoblauch und restliche Brühe zugeben, salzen und zugedeckt 20 Minuten köcheln.",
+              "minutes": 20,
+              "check": "Die Kartoffeln sind weich, einige an den Kanten zerfallen und binden das Gulasch."
+            },
+            {
+              "text": "Würstel in Scheiben schneiden, zugeben und 5 Minuten mitziehen lassen. Mit Salz und Pfeffer abschmecken.",
+              "minutes": 5,
+              "tip": "Für eine vegetarische Variante die Würstel weglassen und mehr Paprika und eine Prise Chili verwenden."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 45,
+            "skills": [
+              "Zwiebeln für Gulasch rösten",
+              "Paprika ablöschen ohne zu verbrennen"
+            ],
+            "mise_en_place": [
+              "Zwiebeln und Kartoffeln geschnitten",
+              "Gewürze in einer Schale",
+              "Essig und Brühe griffbereit"
+            ],
+            "workflow": [
+              "Kartoffeln schneiden, während die Zwiebeln rösten."
+            ],
+            "progression": [
+              "Gulasch nur über zerfallene Kartoffeln binden, ohne Mehl."
+            ]
+          }
+        },
+        {
+          "title": "Zwiebelrostbraten",
+          "description": "Rostbraten mit kräftigem Saft und knusprigen Röstzwiebeln.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 15,
+          "cook_minutes": 20,
+          "difficulty": 2,
+          "tags": [
+            "österreichisch",
+            "fleisch",
+            "klassiker",
+            "high protein"
+          ],
+          "nutrition": {
+            "kcal": 546,
+            "protein": 42,
+            "carbs": 18,
+            "fat": 34,
+            "fiber": 2,
+            "sugar": 5,
+            "salt": 1.9,
+            "note": "Pro Portion: 200 g Beiried, Zwiebelringe mit Mehl und Bratfett."
+          },
+          "ingredients": [
+            {
+              "amount": 2,
+              "unit": "Stk",
+              "name": "Beiried",
+              "note": "Rostbraten, je ca. 200 g, 1,5 cm dick"
+            },
+            {
+              "amount": 2,
+              "unit": "Stk",
+              "name": "Zwiebeln"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Mehl"
+            },
+            {
+              "amount": 150,
+              "unit": "ml",
+              "name": "Rapsöl",
+              "note": "für die Röstzwiebeln"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Butterschmalz"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Senf"
+            },
+            {
+              "amount": 200,
+              "unit": "ml",
+              "name": "Rindsuppe"
+            },
+            {
+              "amount": 10,
+              "unit": "g",
+              "name": "Butter",
+              "note": "kalt"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Zwiebeln in dünne Ringe schneiden, mit 1 EL Mehl bestäuben und im Öl bei mittlerer Hitze unter Rühren goldbraun frittieren. Auf Küchenpapier abtropfen und salzen.",
+              "minutes": 8,
+              "mistake": "Zu heißes Öl: Die Ringe werden außen dunkel, bevor sie knusprig sind.",
+              "check": "Die Ringe sind gleichmäßig goldbraun und rascheln."
+            },
+            {
+              "text": "Fleischränder im Abstand von 2 cm einschneiden. Fleisch leicht flach klopfen, salzen, pfeffern, eine Seite mit Senf bestreichen und diese Seite in Mehl tauchen.",
+              "technique": "Die eingeschnittenen Ränder verhindern, dass sich das Fleisch in der Pfanne wölbt."
+            },
+            {
+              "text": "Butterschmalz stark erhitzen, Fleisch mit der bemehlten Seite zuerst je Seite 2 Minuten scharf anbraten, herausnehmen und warm halten.",
+              "minutes": 4
+            },
+            {
+              "text": "Bratrückstand mit Suppe ablöschen und auf die Hälfte einkochen. Kalte Butter einschwenken.",
+              "minutes": 5,
+              "technique": "Kalte Butter bindet den Saft und gibt Glanz. Danach nicht mehr kochen."
+            },
+            {
+              "text": "Fleisch kurz in den Saft legen, anrichten und die Röstzwiebeln obenauf häufen.",
+              "tip": "Klassisch dazu: Bratkartoffeln und Essiggurkerl."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 35,
+            "skills": [
+              "Röstzwiebeln frittieren",
+              "Kurzbraten",
+              "Saft mit Butter montieren"
+            ],
+            "mise_en_place": [
+              "Zwiebelringe geschnitten",
+              "Fleisch eingeschnitten und gewürzt",
+              "Suppe und kalte Butter bereit",
+              "Küchenpapier ausgelegt"
+            ],
+            "workflow": [
+              "Röstzwiebeln zuerst, sie halten sich. Fleisch und Saft ganz am Ende."
+            ],
+            "progression": [
+              "Garstufe medium treffen.",
+              "Röstzwiebeln in zwei Durchgängen für maximale Knusprigkeit."
+            ]
+          }
+        },
+        {
+          "title": "Gurkensalat mit Sauerrahm",
+          "description": "Hauchdünne Gurken in cremiger Marinade, die schnellste Beilage zu Schnitzel und Laibchen.",
+          "category": "salad",
+          "servings": 4,
+          "prep_minutes": 10,
+          "cook_minutes": 0,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "vegetarisch",
+            "schnell",
+            "beilage",
+            "sommer",
+            "low calorie",
+            "glutenfrei"
+          ],
+          "nutrition": {
+            "kcal": 73,
+            "protein": 2,
+            "carbs": 5,
+            "fat": 5,
+            "fiber": 1,
+            "sugar": 4,
+            "salt": 0.8,
+            "note": "Pro Portion: eine halbe Gurke und 30 g Sauerrahm."
+          },
+          "ingredients": [
+            {
+              "amount": 2,
+              "unit": "Stk",
+              "name": "Salatgurken"
+            },
+            {
+              "amount": 125,
+              "unit": "g",
+              "name": "Sauerrahm"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Weißweinessig"
+            },
+            {
+              "amount": 1,
+              "unit": "Zehe",
+              "name": "Knoblauch"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Zucker"
+            },
+            {
+              "amount": 0.5,
+              "unit": "Bund",
+              "name": "Dill",
+              "note": "oder Schnittlauch"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Paprikapulver",
+              "note": "zum Bestreuen"
+            },
+            {
+              "name": "Salz"
+            },
+            {
+              "name": "Pfeffer"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Gurken schälen und auf dem Gurkenhobel hauchdünn hobeln. Leicht salzen und 5 Minuten ziehen lassen.",
+              "minutes": 5,
+              "technique": "Das Salz zieht Wasser aus den Gurken. So verwässert die Marinade nicht."
+            },
+            {
+              "text": "Sauerrahm mit Essig, gepresstem Knoblauch, Zucker, Pfeffer und gehacktem Dill verrühren."
+            },
+            {
+              "text": "Gurken mit den Händen gut ausdrücken und mit der Marinade vermischen.",
+              "check": "Die Marinade ist cremig und läuft nicht wässrig auf den Teller."
+            },
+            {
+              "text": "Mit Paprikapulver bestreuen und gleich servieren.",
+              "tip": "Erst kurz vor dem Essen anmachen, sonst werden die Gurken weich."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 12,
+            "skills": [
+              "Gurken hobeln",
+              "Gemüse entwässern"
+            ],
+            "mise_en_place": [
+              "Hobel und Schüssel bereit",
+              "Marinade angerührt"
+            ],
+            "workflow": [
+              "Gurken salzen, dann in der Wartezeit die Marinade rühren."
+            ],
+            "progression": [
+              "Mit Kernöl statt Sauerrahm als steirische Variante."
+            ]
+          }
+        },
+        {
+          "title": "Petersilerdäpfel",
+          "description": "Kleine Kartoffeln in Butter und Petersilie geschwenkt, die Beilage zu fast allem.",
+          "category": "side",
+          "servings": 4,
+          "prep_minutes": 5,
+          "cook_minutes": 20,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "vegetarisch",
+            "beilage",
+            "einfach",
+            "glutenfrei"
+          ],
+          "nutrition": {
+            "kcal": 189,
+            "protein": 4,
+            "carbs": 32,
+            "fat": 5,
+            "fiber": 4,
+            "sugar": 1,
+            "salt": 0.6,
+            "note": "Pro Portion: 200 g Kartoffeln und 10 g Butter."
+          },
+          "ingredients": [
+            {
+              "amount": 800,
+              "unit": "g",
+              "name": "Kartoffeln",
+              "note": "klein, festkochend"
+            },
+            {
+              "amount": 40,
+              "unit": "g",
+              "name": "Butter"
+            },
+            {
+              "amount": 1,
+              "unit": "Bund",
+              "name": "Petersilie"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Kümmel",
+              "note": "ganz, für das Kochwasser"
+            },
+            {
+              "name": "Salz"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Kartoffeln gründlich waschen und mit Kümmel in Salzwasser 20 Minuten kochen.",
+              "minutes": 20,
+              "check": "Ein Messer gleitet ohne Widerstand hinein."
+            },
+            {
+              "text": "Petersilie fein hacken."
+            },
+            {
+              "text": "Kartoffeln abgießen, kurz ausdampfen lassen und noch heiß schälen.",
+              "tip": "Eine Gabel in die Kartoffel stechen und die Schale mit einem kleinen Messer abziehen. So verbrennt man sich nicht."
+            },
+            {
+              "text": "Butter im Topf schmelzen, Kartoffeln und Petersilie darin schwenken und leicht salzen."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 25,
+            "skills": [
+              "Kartoffeln auf den Punkt kochen",
+              "Heiß schälen"
+            ],
+            "mise_en_place": [
+              "Kartoffeln gewaschen",
+              "Petersilie gehackt"
+            ],
+            "workflow": [
+              "Kartoffeln zuerst aufsetzen, dann das Hauptgericht beginnen."
+            ],
+            "progression": [
+              "Mit Schale servieren: kleine Heurige nur waschen."
+            ]
+          }
+        },
+        {
+          "title": "Palatschinken mit Marillenmarmelade",
+          "description": "Dünne Pfannkuchen, gerollt und mit Staubzucker bestreut.",
+          "category": "dessert",
+          "servings": 4,
+          "prep_minutes": 10,
+          "cook_minutes": 20,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "vegetarisch",
+            "süß",
+            "klassiker",
+            "günstig"
+          ],
+          "nutrition": {
+            "kcal": 297,
+            "protein": 9,
+            "carbs": 45,
+            "fat": 9,
+            "fiber": 1,
+            "sugar": 22,
+            "salt": 0.3,
+            "note": "Pro Portion: 2 Palatschinken mit je 1 EL Marmelade."
+          },
+          "ingredients": [
+            {
+              "amount": 150,
+              "unit": "g",
+              "name": "Mehl"
+            },
+            {
+              "amount": 300,
+              "unit": "ml",
+              "name": "Milch"
+            },
+            {
+              "amount": 2,
+              "unit": "Stk",
+              "name": "Eier"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Salz"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Zucker"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Rapsöl",
+              "note": "oder Butterschmalz"
+            },
+            {
+              "amount": 160,
+              "unit": "g",
+              "name": "Marillenmarmelade"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Staubzucker"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Mehl, Milch, Eier, Salz und Zucker glatt rühren und 10 Minuten rasten lassen.",
+              "minutes": 10,
+              "technique": "Erst Mehl mit der Hälfte der Milch glatt rühren, dann den Rest. So entstehen keine Klumpen."
+            },
+            {
+              "text": "Pfanne dünn mit Öl ausstreichen, eine Schöpfkelle Teig eingießen und durch Schwenken verteilen.",
+              "check": "Der Boden ist dünn bedeckt, durch den Teig schimmert fast die Pfanne."
+            },
+            {
+              "text": "Jeden Palatschinken pro Seite etwa 1 Minute goldgelb backen und auf einem Teller stapeln.",
+              "minutes": 12,
+              "mistake": "Zu früh wenden: Der Teig reißt. Wenden, wenn sich der Rand löst und die Oberfläche matt ist."
+            },
+            {
+              "text": "Mit Marmelade bestreichen, einrollen und mit Staubzucker bestreuen.",
+              "tip": "Auch gut mit Nutella, Zimtzucker oder als Topfenpalatschinken."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 30,
+            "skills": [
+              "Teig klumpenfrei rühren",
+              "Pfanne schwenken",
+              "Wenden ohne Reißen"
+            ],
+            "mise_en_place": [
+              "Teig gerastet",
+              "Schöpfkelle und Pinsel mit Öl",
+              "Teller zum Stapeln",
+              "Marmelade glatt gerührt"
+            ],
+            "workflow": [
+              "Palatschinken stapeln, sie bleiben so warm. Erst zum Schluss füllen."
+            ],
+            "progression": [
+              "Mit zwei Pfannen gleichzeitig backen.",
+              "Palatschinken in der Luft wenden."
+            ]
+          }
+        },
+        {
+          "title": "Topfenknödel mit Butterbröseln",
+          "description": "Flaumige Knödel aus Topfen, in süßen Butterbröseln gewälzt.",
+          "category": "dessert",
+          "servings": 4,
+          "prep_minutes": 40,
+          "cook_minutes": 15,
+          "difficulty": 2,
+          "tags": [
+            "österreichisch",
+            "vegetarisch",
+            "süß",
+            "klassiker"
+          ],
+          "nutrition": {
+            "kcal": 498,
+            "protein": 20,
+            "carbs": 55,
+            "fat": 22,
+            "fiber": 1,
+            "sugar": 20,
+            "salt": 0.4,
+            "note": "Pro Portion: 3 Knödel mit Bröseln."
+          },
+          "ingredients": [
+            {
+              "amount": 500,
+              "unit": "g",
+              "name": "Topfen",
+              "note": "Magerquark, gut abgetropft"
+            },
+            {
+              "amount": 50,
+              "unit": "g",
+              "name": "Butter",
+              "note": "weich, für den Teig"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Ei"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Eigelb"
+            },
+            {
+              "amount": 1,
+              "unit": "Pck",
+              "name": "Vanillezucker"
+            },
+            {
+              "amount": 1,
+              "unit": "Stk",
+              "name": "Bio-Zitrone",
+              "note": "Schale"
+            },
+            {
+              "amount": 120,
+              "unit": "g",
+              "name": "Weißbrotbrösel",
+              "note": "oder entrindetes Toastbrot, fein gerieben"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Salz"
+            },
+            {
+              "amount": 60,
+              "unit": "g",
+              "name": "Butter",
+              "note": "für die Brösel"
+            },
+            {
+              "amount": 80,
+              "unit": "g",
+              "name": "Semmelbrösel"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Zucker"
+            },
+            {
+              "amount": 1,
+              "unit": "EL",
+              "name": "Staubzucker"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Topfen in einem Tuch gut ausdrücken. Weiche Butter mit Ei, Eigelb, Vanillezucker, Zitronenschale und Salz cremig rühren, Topfen und Weißbrotbrösel unterrühren.",
+              "technique": "Je trockener der Topfen, desto weniger Brösel braucht der Teig und desto flaumiger die Knödel."
+            },
+            {
+              "text": "Teig zugedeckt 30 Minuten im Kühlschrank rasten lassen.",
+              "minutes": 30,
+              "mistake": "Ohne Rasten: Die Brösel quellen nicht und die Knödel zerfallen im Wasser."
+            },
+            {
+              "text": "Butter in einer Pfanne schmelzen, Semmelbrösel und Zucker darin unter Rühren goldbraun rösten.",
+              "minutes": 5,
+              "check": "Die Brösel duften nussig und sind gleichmäßig hellbraun."
+            },
+            {
+              "text": "Mit nassen Händen 12 Knödel formen, in leicht gesalzenes, siedendes Wasser legen und 12 Minuten ziehen lassen, nicht kochen.",
+              "minutes": 12,
+              "technique": "Sprudelndes Wasser reißt die Knödel auf. Es soll nur leicht wallen."
+            },
+            {
+              "text": "Knödel mit dem Schaumlöffel herausheben, in den Butterbröseln wälzen und mit Staubzucker bestreuen.",
+              "tip": "Dazu passt Zwetschkenröster oder Erdbeersauce."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 60,
+            "skills": [
+              "Topfenteig binden",
+              "Knödel formen",
+              "Ziehen lassen statt kochen"
+            ],
+            "mise_en_place": [
+              "Topfen ausgedrückt",
+              "Wasser siedet",
+              "Brösel geröstet",
+              "Schüssel mit Wasser für die Hände"
+            ],
+            "workflow": [
+              "Brösel in der Rastzeit rösten."
+            ],
+            "progression": [
+              "Mit einer Erdbeere oder Marille gefüllt."
+            ]
+          }
+        },
+        {
+          "title": "Grießkoch",
+          "description": "Cremiger Grießbrei mit Zimt und Zucker, warm vom Herd.",
+          "category": "dessert",
+          "servings": 2,
+          "prep_minutes": 2,
+          "cook_minutes": 10,
+          "difficulty": 1,
+          "tags": [
+            "österreichisch",
+            "vegetarisch",
+            "süß",
+            "schnell",
+            "günstig"
+          ],
+          "nutrition": {
+            "kcal": 337,
+            "protein": 12,
+            "carbs": 52,
+            "fat": 9,
+            "fiber": 1,
+            "sugar": 25,
+            "salt": 0.3,
+            "note": "Pro Portion: 250 ml Milch, 35 g Grieß, Zucker und Butter."
+          },
+          "ingredients": [
+            {
+              "amount": 500,
+              "unit": "ml",
+              "name": "Milch"
+            },
+            {
+              "amount": 70,
+              "unit": "g",
+              "name": "Weizengrieß"
+            },
+            {
+              "amount": 2,
+              "unit": "EL",
+              "name": "Zucker"
+            },
+            {
+              "amount": 1,
+              "unit": "Pck",
+              "name": "Vanillezucker"
+            },
+            {
+              "amount": 1,
+              "unit": "Prise",
+              "name": "Salz"
+            },
+            {
+              "amount": 10,
+              "unit": "g",
+              "name": "Butter"
+            },
+            {
+              "amount": 1,
+              "unit": "TL",
+              "name": "Zimt",
+              "note": "mit 1 EL Zucker gemischt, zum Bestreuen"
+            }
+          ],
+          "steps": [
+            {
+              "text": "Milch mit Zucker, Vanillezucker und Salz aufkochen.",
+              "minutes": 4,
+              "tip": "Den Topf vorher mit kaltem Wasser ausspülen, dann brennt die Milch weniger leicht an."
+            },
+            {
+              "text": "Hitze reduzieren und den Grieß unter ständigem Rühren mit dem Schneebesen einrieseln lassen.",
+              "mistake": "Grieß auf einmal hineinschütten: Es bilden sich Klumpen."
+            },
+            {
+              "text": "Unter Rühren 4 Minuten leise köcheln lassen, dann vom Herd nehmen und die Butter einrühren.",
+              "minutes": 4,
+              "check": "Der Brei ist cremig und fällt dick vom Löffel."
+            },
+            {
+              "text": "In Schüsseln füllen und mit Zimtzucker bestreuen.",
+              "tip": "Mit Kakaopulver, Apfelmus oder Beeren variieren."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 12,
+            "skills": [
+              "Milch kochen ohne Anbrennen",
+              "Grieß klumpenfrei einrühren"
+            ],
+            "mise_en_place": [
+              "Grieß abgewogen",
+              "Schneebesen bereit",
+              "Zimtzucker gemischt"
+            ],
+            "workflow": [
+              "Neben dem Topf bleiben, Milch kocht schnell über."
+            ],
+            "progression": [
+              "Mit Eischnee unterziehen für eine lockere Variante."
+            ]
+          }
+        }
+      ]
     }
   ]
 }

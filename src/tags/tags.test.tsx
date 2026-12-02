@@ -24,10 +24,10 @@ describe('tag helpers', () => {
 });
 
 describe('database-wide tags', () => {
-  it('knows presets and seed tags, and keeps an own tag after its last recipe is gone', async () => {
+  it('knows presets and seed tags, also those in use, and keeps an own tag after its last recipe is gone', async () => {
     await seedIfEmpty();
     expect(await allTags()).toEqual(expect.arrayContaining(['auflauf', 'italienisch']));
-    expect(await usedTags()).not.toContain('auflauf');
+    expect(await usedTags()).toEqual(expect.arrayContaining(['auflauf', 'österreichisch']));
 
     const oats = await byTitle('Overnight Oats mit Beeren');
     window.location.hash = `#/rezept/${oats.id}/bearbeiten`;
