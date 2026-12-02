@@ -59,12 +59,13 @@
 - Installation: `beforeinstallprompt` wird in `src/pwa/install.ts` früh abgefangen (Knopf "Installieren"); iPhone/iPad bekommen die Schritte "Teilen → Zum Home-Bildschirm". Hinweis in der Bibliothek ausblendbar, auf "Daten & Sicherung" immer sichtbar, solange nicht installiert.
 - Unterpfad lokal testen: `MSYS_NO_PATHCONV=1 BASE_PATH=/Cook-Book/ npm run test:e2e` (Git Bash verbiegt sonst den Pfad).
 - Icons: `public/icon.svg` ändern, dann `npm run generate-pwa-assets`.
+- Veröffentlichung: Repo `johann-koch/Cook-Book` (öffentlich), Push auf `main` → Actions → https://johann-koch.github.io/Cook-Book/. Commits mit der noreply-Adresse des Kontos (lokal in `.git/config` gesetzt).
 
 ## Phasen
 1. Grundgerüst, Bibliothek, Rezept, Kochmodus (fertig)
 2. KI-Import + Editor (fertig)
 3. Wochenplaner + Generator (fertig)
 4. Einkaufsliste (fertig)
-5. Backup/Export, Kochbuch umbenennen/löschen, Feinschliff, GitHub Pages
+5. Backup/Export, Kochbuch umbenennen/löschen, Feinschliff, GitHub Pages (fertig)
 6. Ideen aus `docs/IDEEN.md`
 7. Englische Oberfläche und Startrezepte
