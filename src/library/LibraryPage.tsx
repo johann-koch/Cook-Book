@@ -1,20 +1,18 @@
-import { HardDrive, PlusCircle, Settings } from 'lucide-react';
+import { HardDrive, Plus, PlusCircle, Settings } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { db } from '../db/db';
+import { cookbookCounts, createCookbook } from '../db/actions';
 import { Empty, Page, RecipeRow } from '../ui/ui';
 import { NewPlanButton, PlanCard, usePlanCounts } from '../plans/PlansPage';
-import { CookbookTile, TILE_GRID } from './CookbookTile';
+import { CookbookTile, FavoritesTile, TILE_GRID } from './CookbookTile';
 
 export function LibraryPage() {
   const cookbooks = useLiveQuery(async () => (await db.cookbooks.toArray()).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || a.title.localeCompare(b.title, 'de')), []);
-  const counts = useLiveQuery(async () => {
-    const map = new Map<number, number>();
-    await db.recipes.each((r) => r.cookbookId !== undefined && map.set(r.cookbookId, (map.get(r.cookbookId) ?? 0) + 1));
-    return map;
-  }, []);
+  const counts = useLiveQuery(cookbookCounts, []);
   const plans = useLiveQuery(() => db.plans.orderBy('createdAt').reverse().toArray(), []);
   const planCounts = usePlanCounts();
+  const favorites = useLiveQuery(() => db.recipes.filter((r) => !!r.favorite).count(), []);
   const recent = useLiveQuery(() => db.recipes.orderBy('createdAt').reverse().limit(6).toArray(), []);
 
   return (
@@ -32,17 +30,23 @@ export function LibraryPage() {
       </div>
 
       <section aria-labelledby="h-books" className="mb-10">
-        <h2 id="h-books" className="mb-3 text-xl font-semibold">
-          Kochbücher
-        </h2>
-        {cookbooks?.length === 0 && <Empty>Noch keine Kochbücher.</Empty>}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="h-books" className="text-xl font-semibold">
+            Kochbücher
+          </h2>
+          <NewCookbookButton />
+        </div>
         <ul className={TILE_GRID}>
+          <li>
+            <FavoritesTile count={favorites ?? 0} />
+          </li>
           {cookbooks?.map((b) => (
             <li key={b.id}>
               <CookbookTile book={b} count={counts?.get(b.id) ?? 0} />
             </li>
           ))}
         </ul>
+        {cookbooks?.length === 0 && <p className="mt-3 text-muted">Noch keine eigenen Kochbücher.</p>}
       </section>
 
       <section aria-labelledby="h-plans" className="mb-10">
@@ -70,5 +74,20 @@ export function LibraryPage() {
         Daten & Sicherung
       </Link>
     </Page>
+  );
+}
+
+/** Creates an empty cookbook and opens it with its settings, like a new playlist. */
+export function NewCookbookButton({ className = '' }: { className?: string }) {
+  const navigate = useNavigate();
+  return (
+    <button
+      type="button"
+      onClick={async () => navigate(`/kochbuch/${await createCookbook('Neues Kochbuch')}?bearbeiten=1`)}
+      className={`flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border ${className}`}
+    >
+      <Plus size={18} aria-hidden />
+      Neues Kochbuch
+    </button>
   );
 }

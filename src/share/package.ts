@@ -18,7 +18,11 @@ export interface PackageCookbook {
   color: string;
   pinned?: boolean;
 }
-export type PackageRecipe = RecipeData & { ref: number; cookbookRef?: number };
+/**
+ * cookbookRefs: all cookbooks of the recipe in this file. cookbookRef (the first one) is still written,
+ * so app versions from before multiple cookbooks per recipe can read the file.
+ */
+export type PackageRecipe = RecipeData & { ref: number; cookbookRef?: number; cookbookRefs?: number[] };
 export interface PackagePlan {
   ref: number;
   name: string;
@@ -53,10 +57,12 @@ function pack(kind: PackageKind, title: string, parts: Partial<SharePackage>): S
   return { app: 'kochbuch', format: 1, kind, title, exportedAt: new Date().toISOString(), language: lang, cookbooks: [], recipes: [], plans: [], ...parts };
 }
 
-function packRecipes(recipes: Recipe[], withCookbook: boolean): PackageRecipe[] {
+/** books: the cookbooks that are part of the file; memberships in other cookbooks are not sent. */
+function packRecipes(recipes: Recipe[], books: ReadonlySet<number> = new Set()): PackageRecipe[] {
   return recipes.map((r) => {
-    const { cookbookId, ...rest } = strip(r);
-    return { ...rest, ref: r.id, ...(withCookbook && cookbookId !== undefined ? { cookbookRef: cookbookId } : {}) };
+    const { cookbookIds, ...rest } = strip(r);
+    const refs = cookbookIds.filter((id) => books.has(id));
+    return { ...rest, ref: r.id, ...(refs.length ? { cookbookRef: refs[0], cookbookRefs: refs } : {}) };
   });
 }
 
@@ -74,13 +80,13 @@ function packPlan(plan: WeekPlan, entries: { day: number; meal: Meal; recipeId: 
 
 export async function exportRecipe(id: number): Promise<SharePackage> {
   const r = (await db.recipes.get(id))!;
-  return pack('recipe', r.title, { recipes: packRecipes([r], false) });
+  return pack('recipe', r.title, { recipes: packRecipes([r]) });
 }
 
 export async function exportCookbook(id: number): Promise<SharePackage> {
   const book = (await db.cookbooks.get(id))!;
-  const recipes = await db.recipes.where('cookbookId').equals(id).toArray();
-  return pack('cookbook', book.title, { cookbooks: [{ ref: book.id, ...strip(book) }], recipes: packRecipes(recipes, true) });
+  const recipes = await db.recipes.where('cookbookIds').equals(id).toArray();
+  return pack('cookbook', book.title, { cookbooks: [{ ref: book.id, ...strip(book) }], recipes: packRecipes(recipes, new Set([id])) });
 }
 
 /** A plan travels with its recipes, so the receiver can cook it; with `shopping` also the ticks and own items. */
@@ -90,7 +96,7 @@ export async function exportPlan(id: number, kind: 'plan' | 'shopping' = 'plan')
   const recipes = (await db.recipes.bulkGet([...new Set(entries.map((e) => e.recipeId))])).filter((r): r is Recipe => !!r);
   const known = new Set(recipes.map((r) => r.id));
   const shopping = kind === 'shopping' ? await db.shopping.where('planId').equals(id).toArray() : undefined;
-  return pack(kind, plan.name, { recipes: packRecipes(recipes, false), plans: [packPlan(plan, entries.filter((e) => known.has(e.recipeId)), shopping)] });
+  return pack(kind, plan.name, { recipes: packRecipes(recipes), plans: [packPlan(plan, entries.filter((e) => known.has(e.recipeId)), shopping)] });
 }
 
 export async function exportBackup(): Promise<SharePackage> {
@@ -104,7 +110,7 @@ export async function exportBackup(): Promise<SharePackage> {
   ]);
   return pack('backup', 'Sicherung', {
     cookbooks: cookbooks.map((b) => ({ ref: b.id, ...strip(b) })),
-    recipes: packRecipes(recipes, true),
+    recipes: packRecipes(recipes, new Set(cookbooks.map((b) => b.id))),
     plans: plans.map((p) =>
       packPlan(
         p,
@@ -148,14 +154,14 @@ export function readPackage(content: string): SharePackage {
     const ref = isObj(raw) ? num(raw.ref) : undefined;
     const recipe = parseRecipe(raw, `Rezept ${i + 1}`, errors, []);
     if (recipe && ref !== undefined) {
-      const cookbookRef = num((raw as Obj).cookbookRef);
+      const refs = [...new Set([...arr((raw as Obj).cookbookRefs).map(num), num((raw as Obj).cookbookRef)].filter((r): r is number => r !== undefined))];
       const language = (raw as Obj).language;
       // Favorites are personal: only a backup brings them back.
       const favorite = kind === 'backup' && (raw as Obj).favorite === true;
       recipes.push({
         ...recipe,
         ref,
-        ...(cookbookRef !== undefined ? { cookbookRef } : {}),
+        ...(refs.length ? { cookbookRef: refs[0], cookbookRefs: refs } : {}),
         ...(language === 'de' || language === 'en' ? { language } : {}),
         ...(favorite ? { favorite } : {}),
       });
@@ -288,14 +294,22 @@ export async function importPackage(pkg: SharePackage, options: ImportOptions = 
     const recipeIds = new Map<number, number>();
     let added = 0;
     for (const recipe of pkg.recipes) {
-      const { ref, cookbookRef, ...data } = recipe;
+      const { ref, cookbookRef: _first, cookbookRefs, ...data } = recipe;
+      const fromFile = (cookbookRefs ?? []).map((r) => bookIds.get(r)).filter((id): id is number => id !== undefined);
+      const cookbookIds = fromFile.length ? fromFile : options.targetCookbookId !== undefined ? [options.targetCookbookId] : [];
       const known = byPrint.get(fingerprint(recipe));
       if (known !== undefined) {
+        // Already here: it only joins the cookbooks of the file.
+        await db.recipes
+          .where('id')
+          .equals(known)
+          .modify((r) => {
+            r.cookbookIds = [...new Set([...r.cookbookIds, ...cookbookIds])];
+          });
         recipeIds.set(ref, known);
         continue;
       }
-      const cookbookId = cookbookRef !== undefined ? bookIds.get(cookbookRef) : options.targetCookbookId;
-      const id = await db.recipes.add({ language: pkg.language, ...data, cookbookId, createdAt: now + order++ } as Recipe);
+      const id = await db.recipes.add({ language: pkg.language, ...data, cookbookIds, createdAt: now + order++ } as Recipe);
       byPrint.set(fingerprint(recipe), id);
       recipeIds.set(ref, id);
       added++;

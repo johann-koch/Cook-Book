@@ -3,22 +3,21 @@ import { CookbookSettings } from './CookbookSettings';
 import { ShareButton } from '../share/ShareButton';
 import { exportCookbook } from '../share/package';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Link, useParams } from 'react-router-dom';
-import { Pin, Plus, Settings2 } from 'lucide-react';
-import { setPinned } from '../db/actions';
-import { CATEGORIES, CATEGORY_LABEL, db } from '../db/db';
-import { BackButton, Empty, Page, RecipeRow } from '../ui/ui';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Pin, Plus, Settings2, Sparkles } from 'lucide-react';
+import { setInCookbook, setPinned } from '../db/actions';
+import { RecipePicker } from '../plans/RecipePicker';
+import { CATEGORIES, CATEGORY_LABEL, db, type Recipe } from '../db/db';
+import { BackButton, Empty, Page, RecipeRow, recipeCount } from '../ui/ui';
 
 export function CookbookPage() {
   const id = Number(useParams().id);
-  const [editing, setEditing] = useState(false);
+  const [params, setParams] = useSearchParams();
+  // A freshly created cookbook opens with its settings, so it gets a name right away.
+  const [editing, setEditing] = useState(params.has('bearbeiten'));
+  const [adding, setAdding] = useState(false);
   const book = useLiveQuery(() => db.cookbooks.get(id), [id]);
-  const recipes = useLiveQuery(() => db.recipes.where('cookbookId').equals(id).toArray(), [id]);
-  // Chapters in menu order (breakfast ... drink), recipes alphabetical within.
-  const chapters = CATEGORIES.map((category) => ({
-    category,
-    recipes: (recipes ?? []).filter((r) => r.category === category).sort((a, b) => a.title.localeCompare(b.title, 'de')),
-  })).filter((c) => c.recipes.length > 0);
+  const recipes = useLiveQuery(() => db.recipes.where('cookbookIds').equals(id).toArray(), [id]);
 
   if (book === undefined && recipes !== undefined) {
     return (
@@ -44,16 +43,17 @@ export function CookbookPage() {
             <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{book.title}</h1>
             {book.description && <p className="mt-1 text-muted">{book.description}</p>}
             <p className="mt-1 text-sm text-muted">
-              {[book.author, `${recipes?.length ?? 0} Rezepte`].filter(Boolean).join(' · ')}
+              {[book.author, recipeCount(recipes?.length ?? 0)].filter(Boolean).join(' · ')}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link
-                to={`/neu?kochbuch=${book.id}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border"
+              <button
+                type="button"
+                onClick={() => setAdding(true)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-contrast hover:brightness-110"
               >
                 <Plus size={18} aria-hidden />
-                Rezept hinzufügen
-              </Link>
+                Rezepte hinzufügen
+              </button>
               <button
                 type="button"
                 aria-pressed={!!book.pinned}
@@ -83,20 +83,65 @@ export function CookbookPage() {
           </div>
         </header>
       )}
-      {editing && book && <CookbookSettings book={book} recipeCount={recipes?.length ?? 0} onClose={() => setEditing(false)} />}
-      {recipes?.length === 0 && <Empty>Dieses Kochbuch ist noch leer.</Empty>}
-      {chapters.map(({ category, recipes: list }) => (
-        <section key={category} aria-labelledby={`ch-${category}`} className="mb-6">
-          <h2 id={`ch-${category}`} className="mb-1 text-sm font-semibold tracking-wide text-muted uppercase">
-            {CATEGORY_LABEL[category]}
-          </h2>
-          <ul className="grid gap-1 lg:grid-cols-2">
-            {list.map((r) => (
-              <RecipeRow key={r.id} recipe={r} />
-            ))}
-          </ul>
-        </section>
-      ))}
+      {editing && book && (
+        <CookbookSettings
+          book={book}
+          isNew={params.has('bearbeiten')}
+          recipeCount={recipes?.length ?? 0}
+          onClose={() => {
+            setEditing(false);
+            if (params.has('bearbeiten')) setParams({}, { replace: true });
+          }}
+        />
+      )}
+      {adding && book && (
+        <RecipePicker
+          title={`Zu „${book.title}“ hinzufügen`}
+          selected={new Set(recipes?.map((r) => r.id))}
+          onPick={(r) => void setInCookbook(r.id, book.id, !r.cookbookIds.includes(book.id))}
+          onClose={() => setAdding(false)}
+          footer={
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Link
+                to={`/neu?kochbuch=${book.id}`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-accent hover:bg-surface-2"
+              >
+                <Sparkles size={18} aria-hidden />
+                Neues Rezept importieren
+              </Link>
+              <button
+                type="button"
+                onClick={() => setAdding(false)}
+                className="min-h-11 rounded-full bg-accent px-5 text-sm font-semibold text-accent-contrast hover:brightness-110"
+              >
+                Fertig
+              </button>
+            </div>
+          }
+        />
+      )}
+      {recipes?.length === 0 && <Empty>Dieses Kochbuch ist noch leer. Über „Rezepte hinzufügen“ Rezepte aus deiner Sammlung auswählen.</Empty>}
+      <Chapters recipes={recipes ?? []} />
     </Page>
   );
+}
+
+/** Recipes as chapters in menu order (breakfast ... drink), alphabetical within. */
+export function Chapters({ recipes }: { recipes: Recipe[] }) {
+  const chapters = CATEGORIES.map((category) => ({
+    category,
+    list: recipes.filter((r) => r.category === category).sort((a, b) => a.title.localeCompare(b.title, 'de')),
+  })).filter((c) => c.list.length > 0);
+  return chapters.map(({ category, list }) => (
+    <section key={category} aria-labelledby={`ch-${category}`} className="mb-6">
+      <h2 id={`ch-${category}`} className="mb-1 text-sm font-semibold tracking-wide text-muted uppercase">
+        {CATEGORY_LABEL[category]}
+      </h2>
+      <ul className="grid gap-1 lg:grid-cols-2">
+        {list.map((r) => (
+          <RecipeRow key={r.id} recipe={r} />
+        ))}
+      </ul>
+    </section>
+  ));
 }

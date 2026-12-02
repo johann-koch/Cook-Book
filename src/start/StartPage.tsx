@@ -19,7 +19,7 @@ export function StartPage() {
   const favorites = useLiveQuery(async () => (await db.recipes.filter((r) => !!r.favorite).toArray()).sort((a, b) => a.title.localeCompare(b.title, 'de')), []);
   const pinned = useLiveQuery(async () => {
     const books = (await db.cookbooks.filter((b) => !!b.pinned).toArray()).sort((a, b) => a.title.localeCompare(b.title, 'de'));
-    const counts = await Promise.all(books.map((b) => db.recipes.where('cookbookId').equals(b.id).count()));
+    const counts = await Promise.all(books.map((b) => db.recipes.where('cookbookIds').equals(b.id).count()));
     return books.map((book, i) => ({ book, count: counts[i]! }));
   }, []);
   const today = new Date();
@@ -63,7 +63,7 @@ export function StartPage() {
             <Heart size={20} aria-hidden className="text-accent" />
             Favoriten
           </h2>
-          {favorites && favorites.length > MAX_FAVORITES && <MoreLink to="/rezepte?favoriten=1">Alle {favorites.length}</MoreLink>}
+          {favorites && favorites.length > MAX_FAVORITES && <MoreLink to="/favoriten">Alle {favorites.length}</MoreLink>}
         </div>
         {favorites?.length === 0 && <Empty>Noch keine Favoriten. Im Rezept auf das Herz tippen.</Empty>}
         <ul className="grid gap-1 lg:grid-cols-2">{favorites?.slice(0, MAX_FAVORITES).map((r) => <RecipeRow key={r.id} recipe={r} />)}</ul>

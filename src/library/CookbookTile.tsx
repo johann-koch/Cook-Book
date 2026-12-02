@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Pin } from 'lucide-react';
+import { Heart, Pin } from 'lucide-react';
 import type { Cookbook } from '../db/db';
+import { recipeCount } from '../ui/ui';
 
 /** Album-style cover with title and recipe count, used in the library and on the start page. */
 export function CookbookTile({ book, count }: { book: Cookbook; count: number }) {
@@ -15,7 +16,22 @@ export function CookbookTile({ book, count }: { book: Cookbook; count: number })
       </span>
       <span className="flex flex-col">
         <span className="truncate font-medium">{book.title}</span>
-        <span className="text-sm text-muted">{count} Rezepte</span>
+        <span className="text-sm text-muted">{recipeCount(count)}</span>
+      </span>
+    </Link>
+  );
+}
+
+/** The built-in favorites collection, always first in the library (like "liked songs"). */
+export function FavoritesTile({ count }: { count: number }) {
+  return (
+    <Link to="/favoriten" className="group flex flex-col gap-2 rounded-xl">
+      <span className="relative flex aspect-square items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent/50 text-accent-contrast shadow-lg transition-transform group-hover:scale-[1.02]">
+        <Heart size={48} aria-hidden fill="currentColor" />
+      </span>
+      <span className="flex flex-col">
+        <span className="truncate font-medium">Favoriten</span>
+        <span className="text-sm text-muted">{recipeCount(count)}</span>
       </span>
     </Link>
   );

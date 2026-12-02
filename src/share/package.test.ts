@@ -27,9 +27,9 @@ describe('share package', () => {
     expect(preview).toMatchObject({ newRecipes: 6, knownRecipes: 0, cookbooks: [{ title: 'Italienisch', exists: false }] });
     await importPackage(pkg);
     const imported = await byTitle('Spaghetti Carbonara');
-    const { id: _a, cookbookId: _b, createdAt: _c, ...expected } = carbonara;
+    const { id: _a, cookbookIds: _b, createdAt: _c, ...expected } = carbonara;
     expect(imported).toMatchObject(expected);
-    expect((await db.cookbooks.get(imported.cookbookId!))!.title).toBe('Italienisch');
+    expect((await db.cookbooks.get(imported.cookbookIds[0]!))!.title).toBe('Italienisch');
 
     // Importing the same file again adds nothing.
     expect(await previewImport(pkg)).toMatchObject({ newRecipes: 0, knownRecipes: 6, cookbooks: [{ exists: true }] });
@@ -45,7 +45,7 @@ describe('share package', () => {
     await emptyDevice();
     const book = await db.cookbooks.add({ title: 'Von Freunden', color: '#000', createdAt: 0 } as never);
     const r = await importPackage(pkg, { targetCookbookId: book });
-    expect((await db.recipes.get(r.recipeIds[0]!))!.cookbookId).toBe(book);
+    expect((await db.recipes.get(r.recipeIds[0]!))!.cookbookIds).toEqual([book]);
   });
 
   it('sends a week plan with its recipes, and a shopping list with its ticks', async () => {

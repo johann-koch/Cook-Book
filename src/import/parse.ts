@@ -4,7 +4,7 @@ import { isUnitCode, normalizeUnit } from '../recipes/units';
 import { normalizeTags } from '../tags/presets';
 import { checkNutrition } from '../nutrition/nutrition';
 
-export type RecipeData = Omit<Recipe, 'id' | 'cookbookId' | 'createdAt'>;
+export type RecipeData = Omit<Recipe, 'id' | 'cookbookIds' | 'createdAt'>;
 
 export interface ImportResult {
   recipes: RecipeData[];

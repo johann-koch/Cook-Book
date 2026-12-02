@@ -6,6 +6,7 @@ import { db, type Recipe } from '../db/db';
 
 const recipe: Omit<Recipe, 'id'> = {
   title: 'Trainingsrezept',
+  cookbookIds: [],
   category: 'main',
   servings: 2,
   prepMinutes: 5,

@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate } from 'react-router-dom';
 import { CalendarDays, Plus } from 'lucide-react';
 import { db, type WeekPlan } from '../db/db';
-import { Empty, Page } from '../ui/ui';
+import { Empty, Page, recipeCount } from '../ui/ui';
 import { createPlan } from './actions';
 
 export function usePlanCounts() {
@@ -25,7 +25,7 @@ export function PlanCard({ plan, count }: { plan: WeekPlan; count: number }) {
         <span className="flex flex-col">
           <span className="truncate font-medium">{plan.name}</span>
           <span className="text-sm text-muted">
-            {daysSummary(plan.days)} · {count} Rezepte
+            {daysSummary(plan.days)} · {recipeCount(count)}
           </span>
         </span>
       </Link>

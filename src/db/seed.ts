@@ -36,17 +36,17 @@ export async function seedIfEmpty(): Promise<void> {
 
       for (const recipe of book.recipes) {
         const same = version === 0 ? [] : await db.recipes.filter((r) => r.title === recipe.title).toArray();
-        const fromStarter = legacy && same.find((r) => r.cookbookId === legacy.id);
+        const fromStarter = legacy && same.find((r) => r.cookbookIds.includes(legacy.id));
         if (fromStarter) {
           // Keep the user's id (plans point to it) and edits; only move it and add what is new.
           const unchanged = fromStarter.steps.length === recipe.steps.length && fromStarter.steps.every((s, i) => s.text === recipe.steps[i]!.text);
           await db.recipes.update(fromStarter.id!, {
-            cookbookId,
+            cookbookIds: [...fromStarter.cookbookIds.filter((b) => b !== legacy.id), cookbookId],
             trainer: fromStarter.trainer ?? recipe.trainer,
             ...(unchanged ? { steps: recipe.steps.map((s, i) => ({ ...s, ...fromStarter.steps[i] })) } : {}),
           });
         } else if (same.length === 0) {
-          await db.recipes.add({ ...recipe, cookbookId, createdAt: now + order++ } as Recipe);
+          await db.recipes.add({ ...recipe, cookbookIds: [cookbookId], createdAt: now + order++ } as Recipe);
         }
         if (version > 0 && version < 3) {
           // Existing copies: add nutrition if they have none, and the new tags; the user's edits stay.
@@ -60,7 +60,7 @@ export async function seedIfEmpty(): Promise<void> {
       }
     }
 
-    if (legacy && (await db.recipes.where('cookbookId').equals(legacy.id!).count()) === 0) await db.cookbooks.delete(legacy.id!);
+    if (legacy && (await db.recipes.where('cookbookIds').equals(legacy.id!).count()) === 0) await db.cookbooks.delete(legacy.id!);
     await db.meta.put({ key: 'seedVersion', value: SEED_VERSION });
   });
 }

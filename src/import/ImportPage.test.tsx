@@ -36,7 +36,7 @@ describe('ImportPage', () => {
     expect(await screen.findByRole('heading', { name: 'Pfannkuchen' })).toBeInTheDocument();
     const book = await db.cookbooks.where('title').equals('Omas Küche').first();
     const saved = await db.recipes.where('title').equals('Pfannkuchen').first();
-    expect(saved?.cookbookId).toBe(book?.id);
+    expect(saved?.cookbookIds).toEqual([book?.id]);
     vi.unstubAllGlobals();
   });
 

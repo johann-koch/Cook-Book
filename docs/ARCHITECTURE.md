@@ -11,6 +11,7 @@
 - Phase 5 fertig bis auf die Veröffentlichung: Kochbuch bearbeiten/löschen, Installationshinweis (`src/pwa/InstallHint.tsx`), Test unter Unterpfad `/Cook-Book/`.
 - Phase 5 veröffentlicht (GitHub Pages).
 - Phase 6 läuft: Tags fertig (Auswahl-Chips im Editor, Stichworte im Rezept verlinkt, Filter in der Rezeptliste, Vorgaben in der Prompt). Nährwerte fertig. Einstellungen fertig (`/einstellungen`). Startseite fertig (`/`, Bibliothek jetzt `/bibliothek`). Weitere Ideen in `docs/IDEEN.md`.
+- Spotify-Konzept fertig (DB v4): Rezepte = Songs, Kochbücher = Alben, Wochenpläne = Playlists. Ein Rezept kann in mehreren Kochbüchern stehen. Bibliothek: "Neues Kochbuch" (wie "Neuer Wochenplan"), Favoriten als eigenes Kochbuch zuerst (`/favoriten`, wie "Lieblingssongs"). Im Kochbuch "Rezepte hinzufügen" = Auswahlliste aller Rezepte (Import nur noch als Link darin). Im Rezept "Zu Kochbuch hinzufügen" (Häkchen je Kochbuch, Favoriten, neues Kochbuch).
 - Danach Phase 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
@@ -28,7 +29,7 @@
 - `src/import/` – KI-Prompt (`prompt.ts`), toleranter Parser (`parse.ts`), Import-Seite; Testantwort einer KI in `fixtures/`
 - `src/app/AppShell.tsx` – Layout: Tab-Leiste unten (< md), Seitenleiste (≥ md, ab lg mit Text)
 - `src/ui/ui.tsx` – kleine gemeinsame Bausteine (Page, BackButton, RecipeRow, Empty)
-- `src/library/` – Bibliothek (Kochbücher, Wochenpläne, zuletzt hinzugefügt), Kochbuch-Ansicht
+- `src/library/` – Bibliothek (Favoriten-Kachel, Kochbücher, Wochenpläne, zuletzt hinzugefügt), Kochbuch-Ansicht mit Kapiteln (`Chapters`), Favoriten-Seite, "Zu Kochbuch hinzufügen" (`AddToCookbook.tsx`). Rezepte zu Kochbuch/Favoriten hinzufügen nutzt `RecipePicker` mit `selected` (Mehrfachauswahl).
 - `src/plans/` – Wochenpläne: Liste, Plan-Ansicht, Einstellungen, Rezeptauswahl, "Zum Wochenplan", Generator (`generate.ts`, reine Funktion), Schreibaktionen (`actions.ts`)
 - `src/ui/Sheet.tsx` – Dialog: unten auf dem Handy, mittig ab sm
 - `src/recipes/` – Rezeptliste/Suche, Rezeptansicht, Kochmodus, Editor (`RecipeEditor.tsx`, Formularzustand `draft.ts`), Formatierung, Einheiten (`units.ts`)
@@ -36,14 +37,15 @@
 - `src/pwa/` – Service-Worker-Registrierung, Update-Hinweis
 - Tests neben dem Code (`*.test.ts(x)`), Setup `src/test/setup.ts`; Browsertest `tests/e2e/run.mjs`
 
-## Datenmodell (Dexie `cookbook-db`, Version 2)
+## Datenmodell (Dexie `cookbook-db`, Version 4)
 - `cookbooks`: Titel, Autor, Farbe
-- `recipes`: Kategorie (feste Liste `CATEGORIES`), Portionen, Zeiten, Schwierigkeit 1–3, Tags, `ingredients[]` {name, amount?, unit?, note?, group?}, `steps[]` {text, minutes?, tip?, technique?, mistake?, speed?, check?}, `trainer?` {targetMinutes?, skills, miseEnPlace, workflow, progression}, `nutrition?` {kcal, protein, carbs, fat, fiber?, sugar?, salt?, note?} pro Portion (ohne Index, daher keine neue DB-Version), `language?`. Kategorie als Id (`main`), Einheit als Code (`tbsp`), Anzeige über `labels.ts`
+- `recipes`: `cookbookIds[]` (Multi-Index; leer = in keinem Kochbuch, wie ein Song ohne Album in der Sammlung), `favorite?`, Kategorie (feste Liste `CATEGORIES`), Portionen, Zeiten, Schwierigkeit 1–3, Tags, `ingredients[]` {name, amount?, unit?, note?, group?}, `steps[]` {text, minutes?, tip?, technique?, mistake?, speed?, check?}, `trainer?` {targetMinutes?, skills, miseEnPlace, workflow, progression}, `nutrition?` {kcal, protein, carbs, fat, fiber?, sugar?, salt?, note?} pro Portion (ohne Index, daher keine neue DB-Version), `language?`. Kategorie als Id (`main`), Einheit als Code (`tbsp`), Anzeige über `labels.ts`
 - `plans`: Name, Kochtage (`days`: Wochentage 0 = Montag, z. B. [0, 1, 4]), Mahlzeiten, Personen (Standard-Portionen)
 - `planEntries` (Tag, Mahlzeit fruehstueck/mittag/abend, Rezept, Portionen, Reihenfolge; mehrere pro Mahlzeit). Einträge ausgeblendeter Tage/Mahlzeiten bleiben gespeichert, werden aber nicht angezeigt und nicht eingeplant.
 - `shopping`: Haken (Schlüssel = normalisierter Zutatenname, damit Haken Planänderungen überstehen) und eigene Posten pro Plan
 - `sessions`: Kochtrainer-Durchläufe (Gesamtzeit, Zeit je Schritt, Bewertung, Notiz)
 - `meta`: z. B. `seedVersion`
+- Version 4 wandelt `cookbookId` in `cookbookIds` um. Kochbuch löschen "mit Rezepten" löscht nur Rezepte, die in keinem anderen Kochbuch stehen. Dateien tragen `cookbookRefs` (alte Dateien `cookbookRef`); ein bekanntes Rezept tritt beim Import den Kochbüchern der Datei bei.
 - Version 3 wandelt die alte Tageszahl in eine Liste von Wochentagen um.
 - Version 2 wandelt deutsche Kategorie-/Einheitentexte aus Version 1 in Ids/Codes um.
 

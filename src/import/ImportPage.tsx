@@ -226,7 +226,7 @@ function Preview({ recipe }: { recipe: RecipeData }) {
         </summary>
         <div className="grid gap-6 border-t border-border p-4 md:grid-cols-[minmax(14rem,18rem)_1fr]">
           <div>
-            <Ingredients recipe={{ ...recipe, id: 0, createdAt: 0 }} factor={1} />
+            <Ingredients recipe={{ ...recipe, id: 0, cookbookIds: [], createdAt: 0 }} factor={1} />
             {recipe.nutrition && <NutritionCard nutrition={recipe.nutrition} servings={recipe.servings} />}
           </div>
           <ol className="flex list-decimal flex-col gap-2 pl-5">

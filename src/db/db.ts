@@ -75,7 +75,8 @@ export interface Cookbook {
 
 export interface Recipe {
   id: number;
-  cookbookId?: number;
+  /** Cookbooks the recipe is in, like a song in several playlists; empty = only under Rezepte. */
+  cookbookIds: number[];
   title: string;
   description?: string;
   category: Category;
@@ -198,5 +199,18 @@ db.version(3).upgrade(async (tx) => {
       if (typeof p.days === 'number') p.days = Array.from({ length: Math.min(7, Math.max(1, p.days)) }, (_, d) => d);
     });
 });
+
+// v4: a recipe can be in several cookbooks (cookbookId -> cookbookIds).
+db.version(4)
+  .stores({ recipes: '++id, *cookbookIds, category, title, *tags, createdAt' })
+  .upgrade(async (tx) => {
+    await tx
+      .table('recipes')
+      .toCollection()
+      .modify((r: Recipe & { cookbookId?: number }) => {
+        r.cookbookIds = r.cookbookId !== undefined ? [r.cookbookId] : [];
+        delete r.cookbookId;
+      });
+  });
 
 export const totalMinutes = (r: Pick<Recipe, 'prepMinutes' | 'cookMinutes'>) => r.prepMinutes + r.cookMinutes;

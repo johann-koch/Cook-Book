@@ -3,12 +3,13 @@ import { exportRecipe } from '../share/package';
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { CalendarPlus, ChefHat, Clock, Dumbbell, Gauge, Heart, Lightbulb, Minus, Pencil, Plus, Trophy } from 'lucide-react';
+import { BookPlus, CalendarPlus, ChefHat, Clock, Dumbbell, Gauge, Heart, Lightbulb, Minus, Pencil, Plus, Trophy } from 'lucide-react';
 import { setFavorite } from '../db/actions';
 import { formatClock } from '../timers/timers';
 import { NutritionCard } from '../nutrition/NutritionCard';
 import { useSettings } from '../settings/settings';
 import { AddToPlan } from '../plans/AddToPlan';
+import { AddToCookbook } from '../library/AddToCookbook';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
 import { formatMinutes, formatQuantity, groupIngredients } from './format';
@@ -34,6 +35,8 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
   const [servings, setServings] = useState(() => Number(params.get('portionen')) || recipe.servings);
   const factor = servings / recipe.servings;
   const [planning, setPlanning] = useState(false);
+  const [collecting, setCollecting] = useState(false);
+  const books = useLiveQuery(async () => (await db.cookbooks.bulkGet(recipe.cookbookIds)).filter((b) => !!b), [recipe.cookbookIds.join()]);
   const sessions = useLiveQuery(() => db.sessions.where('recipeId').equals(recipe.id).toArray(), [recipe.id]);
   const best = sessions?.length ? Math.min(...sessions.map((s) => s.totalSeconds)) : undefined;
 
@@ -103,6 +106,19 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
           )}
           {recipe.source && <li className="text-muted">Quelle: {recipe.source}</li>}
         </ul>
+        {books && books.length > 0 && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-1 text-sm text-muted">
+            In
+            {books.map((b, i) => (
+              <span key={b!.id}>
+                <Link to={`/kochbuch/${b!.id}`} className="inline-flex min-h-11 items-center font-medium text-text hover:text-accent">
+                  {b!.title}
+                </Link>
+                {i < books.length - 1 && ','}
+              </span>
+            ))}
+          </p>
+        )}
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
             to={`/rezept/${recipe.id}/kochen?portionen=${servings}`}
@@ -126,8 +142,17 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
             <CalendarPlus size={20} aria-hidden />
             Zum Wochenplan
           </button>
+          <button
+            type="button"
+            onClick={() => setCollecting(true)}
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
+          >
+            <BookPlus size={20} aria-hidden />
+            Zu Kochbuch hinzufügen
+          </button>
           <ShareButton load={() => exportRecipe(recipe.id)} />
         </div>
+        {collecting && <AddToCookbook recipe={recipe} onClose={() => setCollecting(false)} />}
         {planning && <AddToPlan recipe={recipe} servings={servings} onClose={() => setPlanning(false)} />}
       </header>
 

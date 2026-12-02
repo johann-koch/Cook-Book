@@ -98,6 +98,18 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook-settings.png` });
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('[role=dialog]'));
+  // Add recipes from the whole collection, like adding songs to a playlist.
+  await page.locator('button ::-p-text(Rezepte hinzufügen)').click();
+  await page.waitForSelector('[role=dialog] input[type=search]');
+  await page.type('[role=dialog] input[type=search]', 'Carbonara');
+  await page.locator('[role=dialog] button[aria-pressed] ::-p-text(Carbonara)').click();
+  await page.waitForSelector('[role=dialog] button[aria-pressed=true]');
+  await noOverflow('add recipes');
+  const smallAdd = await smallTargets();
+  check('add recipes touch targets >= 44px', smallAdd.length === 0, smallAdd.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook-add.png` });
+  await page.locator('[role=dialog] button ::-p-text(Fertig)').click();
+  await page.waitForFunction(() => !document.querySelector('[role=dialog]') && document.body.innerText.includes('Carbonara'));
   await page.locator('a ::-p-text(Kürbissuppe)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Zubereitung'));
   await noOverflow('recipe');
@@ -108,6 +120,16 @@ for (const vp of VIEWPORTS) {
   check('recipe shows nutrition', await page.evaluate(() => document.body.innerText.includes('Nährwerte pro Portion')));
   await page.evaluate(() => document.getElementById('h-nutrition')?.scrollIntoView({ block: 'center' }));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe-nutrition.png` });
+  await page.locator('button ::-p-text(Zu Kochbuch hinzufügen)').click();
+  await page.waitForSelector('[role=dialog] [role=checkbox]');
+  await page.locator('[role=dialog] [role=checkbox] ::-p-text(Asiatisch)').click();
+  await page.waitForFunction(() => document.querySelectorAll('[role=dialog] [aria-checked=true]').length >= 3);
+  await noOverflow('add to cookbook');
+  const smallMember = await smallTargets();
+  check('add to cookbook touch targets >= 44px', smallMember.length === 0, smallMember.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe-cookbooks.png` });
+  await page.locator('[role=dialog] button ::-p-text(Fertig)').click();
+  await page.waitForFunction(() => !document.querySelector('[role=dialog]'));
 
   await page.locator('a ::-p-text(Kochmodus starten)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Schritt 1 von 7'));
@@ -253,6 +275,21 @@ for (const vp of VIEWPORTS) {
   const smallStart = await smallTargets();
   check('start touch targets >= 44px', smallStart.length === 0, smallStart.join(', '));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-start.png`, fullPage: true });
+
+  // Favorites as their own cookbook, and a new empty cookbook.
+  await page.goto(`${base}#/bibliothek`, { waitUntil: 'networkidle0' });
+  await page.locator('a[href$="/favoriten"]').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Kürbissuppe'));
+  await noOverflow('favorites');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-favorites.png` });
+  await page.goto(`${base}#/bibliothek`, { waitUntil: 'networkidle0' });
+  await page.locator('button ::-p-text(Neues Kochbuch)').click();
+  await page.waitForSelector('[role=dialog] input');
+  await noOverflow('new cookbook');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook-new.png` });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.body.innerText.includes('noch leer'));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook-empty.png` });
 
   // Settings page, then a light theme with the largest font size on the main screens.
   await page.goto(`${base}#/einstellungen`, { waitUntil: 'networkidle0' });

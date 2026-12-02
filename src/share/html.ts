@@ -49,7 +49,7 @@ function planHtml(pkg: SharePackage): string {
 function shoppingHtml(pkg: SharePackage): string {
   const plan = pkg.plans[0];
   if (!plan) return '';
-  const recipes = new Map(pkg.recipes.map((r) => [r.ref, { ...r, id: r.ref, createdAt: 0 }]));
+  const recipes = new Map(pkg.recipes.map((r) => [r.ref, { ...r, id: r.ref, cookbookIds: [], createdAt: 0 }]));
   const entries = plan.entries.map((e, i) => ({ ...e, id: i, planId: 0, recipeId: e.recipeRef }));
   const ticked = new Set((plan.shopping ?? []).filter((s) => s.checked && !s.manual).map((s) => s.key));
   const lines = buildShoppingList(plan, entries, recipes).filter((l) => !ticked.has(l.key));

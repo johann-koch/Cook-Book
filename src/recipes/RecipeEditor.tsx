@@ -37,7 +37,7 @@ export function RecipeEditorPage() {
           <Empty>Rezept nicht gefunden.</Empty>
         </Page>
       );
-    return <RecipeEditor key={recipe.id} recipe={recipe} initialBook={recipe.cookbookId ?? 'none'} />;
+    return <RecipeEditor key={recipe.id} recipe={recipe} initialBook={recipe.cookbookIds[0] ?? 'none'} />;
   }
   if (firstBookId === undefined) return null;
   const preset = Number(params.get('kochbuch'));
@@ -55,18 +55,18 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
 
   const save = async () => {
     const { recipe: data, problems } = fromDraft(draft);
-    if (!isChoiceValid(book)) problems.push('Name des neuen Kochbuchs fehlt.');
+    if (!recipe && !isChoiceValid(book)) problems.push('Name des neuen Kochbuchs fehlt.');
     setProblems(problems);
     if (!data || problems.length) return;
-    const cookbookId = await resolveCookbook(book);
     if (recipe) {
       await rememberTags(data.tags);
       // Fields the form does not show stay as they were.
-      const keep = { language: recipe.language, favorite: recipe.favorite };
-      await db.recipes.put({ ...data, ...keep, id: recipe.id, cookbookId, createdAt: recipe.createdAt });
+      // Cookbooks are changed on the recipe page ("Zu Kochbuch hinzufügen").
+      const keep = { language: recipe.language, favorite: recipe.favorite, cookbookIds: recipe.cookbookIds };
+      await db.recipes.put({ ...data, ...keep, id: recipe.id, createdAt: recipe.createdAt });
       navigate(`/rezept/${recipe.id}`, { replace: true });
     } else {
-      const [newId] = await addRecipes([data], cookbookId);
+      const [newId] = await addRecipes([data], await resolveCookbook(book));
       navigate(`/rezept/${newId}`, { replace: true });
     }
   };
@@ -74,7 +74,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
   const remove = async () => {
     if (!recipe) return;
     await deleteRecipe(recipe.id);
-    navigate(recipe.cookbookId ? `/kochbuch/${recipe.cookbookId}` : '/rezepte', { replace: true });
+    navigate(recipe.cookbookIds[0] !== undefined ? `/kochbuch/${recipe.cookbookIds[0]}` : '/rezepte', { replace: true });
   };
 
   const updateList = <K extends 'ingredients' | 'steps'>(key: K, index: number, patch: Partial<Draft[K][number]>) =>
@@ -154,7 +154,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
           </div>
           <TagPicker value={draft.tags} onChange={(tags) => set({ tags })} />
           <div className="grid gap-4 sm:grid-cols-2">
-            <CookbookPicker choice={book} onChange={setBook} />
+            {!recipe && <CookbookPicker choice={book} onChange={setBook} />}
             <Field label="Quelle (Buch, Seite)">
               <input value={draft.source} onChange={(e) => set({ source: e.target.value })} className={fieldClass} />
             </Field>

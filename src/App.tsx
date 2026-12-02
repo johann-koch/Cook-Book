@@ -6,6 +6,7 @@ import { ShoppingStart } from './shopping/ShoppingStart';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './app/AppShell';
 import { CookbookPage } from './library/CookbookPage';
+import { FavoritesPage } from './library/FavoritesPage';
 import { LibraryPage } from './library/LibraryPage';
 import { StartPage } from './start/StartPage';
 import { ImportPage } from './import/ImportPage';
@@ -31,6 +32,7 @@ export function App() {
             <Route path="bibliothek" element={<LibraryPage />} />
             <Route path="rezepte" element={<RecipesPage />} />
             <Route path="kochbuch/:id" element={<CookbookPage />} />
+            <Route path="favoriten" element={<FavoritesPage />} />
             <Route path="rezept/:id" element={<RecipePage />} />
             <Route path="rezept/:id/bearbeiten" element={<RecipeEditorPage />} />
             <Route path="rezept/neu" element={<RecipeEditorPage />} />

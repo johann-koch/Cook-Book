@@ -15,6 +15,7 @@ describe('draft', () => {
     const recipe = {
       ...SEED_RECIPES[0]!,
       id: 1,
+      cookbookIds: [],
       createdAt: 0,
       trainer: { targetMinutes: 20, skills: ['Emulsion'], miseEnPlace: ['a', 'b'], workflow: ['c'], progression: [] },
       steps: [{ text: 'x', technique: 't', mistake: 'm', speed: 's', check: 'c', tip: 'tip' }],

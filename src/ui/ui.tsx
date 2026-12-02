@@ -37,6 +37,9 @@ const CATEGORY_COLOR: Record<Category, string> = {
   snack: '#6c9ab8',
   drink: '#4f9fa3',
 };
+/** "1 Rezept", "3 Rezepte". */
+export const recipeCount = (n: number) => (n === 1 ? '1 Rezept' : `${n} Rezepte`);
+
 export const categoryColor = (c: Category) => CATEGORY_COLOR[c] ?? '#888';
 
 export function RecipeMeta({ recipe }: { recipe: Recipe }) {

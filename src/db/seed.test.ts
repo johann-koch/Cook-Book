@@ -39,16 +39,16 @@ describe('seedIfEmpty', () => {
     const own = await db.cookbooks.add({ title: 'Meins', color: '#000', createdAt: 1 });
     const carbonara = SEED_RECIPES.find((r) => r.title === 'Spaghetti Carbonara')!;
     const { trainer: _t, ...plain } = carbonara;
-    const carbonaraId = await db.recipes.add({ ...plain, steps: plain.steps.map((s) => ({ text: s.text, tip: 'Mein Tipp' })), cookbookId: starter, createdAt: 0 } as Recipe);
+    const carbonaraId = await db.recipes.add({ ...plain, steps: plain.steps.map((s) => ({ text: s.text, tip: 'Mein Tipp' })), cookbookIds: [starter], createdAt: 0 } as Recipe);
     const soup = SEED_RECIPES.find((r) => r.title === 'Kürbissuppe mit Ingwer')!;
-    const soupId = await db.recipes.add({ ...soup, trainer: undefined, steps: [{ text: 'Eigener Ablauf' }], cookbookId: starter, createdAt: 0 } as Recipe);
-    await db.recipes.add({ ...SEED_RECIPES.find((r) => r.title === 'Hummus')!, cookbookId: own, createdAt: 0 } as Recipe);
+    const soupId = await db.recipes.add({ ...soup, trainer: undefined, steps: [{ text: 'Eigener Ablauf' }], cookbookIds: [starter], createdAt: 0 } as Recipe);
+    await db.recipes.add({ ...SEED_RECIPES.find((r) => r.title === 'Hummus')!, cookbookIds: [own], createdAt: 0 } as Recipe);
 
     await seedIfEmpty();
 
     const italian = await db.cookbooks.where('title').equals('Italienisch').first();
     const moved = (await db.recipes.get(carbonaraId))!;
-    expect(moved.cookbookId).toBe(italian!.id);
+    expect(moved.cookbookIds).toEqual([italian!.id]);
     expect(moved.trainer).toEqual(carbonara.trainer);
     expect(moved.steps[5]).toMatchObject({ tip: 'Mein Tipp', technique: carbonara.steps[5]!.technique });
     expect((await db.recipes.get(soupId))!.steps).toEqual([{ text: 'Eigener Ablauf' }]);

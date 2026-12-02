@@ -42,6 +42,7 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 - Android: App als Teilen-Ziel registrieren (Web Share Target), damit "Teilen an Kochbuch" aus WhatsApp direkt importiert. iOS unterstützt das für Web-Apps nicht.
 
 ## Erledigt
+- Spotify-Konzept: Rezepte in mehreren Kochbüchern, Favoriten als eigenes Kochbuch, "Neues Kochbuch" in der Bibliothek, "Rezepte hinzufügen" als Auswahlliste, "Zu Kochbuch hinzufügen" im Rezept.
 - Startseite: aktueller Wochenplan mit heute zuerst und direktem Kochen, Favoriten (Herz im Rezept, Filter in der Rezeptliste), angepinnte Kochbücher.
 - Einstellungsseite: Farbschema (Gerät, Hell, Dunkel, Warm, Hoher Kontrast), Akzentfarbe, Schriftgröße, 5 Weckertöne mit Probehören, Timer-Wiederholung, Mitteilungen, Tipps immer aufgeklappt, Bildschirm anlassen, Personen für neue Pläne, Hinweise zurücksetzen.
 - Nährwerte pro Portion: in allen Startrezepten (aus Zutatenmengen berechnet), in der Prompt mit Rechenweg, Plausibilitätsprüfung, Bestätigung beim Import, Editor-Felder. Startrezepte haben jetzt auch die Vorgabe-Tags.

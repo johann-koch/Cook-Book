@@ -1,22 +1,29 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Search } from 'lucide-react';
+import { Check, Plus, Search } from 'lucide-react';
 import { CATEGORIES, CATEGORY_LABEL, db, type Category, type Recipe } from '../db/db';
 import { filterRecipes } from '../recipes/search';
 import { Sheet } from '../ui/Sheet';
 import { RecipeMeta, categoryColor } from '../ui/ui';
 
-/** Search and pick one recipe. `suggest` preselects a category filter. */
+/**
+ * Search and pick a recipe. `suggest` preselects a category filter.
+ * With `selected` it is a multi-select list: tapping toggles, the sheet stays open.
+ */
 export function RecipePicker({
   title,
   suggest,
   onPick,
   onClose,
+  selected,
+  footer,
 }: {
   title: string;
   suggest?: Category;
   onPick: (recipe: Recipe) => void;
   onClose: () => void;
+  selected?: ReadonlySet<number>;
+  footer?: ReactNode;
 }) {
   const all = useLiveQuery(() => db.recipes.orderBy('title').toArray(), []);
   const [query, setQuery] = useState('');
@@ -27,7 +34,7 @@ export function RecipePicker({
   const recipes = useMemo(() => filterRecipes(all ?? [], query, category), [all, query, category]);
 
   return (
-    <Sheet title={title} onClose={onClose}>
+    <Sheet title={title} onClose={onClose} footer={footer}>
       <label className="relative mb-3 block">
         <span className="sr-only">Rezept suchen</span>
         <Search size={20} aria-hidden className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
@@ -58,6 +65,7 @@ export function RecipePicker({
           <li key={r.id}>
             <button
               type="button"
+              aria-pressed={selected ? selected.has(r.id) : undefined}
               onClick={() => onPick(r)}
               className="flex min-h-16 w-full items-center gap-3 rounded-xl px-2 py-2 text-left hover:bg-surface-2"
             >
@@ -66,6 +74,14 @@ export function RecipePicker({
                 <span className="truncate font-medium">{r.title}</span>
                 <RecipeMeta recipe={r} />
               </span>
+              {selected && (
+                <span
+                  aria-hidden
+                  className={`ml-auto grid size-8 shrink-0 place-items-center rounded-full ${selected.has(r.id) ? 'bg-accent text-accent-contrast' : 'border border-border text-muted'}`}
+                >
+                  {selected.has(r.id) ? <Check size={18} /> : <Plus size={18} />}
+                </span>
+              )}
             </button>
           </li>
         ))}

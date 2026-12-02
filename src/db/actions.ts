@@ -11,12 +11,31 @@ export async function createCookbook(title: string): Promise<number> {
 }
 
 export async function addRecipes(recipes: RecipeData[], cookbookId?: number): Promise<number[]> {
+  const cookbookIds = cookbookId !== undefined ? [cookbookId] : [];
   const now = Date.now();
   await rememberTags(recipes.flatMap((r) => r.tags));
   return db.recipes.bulkAdd(
-    recipes.map((r, i) => ({ language: lang, ...r, cookbookId, createdAt: now + i })),
+    recipes.map((r, i) => ({ language: lang, ...r, cookbookIds, createdAt: now + i })),
     { allKeys: true },
   ) as Promise<number[]>;
+}
+
+/** Puts a recipe into a cookbook or takes it out; the recipe itself stays. */
+export async function setInCookbook(recipeId: number, cookbookId: number, inside: boolean): Promise<void> {
+  await db.recipes
+    .where('id')
+    .equals(recipeId)
+    .modify((r) => {
+      const others = r.cookbookIds.filter((id) => id !== cookbookId);
+      r.cookbookIds = inside ? [...others, cookbookId] : others;
+    });
+}
+
+/** Number of recipes per cookbook, for covers. */
+export async function cookbookCounts(): Promise<Map<number, number>> {
+  const map = new Map<number, number>();
+  await db.recipes.each((r) => r.cookbookIds.forEach((id) => map.set(id, (map.get(id) ?? 0) + 1)));
+  return map;
 }
 
 export async function setFavorite(id: number, favorite: boolean): Promise<void> {
@@ -39,17 +58,27 @@ export async function updateCookbook(id: number, patch: Partial<Omit<Cookbook, '
   await db.cookbooks.update(id, patch);
 }
 
-/** Deletes a cookbook. Its recipes either stay (without cookbook) or go too, including their places in week plans. */
+/**
+ * Deletes a cookbook; its recipes stay under Rezepte. With recipes: those only in this cookbook go too,
+ * including their places in week plans; recipes also in other cookbooks only leave this one.
+ */
 export async function deleteCookbook(id: number, withRecipes: boolean): Promise<void> {
   await db.transaction('rw', db.cookbooks, db.recipes, db.planEntries, db.sessions, async () => {
-    const ids = (await db.recipes.where('cookbookId').equals(id).primaryKeys()) as number[];
-    if (withRecipes) {
-      await db.planEntries.where('recipeId').anyOf(ids).delete();
-      await db.sessions.where('recipeId').anyOf(ids).delete();
-      await db.recipes.bulkDelete(ids);
-    } else {
-      await db.recipes.where('cookbookId').equals(id).modify((r) => void delete r.cookbookId);
+    const recipes = await db.recipes.where('cookbookIds').equals(id).toArray();
+    const only = withRecipes ? recipes.filter((r) => r.cookbookIds.length === 1).map((r) => r.id) : [];
+    if (only.length) {
+      await db.planEntries.where('recipeId').anyOf(only).delete();
+      await db.sessions.where('recipeId').anyOf(only).delete();
+      await db.recipes.bulkDelete(only);
     }
+    await db.recipes.where('cookbookIds').equals(id).modify((r) => {
+      r.cookbookIds = r.cookbookIds.filter((b) => b !== id);
+    });
     await db.cookbooks.delete(id);
   });
+}
+
+/** Recipes that would be deleted with the cookbook (in no other cookbook). */
+export async function onlyInCookbook(id: number): Promise<number> {
+  return (await db.recipes.where('cookbookIds').equals(id).toArray()).filter((r) => r.cookbookIds.length === 1).length;
 }

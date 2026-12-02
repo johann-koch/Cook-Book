@@ -35,7 +35,7 @@ describe('CookbookSettings', () => {
     await user.click(screen.getByRole('button', { name: 'Wirklich löschen' }));
     expect(await screen.findByRole('heading', { name: 'Bibliothek' })).toBeInTheDocument();
     expect(await db.cookbooks.get(book.id)).toBeUndefined();
-    expect((await db.recipes.where('title').equals('Bananenbrot').first())!.cookbookId).toBeUndefined();
+    expect((await db.recipes.where('title').equals('Bananenbrot').first())!.cookbookIds).toEqual([]);
   });
 
   it('deletes a cookbook with its recipes and removes them from plans', async () => {
@@ -44,7 +44,7 @@ describe('CookbookSettings', () => {
     const brownies = (await db.recipes.where('title').equals('Saftige Brownies').first())!;
     await addEntry(plan, 0, 'abend', brownies.id, 2);
     const { user } = await open('Backen & Süßes');
-    await user.click(screen.getByRole('button', { name: 'Kochbuch mit allen 2 Rezepten löschen' }));
+    await user.click(await screen.findByRole('button', { name: 'Kochbuch und 2 Rezepte löschen' }));
     await user.click(screen.getByRole('button', { name: 'Wirklich 2 Rezepte löschen' }));
     await waitFor(async () => expect(await db.recipes.where('title').equals('Saftige Brownies').count()).toBe(0));
     expect(await db.planEntries.count()).toBe(0);

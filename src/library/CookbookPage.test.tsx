@@ -10,10 +10,12 @@ describe('Library and cookbook', () => {
     window.location.hash = '#/bibliothek';
     const { unmount } = render(<App />);
     const books = within((await screen.findByRole('heading', { name: 'Kochbücher' })).closest('section')!);
-    await screen.findAllByText(/Rezepte$/);
+    await books.findByRole('link', { name: /^Italienisch/ });
     const titles = books.getAllByRole('link').map((a) => a.textContent);
     const order = ['Asiatisch', 'Backen & Süßes', 'Deutsche Klassiker', 'Frühstück & Brunch', 'Gemüseküche', 'Italienisch'];
-    expect(order.map((t) => titles.findIndex((x) => x?.startsWith(t)))).toEqual([0, 1, 2, 3, 4, 5]);
+    // Favorites always come first, like "liked songs".
+    expect(titles[0]).toMatch(/^Favoriten/);
+    expect(order.map((t) => titles.findIndex((x) => x?.startsWith(t)))).toEqual([1, 2, 3, 4, 5, 6]);
     unmount();
 
     const italian = (await db.cookbooks.where('title').equals('Italienisch').first())!;

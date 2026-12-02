@@ -5,6 +5,7 @@ import { currentStepSeconds, finishClock, formatDelta, goToStep, pauseClock, res
 const recipe = {
   id: 1,
   title: 'Test',
+  cookbookIds: [],
   category: 'main',
   servings: 2,
   prepMinutes: 10,

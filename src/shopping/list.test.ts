@@ -3,7 +3,7 @@ import type { PlanEntry, Recipe } from '../db/db';
 import { buildShoppingList, ingredientKey, isStaple, shoppingText } from './list';
 
 const recipe = (id: number, servings: number, ingredients: Recipe['ingredients']): Recipe =>
-  ({ id, title: `R${id}`, servings, ingredients, steps: [], category: 'main', prepMinutes: 0, cookMinutes: 0, difficulty: 1, tags: [], createdAt: 0 }) as Recipe;
+  ({ id, title: `R${id}`, servings, ingredients, steps: [], category: 'main', prepMinutes: 0, cookMinutes: 0, difficulty: 1, tags: [], cookbookIds: [], createdAt: 0 }) as Recipe;
 const entry = (recipeId: number, servings: number, day = 0, meal: PlanEntry['meal'] = 'abend'): PlanEntry => ({ id: 0, planId: 1, day, meal, recipeId, servings, order: 0 });
 const plan = { days: [0, 1, 2, 3, 4, 5, 6], meals: ['fruehstueck', 'mittag', 'abend'] as PlanEntry['meal'][] };
 

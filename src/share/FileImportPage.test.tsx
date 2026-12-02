@@ -53,7 +53,7 @@ describe('FileImportPage', () => {
     await user.click(await screen.findByRole('link', { name: 'Rezept öffnen' }));
     expect(await screen.findByRole('heading', { name: 'Hummus' })).toBeInTheDocument();
     const recipe = (await db.recipes.where('title').equals('Hummus').first())!;
-    expect((await db.cookbooks.get(recipe.cookbookId!))!.title).toBe('Von Freunden');
+    expect((await db.cookbooks.get(recipe.cookbookIds[0]!))!.title).toBe('Von Freunden');
   });
 
   it('asks before a backup replaces everything', async () => {

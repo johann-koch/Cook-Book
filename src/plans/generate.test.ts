@@ -14,6 +14,7 @@ const recipe = (category: Category, extra: Partial<Recipe> = {}): Recipe => ({
   tags: [],
   ingredients: [],
   steps: [{ text: 'x' }],
+  cookbookIds: [],
   createdAt: 0,
   ...extra,
 });
