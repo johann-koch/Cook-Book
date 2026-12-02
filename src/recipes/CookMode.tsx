@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useWakeLock } from '../timers/wakeLock';
+import { useSettings } from '../settings/settings';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ListChecks, X } from 'lucide-react';
@@ -26,7 +27,7 @@ function CookView({ recipe }: { recipe: Recipe }) {
   const [showIngredients, setShowIngredients] = useState(false);
   const step = recipe.steps[index]!;
   const last = recipe.steps.length - 1;
-  useWakeLock();
+  useWakeLock(useSettings().keepAwake);
 
   const exit = useCallback(() => navigate(`/rezept/${recipe.id}`, { replace: true }), [navigate, recipe.id]);
   const go = useCallback((d: number) => setIndex((i) => Math.min(last, Math.max(0, i + d))), [last]);

@@ -70,7 +70,7 @@ export function ConfirmButton({
     <button
       type="button"
       onClick={active ? onConfirm : onAsk}
-      className={`flex min-h-12 items-center gap-3 rounded-xl px-2 text-left ${active ? 'bg-red-600 font-semibold text-white' : 'text-red-300 hover:bg-surface-2'}`}
+      className={`flex min-h-12 items-center gap-3 rounded-xl px-2 text-left ${active ? 'bg-red-600 font-semibold text-white' : 'text-danger hover:bg-surface-2'}`}
     >
       {icon}
       {active ? confirmLabel : label}

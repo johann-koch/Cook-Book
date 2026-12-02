@@ -312,7 +312,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
 
         <div className="sticky bottom-2 flex flex-col gap-3 rounded-2xl border border-border bg-bg/95 px-3 py-3 backdrop-blur sm:px-4">
           {problems.length > 0 && (
-            <p role="alert" className="text-sm text-red-300">
+            <p role="alert" className="text-sm text-danger">
               {problems.join(' ')}
             </p>
           )}
@@ -334,7 +334,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="flex min-h-12 items-center gap-2 rounded-full px-4 text-muted hover:text-red-300 sm:ml-auto"
+                  className="flex min-h-12 items-center gap-2 rounded-full px-4 text-muted hover:text-danger sm:ml-auto"
                 >
                   <Trash2 size={18} aria-hidden />
                   Löschen
@@ -381,7 +381,7 @@ function RowActions({ index, label, onUp, onRemove }: { index: number; label: st
         type="button"
         aria-label={`${label} ${index + 1} entfernen`}
         onClick={onRemove}
-        className="grid size-12 place-items-center rounded-xl text-muted hover:text-red-300"
+        className="grid size-12 place-items-center rounded-xl text-muted hover:text-danger"
       >
         <Trash2 size={18} aria-hidden />
       </button>

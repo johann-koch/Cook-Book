@@ -77,7 +77,7 @@ export function GenerateDialog({ plan, entries, onClose }: { plan: WeekPlan; ent
         }
       >
         <p className="mb-2">{result.added} Rezepte eingetragen.</p>
-        <p className="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-100">
+        <p className="rounded-xl bg-amber-500/10 p-3 text-sm text-warn">
           Für {result.missing.map((c) => `„${CATEGORY_LABEL[c]}“`).join(', ')} gibt es keine passenden Rezepte. Diese Gänge sind leer geblieben.
         </p>
       </Sheet>

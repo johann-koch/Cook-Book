@@ -3,8 +3,8 @@
 export const notificationsSupported = () => typeof Notification !== 'undefined';
 
 /** Call from a tap. Asks once; a refusal is respected. */
-export function askNotificationPermission(): void {
-  if (notificationsSupported() && Notification.permission === 'default') void Notification.requestPermission().catch(() => {});
+export async function askNotificationPermission(): Promise<void> {
+  if (notificationsSupported() && Notification.permission === 'default') await Notification.requestPermission().catch(() => {});
 }
 
 export async function notifyTimerDone(id: string, title: string, body: string): Promise<void> {

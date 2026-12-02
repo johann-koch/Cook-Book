@@ -119,7 +119,7 @@ export function TimerSheet({ timer, onClose }: { timer: KitchenTimer; onClose: (
         <button
           type="button"
           onClick={() => (api.remove(timer.id), onClose())}
-          className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-red-300 hover:bg-surface-2"
+          className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-danger hover:bg-surface-2"
         >
           <Square size={16} aria-hidden />
           Timer beenden

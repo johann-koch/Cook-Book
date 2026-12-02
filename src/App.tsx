@@ -1,4 +1,5 @@
 import { DataPage } from './share/DataPage';
+import { SettingsPage } from './settings/SettingsPage';
 import { FileImportPage } from './share/FileImportPage';
 import { ShoppingPage } from './shopping/ShoppingPage';
 import { ShoppingStart } from './shopping/ShoppingStart';
@@ -38,6 +39,7 @@ export function App() {
             <Route path="einkauf" element={<ShoppingStart />} />
             <Route path="datei" element={<FileImportPage />} />
             <Route path="daten" element={<DataPage />} />
+            <Route path="einstellungen" element={<SettingsPage />} />
             <Route path="*" element={<Page>Seite nicht gefunden.</Page>} />
           </Route>
         </Routes>

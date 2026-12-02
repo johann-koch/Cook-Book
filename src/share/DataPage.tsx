@@ -42,7 +42,7 @@ export function DataPage() {
           keinen Server.
         </p>
         {persisted === false && (
-          <p className="mt-2 text-sm text-amber-200">
+          <p className="mt-2 text-sm text-warn">
             Der Browser darf die Daten bei Speichermangel löschen. Installiere die App auf dem Startbildschirm und erstelle regelmäßig eine Sicherung.
           </p>
         )}

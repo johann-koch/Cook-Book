@@ -9,17 +9,14 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 
 ## Tags
 - (C) Tag-Filter im Generator ("nur high protein", "keine Aufläufe").
-- (C) Tags umbenennen/zusammenführen auf der Einstellungsseite (z. B. "lowcarb" und "low carb").
+- (C) Tags umbenennen/zusammenführen (siehe Einstellungen).
 
 ## Nährwerte
 - (C) Im Wochenplan Tagessumme pro Person; Generator-Option "max. kcal pro Tag" oder "high protein bevorzugen".
 
-## Einstellungen (eigene Seite)
-- (N) Themes: Dunkel, Hell, System, dazu z. B. Warm/Sepia und hoher Kontrast; Akzentfarbe wählbar.
-- (N) Schriftgröße (mehrere Stufen, wirkt auch im Kochmodus).
-- (N) Sprache (sobald Englisch fertig ist).
-- (N) Weckerton für Timer: 5 Töne zur Auswahl, mit Probehören. Keine Sprachausgabe.
-- (C) Weitere: Standard-Personenzahl für neue Pläne, Tipps im Rezept immer aufgeklappt, Timer-Wiederholung (alle 15/30/60 s), Mitteilungen an/aus, Bildschirm im Kochmodus anlassen an/aus, Hinweise zurücksetzen, Link zu Daten & Sicherung.
+## Einstellungen
+- (N) Sprache wählbar, sobald Englisch fertig ist.
+- (C) Stichworte umbenennen/zusammenführen.
 
 ## Fotos und Cover
 - (N) Eigene Fotos: nach dem Kochen ein Foto aus Galerie oder Kamera zum Rezept hochladen (lokal als Blob, vorher verkleinert, einfacher Zuschnitt).
@@ -50,6 +47,7 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 - Android: App als Teilen-Ziel registrieren (Web Share Target), damit "Teilen an Kochbuch" aus WhatsApp direkt importiert. iOS unterstützt das für Web-Apps nicht.
 
 ## Erledigt
+- Einstellungsseite: Farbschema (Gerät, Hell, Dunkel, Warm, Hoher Kontrast), Akzentfarbe, Schriftgröße, 5 Weckertöne mit Probehören, Timer-Wiederholung, Mitteilungen, Tipps immer aufgeklappt, Bildschirm anlassen, Personen für neue Pläne, Hinweise zurücksetzen.
 - Nährwerte pro Portion: in allen Startrezepten (aus Zutatenmengen berechnet), in der Prompt mit Rechenweg, Plausibilitätsprüfung, Bestätigung beim Import, Editor-Felder. Startrezepte haben jetzt auch die Vorgabe-Tags.
 - Tags: Vorgaben plus eigene, gelten datenbankweit (auch aus Importen), Auswahl-Chips im Editor, Filter in der Rezeptliste, Vorgaben in der Prompt.
 - Timer im Hintergrund: Bildschirm bleibt an, Systemmitteilung, Hinweis zu Tastensperre.

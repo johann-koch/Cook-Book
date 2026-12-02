@@ -1,13 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ring, unlockAudio } from './alarm';
+import { getSettings } from '../settings/settings';
 import { askNotificationPermission, notifyTimerDone } from './notify';
 import { useWakeLock } from './wakeLock';
 import * as T from './timers';
 import type { KitchenTimer } from './timers';
 
 const STORAGE_KEY = 'kitchen-timers';
-/** A finished timer rings again at this interval until it is dismissed. */
-const RING_EVERY_MS = 15_000;
 
 interface TimerApi {
   timers: KitchenTimer[];
@@ -69,7 +68,8 @@ export function TimerProvider({ children }: { children: ReactNode }) {
         continue;
       }
       const last = rungAt.current.get(t.id);
-      if (last === undefined || now - last >= RING_EVERY_MS) {
+      // A finished timer rings again at the chosen interval until it is dismissed.
+      if (last === undefined || now - last >= getSettings().ringEvery * 1000) {
         rungAt.current.set(t.id, now);
         shouldRing = true;
         if (last === undefined && document.visibilityState === 'hidden')
@@ -91,7 +91,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       now,
       start: (input, minutes) => {
         unlockAudio();
-        askNotificationPermission();
+        void askNotificationPermission();
         const at = Date.now();
         setNow(at);
         setTimers((list) => [...list.filter((t) => !(t.recipeId === input.recipeId && t.step === input.step)), T.createTimer(input, minutes, at)]);

@@ -250,7 +250,7 @@ function EntrySheet({ entry, isFirst, recipe, onClose }: { entry: PlanEntry; isF
             void removeEntry(entry.id);
             onClose();
           }}
-          className="flex min-h-12 items-center gap-3 rounded-xl px-2 text-left text-red-300 hover:bg-surface-2"
+          className="flex min-h-12 items-center gap-3 rounded-xl px-2 text-left text-danger hover:bg-surface-2"
         >
           <Trash2 size={18} aria-hidden />
           Aus dem Plan entfernen

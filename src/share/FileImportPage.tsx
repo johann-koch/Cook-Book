@@ -76,7 +76,7 @@ export function FileImportPage() {
       </label>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-xl bg-red-500/10 p-4 text-red-200">
+        <p role="alert" className="mt-4 rounded-xl bg-red-500/10 p-4 text-danger">
           {error}
         </p>
       )}
@@ -164,7 +164,7 @@ function Preview({ loaded: { pkg, preview }, onDone }: { loaded: Loaded; onDone:
       )}
 
       {confirm && (
-        <p role="alert" className="mt-4 rounded-xl bg-red-500/10 p-3 text-red-200">
+        <p role="alert" className="mt-4 rounded-xl bg-red-500/10 p-3 text-danger">
           Wirklich alles auf diesem Gerät ersetzen? Das lässt sich nicht rückgängig machen.
         </p>
       )}

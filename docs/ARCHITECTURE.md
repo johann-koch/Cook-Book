@@ -10,7 +10,7 @@
 - Teilen und Sichern fertig: Rezept, Kochbuch, Wochenplan, Einkaufsliste als Datei teilen; Datei importieren (`/datei`); Sicherung erstellen/einspielen (`/daten`).
 - Phase 5 fertig bis auf die Veröffentlichung: Kochbuch bearbeiten/löschen, Installationshinweis (`src/pwa/InstallHint.tsx`), Test unter Unterpfad `/Cook-Book/`.
 - Phase 5 veröffentlicht (GitHub Pages).
-- Phase 6 läuft: Tags fertig (Auswahl-Chips im Editor, Stichworte im Rezept verlinkt, Filter in der Rezeptliste, Vorgaben in der Prompt). Nährwerte fertig. Weiter: Einstellungen mit Themes, Startseite.
+- Phase 6 läuft: Tags fertig (Auswahl-Chips im Editor, Stichworte im Rezept verlinkt, Filter in der Rezeptliste, Vorgaben in der Prompt). Nährwerte fertig. Einstellungen fertig (`/einstellungen`). Weiter: Startseite.
 - Danach Phase 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
@@ -22,6 +22,7 @@
 - `src/share/` – Austauschdateien: Format, Export, Prüfen beim Lesen, Import ohne Doppelte (`package.ts`), lesbare HTML-Datei mit eingebetteten Daten (`html.ts`), Teilen-Menü oder Download (`send.ts`, `ShareButton.tsx`), Seiten Datei importieren und Daten & Sicherung
 - `src/tags/` – Stichworte: Vorgaben je Sprache und Schreibweise (`presets.ts`, ohne DB, für Prompt und Parser), datenbankweite Liste (`tags.ts`: Vorgaben + gemerkte + in Rezepten benutzte), Auswahl im Editor (`TagPicker.tsx`)
 - `src/nutrition/` – Nährwerte pro Portion: Plausibilitätsprüfung und Anzeige-Liste (`nutrition.ts`), Karte im Rezept, Felder im Editor
+- `src/settings/` – Einstellungen (localStorage `settings`, ungültige Werte fallen auf Standard zurück, `useSettings`), Farbschema/Akzent/Schriftgröße als `data-theme`, `data-mode`, `data-accent` und font-size an `<html>` (Farben in `index.css`), Einstellungsseite
 - `src/trainer/` – Kochtrainer: Zeitmessung pro Schritt (`stats.ts`, reine Funktionen), Ansicht Vorbereitung/Training/Auswertung (`TrainerMode.tsx`)
 - `src/import/` – KI-Prompt (`prompt.ts`), toleranter Parser (`parse.ts`), Import-Seite; Testantwort einer KI in `fixtures/`
 - `src/app/AppShell.tsx` – Layout: Tab-Leiste unten (< md), Seitenleiste (≥ md, ab lg mit Text)
@@ -60,6 +61,7 @@
 - Teilen: Dateien sind `.html` (lesbar ohne App, Daten im `<script id="kochbuch-data">`), weil Messenger und die Web-Share-API `.json` oft ablehnen. Ids werden zu `ref`s; Rezepte durchlaufen beim Import den KI-Parser (fremde Dateien sind nicht vertrauenswürdig). Gleiche Rezepte (Titel + Schritte) werden nicht doppelt angelegt, Kochbücher mit gleichem Titel zusammengeführt. Format ändern: `format` erhöhen und alte Dateien weiter lesen (Test mit `src/import/fixtures/share-recipe.html`).
 - Stichworte: klein geschrieben, Leerzeichen zusammengefasst, max. 30 Zeichen. Jedes Speichern (Editor, KI-Import, Datei-Import) merkt neue Stichworte in `meta.tags`, damit sie nach dem Löschen des letzten Rezepts bleiben. Filter in der Rezeptliste per `?tag=` (mehrere = alle müssen passen).
 - Nährwerte: immer pro Portion gespeichert und angezeigt; der Portionen-Regler ändert nur die Gesamtsumme. Prüfung: kcal ≈ 4·Eiweiß + 4·KH + 9·Fett (Abweichung > 20 % bzw. 50 kcal), unrealistische Werte. KI-Import verlangt den Haken "Nährwerte geprüft". Startrezepte: berechnet aus den Zutatenmengen mit Werten je 100 g (Seed-Version 3 ergänzt sie in bestehenden Datenbanken, eigene Werte bleiben).
+- Farben nur über Variablen: `bg`, `surface`, `text`, `muted`, `accent`, dazu `danger`, `warn`, `ok` für Hinweise. Keine festen Textfarben wie `text-red-300`, sonst sind helle Themes unlesbar. Weckertöne werden per Web Audio erzeugt (offline, keine Dateien).
 - Sicherung "Alles ersetzen" setzt `seedVersion`, damit die Startkochbücher nicht zurückkommen.
 - Englisch: am Ende UI-Texte auslagern, `'en'` in `ENABLED_LANGUAGES`, Startrezepte als `seed/en.json`.
 - Installation: `beforeinstallprompt` wird in `src/pwa/install.ts` früh abgefangen (Knopf "Installieren"); iPhone/iPad bekommen die Schritte "Teilen → Zum Home-Bildschirm". Hinweis in der Bibliothek ausblendbar, auf "Daten & Sicherung" immer sichtbar, solange nicht installiert.

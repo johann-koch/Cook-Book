@@ -1,5 +1,5 @@
 import { InstallHint } from '../pwa/InstallHint';
-import { HardDrive } from 'lucide-react';
+import { HardDrive, Settings } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
 import { db } from '../db/db';
@@ -19,7 +19,12 @@ export function LibraryPage() {
 
   return (
     <Page>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight">Bibliothek</h1>
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold tracking-tight">Bibliothek</h1>
+        <Link to="/einstellungen" aria-label="Einstellungen" className="grid size-12 shrink-0 place-items-center rounded-full text-muted hover:bg-surface hover:text-text md:hidden">
+          <Settings size={22} aria-hidden />
+        </Link>
+      </div>
       <InstallHint />
 
       <section aria-labelledby="h-books" className="mb-10">

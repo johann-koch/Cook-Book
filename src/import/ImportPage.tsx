@@ -204,7 +204,7 @@ function Message({ kind, children }: { kind: 'error' | 'warning'; children: Reac
   return (
     <div
       role={kind === 'error' ? 'alert' : 'status'}
-      className={`mb-3 flex gap-3 rounded-xl p-3 text-sm ${kind === 'error' ? 'bg-red-500/15 text-red-200' : 'bg-amber-500/10 text-amber-100'}`}
+      className={`mb-3 flex gap-3 rounded-xl p-3 text-sm ${kind === 'error' ? 'bg-red-500/15 text-danger' : 'bg-amber-500/10 text-warn'}`}
     >
       <Icon size={18} aria-hidden className="mt-0.5 shrink-0" />
       <div className="min-w-0">{children}</div>

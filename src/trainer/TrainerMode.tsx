@@ -6,6 +6,7 @@ import { db, type CookSession, type Recipe, type Step } from '../db/db';
 import { formatMinutes, formatQuantity } from '../recipes/format';
 import { Ingredients } from '../recipes/RecipePage';
 import { useWakeLock } from '../timers/wakeLock';
+import { useSettings } from '../settings/settings';
 import { StepTimer } from '../timers/StepTimer';
 import { TimerBar } from '../timers/TimerBar';
 import { formatClock } from '../timers/timers';
@@ -40,7 +41,7 @@ function Trainer({ recipe, sessions }: { recipe: Recipe; sessions: CookSession[]
   const servings = Number(params.get('portionen')) || recipe.servings;
   const [phase, setPhase] = useState<Phase>({ kind: 'briefing' });
   const exit = useCallback(() => navigate(`/rezept/${recipe.id}`, { replace: true }), [navigate, recipe.id]);
-  useWakeLock();
+  useWakeLock(useSettings().keepAwake);
 
   return (
     <div
@@ -406,12 +407,12 @@ function Debrief({
             <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-muted">
               {s.vsTarget !== undefined && (
                 <li>
-                  Zielzeit {formatMinutes(targetMinutes(recipe))}: <span className={s.vsTarget <= 0 ? 'text-green-300' : 'text-amber-200'}>{formatDelta(s.vsTarget)}</span>
+                  Zielzeit {formatMinutes(targetMinutes(recipe))}: <span className={s.vsTarget <= 0 ? 'text-ok' : 'text-warn'}>{formatDelta(s.vsTarget)}</span>
                 </li>
               )}
               {s.best !== undefined && (
                 <li>
-                  Bestzeit {formatClock(s.best)}: <span className={s.vsBest! <= 0 ? 'text-green-300' : 'text-amber-200'}>{formatDelta(s.vsBest!)}</span>
+                  Bestzeit {formatClock(s.best)}: <span className={s.vsBest! <= 0 ? 'text-ok' : 'text-warn'}>{formatDelta(s.vsBest!)}</span>
                 </li>
               )}
               {s.last && <li>Letztes Mal {formatClock(s.last.totalSeconds)}</li>}

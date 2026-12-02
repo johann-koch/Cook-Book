@@ -1,5 +1,6 @@
 import { MEALS, db, type Meal, type PlanEntry, type WeekPlan } from '../db/db';
 import type { NewEntry } from './generate';
+import { getSettings } from '../settings/settings';
 
 export async function createPlan(): Promise<number> {
   const count = await db.plans.count();
@@ -7,7 +8,7 @@ export async function createPlan(): Promise<number> {
     name: count ? `Wochenplan ${count + 1}` : 'Mein Wochenplan',
     days: [0, 1, 2, 3, 4, 5, 6],
     meals: [...MEALS],
-    servings: 2,
+    servings: getSettings().planServings,
     createdAt: Date.now(),
   } as WeekPlan);
 }

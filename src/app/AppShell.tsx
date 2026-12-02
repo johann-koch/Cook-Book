@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { BookOpen, CalendarDays, PlusCircle, Search, type LucideIcon, ShoppingCart } from 'lucide-react';
+import { BookOpen, CalendarDays, PlusCircle, Search, Settings, type LucideIcon, ShoppingCart } from 'lucide-react';
 import { UpdatePrompt } from '../pwa/UpdatePrompt';
 import { TimerBar } from '../timers/TimerBar';
 
@@ -39,6 +39,11 @@ export function AppShell() {
             <span className="sr-only lg:hidden">{label}</span>
           </NavLink>
         ))}
+        <NavLink to="/einstellungen" className={(a) => `${linkClass(a)} mt-auto mb-4`} title="Einstellungen">
+          <Settings size={22} aria-hidden className="shrink-0" />
+          <span className="hidden font-medium lg:inline">Einstellungen</span>
+          <span className="sr-only lg:hidden">Einstellungen</span>
+        </NavLink>
       </nav>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">

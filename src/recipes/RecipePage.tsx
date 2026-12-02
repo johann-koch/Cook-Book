@@ -6,6 +6,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { CalendarPlus, ChefHat, Clock, Dumbbell, Gauge, Lightbulb, Minus, Pencil, Plus, Trophy } from 'lucide-react';
 import { formatClock } from '../timers/timers';
 import { NutritionCard } from '../nutrition/NutritionCard';
+import { useSettings } from '../settings/settings';
 import { AddToPlan } from '../plans/AddToPlan';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
@@ -201,8 +202,10 @@ export function Ingredients({ recipe, factor }: { recipe: Recipe; factor: number
 }
 
 export function Tip({ text }: { text: string }) {
+  const { tipsOpen } = useSettings();
   return (
-    <details className="group mt-2">
+    // key: changing the setting resets tips the user opened or closed by hand.
+    <details key={String(tipsOpen)} open={tipsOpen} className="group mt-2">
       <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full text-sm font-medium text-accent">
         <Lightbulb size={16} aria-hidden />
         <span className="group-open:hidden">Tipp anzeigen</span>

@@ -1,15 +1,91 @@
 @import 'tailwindcss';
 
-:root {
+/* Themes: data-theme on <html> (set by src/settings/settings.ts), dark is the default. */
+:root,
+[data-theme='dark'] {
   --c-bg: #121212;
   --c-surface: #1d1d1d;
   --c-surface-2: #272727;
   --c-text: #f0ede6;
   --c-muted: #a09d95;
   --c-border: #303030;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --c-bg: #faf8f5;
+  --c-surface: #ffffff;
+  --c-surface-2: #eeeae4;
+  --c-text: #1f1c18;
+  --c-muted: #645f57;
+  --c-border: #d9d3ca;
+  color-scheme: light;
+}
+
+[data-theme='warm'] {
+  --c-bg: #f3eadb;
+  --c-surface: #fbf5ea;
+  --c-surface-2: #e8dcc7;
+  --c-text: #3a2e21;
+  --c-muted: #6e5f50;
+  --c-border: #d6c7ae;
+  color-scheme: light;
+}
+
+[data-theme='contrast'] {
+  --c-bg: #000000;
+  --c-surface: #0f0f0f;
+  --c-surface-2: #222222;
+  --c-text: #ffffff;
+  --c-muted: #dddddd;
+  --c-border: #8c8c8c;
+  color-scheme: dark;
+}
+
+/* Accent and status colors: bright shades on dark themes, darker ones on light themes for contrast. */
+:root,
+[data-mode='dark'] {
   --c-accent: #ff8a4c;
   --c-accent-contrast: #1a0f08;
-  color-scheme: dark;
+  --c-danger: #fca5a5;
+  --c-warn: #fcd34d;
+  --c-ok: #86efac;
+}
+[data-mode='dark'][data-accent='green'] {
+  --c-accent: #6fcf8a;
+  --c-accent-contrast: #0b1a10;
+}
+[data-mode='dark'][data-accent='blue'] {
+  --c-accent: #7ab8ff;
+  --c-accent-contrast: #07121f;
+}
+[data-mode='dark'][data-accent='rose'] {
+  --c-accent: #ff85ad;
+  --c-accent-contrast: #1f0a12;
+}
+[data-mode='dark'][data-accent='violet'] {
+  --c-accent: #b9a1ff;
+  --c-accent-contrast: #140d26;
+}
+
+[data-mode='light'] {
+  --c-accent: #b0441a;
+  --c-accent-contrast: #ffffff;
+  --c-danger: #b42318;
+  --c-warn: #8a4b00;
+  --c-ok: #1d7a3d;
+}
+[data-mode='light'][data-accent='green'] {
+  --c-accent: #2b7440;
+}
+[data-mode='light'][data-accent='blue'] {
+  --c-accent: #1d5fb4;
+}
+[data-mode='light'][data-accent='rose'] {
+  --c-accent: #ad2d5c;
+}
+[data-mode='light'][data-accent='violet'] {
+  --c-accent: #6643bd;
 }
 
 @theme inline {
@@ -21,6 +97,9 @@
   --color-border: var(--c-border);
   --color-accent: var(--c-accent);
   --color-accent-contrast: var(--c-accent-contrast);
+  --color-danger: var(--c-danger);
+  --color-warn: var(--c-warn);
+  --color-ok: var(--c-ok);
 }
 
 html,

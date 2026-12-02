@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
 import { canPromptInstall, isApple, isInstalled, onInstallChange, promptInstall } from './install';
 
-const DISMISSED = 'install-hint-dismissed';
+export const INSTALL_HINT_DISMISSED = 'install-hint-dismissed';
+const DISMISSED = INSTALL_HINT_DISMISSED;
 
 /**
  * Explains how to install. Matters most on iPhone/iPad: only installed apps keep their data for sure.

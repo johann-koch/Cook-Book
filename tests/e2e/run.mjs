@@ -238,6 +238,35 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor.png` });
   await page.goto(base, { waitUntil: 'networkidle0' });
 
+  // Settings page, then a light theme with the largest font size on the main screens.
+  await page.goto(`${base}#/einstellungen`, { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => document.body.innerText.includes('Weckerton'));
+  await noOverflow('settings');
+  const smallSettings = await smallTargets();
+  check('settings touch targets >= 44px', smallSettings.length === 0, smallSettings.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-settings.png` });
+  await page.locator('button[role=radio] ::-p-text(Hell)').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-settings-light.png` });
+  await page.evaluate(() => localStorage.setItem('settings', JSON.stringify({ theme: 'warm', fontSize: 'xlarge' })));
+  for (const [name, hash, text] of [
+    ['library', '', 'Kochbücher'],
+    ['recipes', 'rezepte', 'Rezepte'],
+    ['plans', 'plaene', 'Wochenpl'],
+  ]) {
+    await page.goto(`${base}#/${hash}`, { waitUntil: 'networkidle0' });
+    await page.waitForFunction((t) => document.body.innerText.includes(t), {}, text);
+    await noOverflow(`${name} large font`);
+    await page.screenshot({ path: `tests/e2e/shots/${vp.name}-${name}-warm-large.png` });
+  }
+  await page.goto(base + '#/rezepte?q=Hummus', { waitUntil: 'networkidle0' });
+  await page.locator('a ::-p-text(Hummus)').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Zubereitung'));
+  await noOverflow('recipe large font');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe-warm-large.png` });
+  await page.evaluate(() => localStorage.removeItem('settings'));
+  await page.goto(base, { waitUntil: 'networkidle0' });
+
   // Offline: wait for the service worker to take control, then reload without network.
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload({ waitUntil: 'networkidle0' });
