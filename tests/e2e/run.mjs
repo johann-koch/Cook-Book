@@ -140,6 +140,37 @@ for (const vp of VIEWPORTS) {
   await page.locator('[role=dialog] button ::-p-text(Fertig)').click();
   await page.waitForFunction(() => !document.querySelector('[role=dialog]'));
 
+  // Photo: a 12-megapixel camera-like image is shrunk before it is stored.
+  await page.evaluate(async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 4032;
+    canvas.height = 3024;
+    const ctx = canvas.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 4032, 3024);
+    g.addColorStop(0, '#e8a33d');
+    g.addColorStop(1, '#7a3b12');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 4032, 3024);
+    for (let i = 0; i < 400; i++) {
+      ctx.fillStyle = `hsl(${(i * 37) % 60 + 20} 70% ${30 + (i % 40)}%)`;
+      ctx.beginPath();
+      ctx.arc((i * 997) % 4032, (i * 613) % 3024, 40 + (i % 9) * 20, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.95));
+    const input = document.querySelector('[data-testid=photo-input]');
+    const files = new DataTransfer();
+    files.items.add(new File([blob], 'kamera.jpg', { type: 'image/jpeg' }));
+    input.files = files.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await page.waitForSelector('img[alt^="Kürbissuppe"]', { timeout: 20000 });
+  await page.evaluate(() => document.querySelector('img[alt^="Kürbissuppe"]').closest('main').querySelector('button, a').scrollIntoView({ block: 'start' }));
+  await noOverflow('recipe photo');
+  const smallPhoto = await smallTargets();
+  check('recipe photo touch targets >= 44px', smallPhoto.length === 0, smallPhoto.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe-photo.png` });
+
   await page.locator('a ::-p-text(Kochmodus starten)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Schritt 1 von 7'));
   await page.locator('button ::-p-text(Weiter)').click();
@@ -241,7 +272,14 @@ for (const vp of VIEWPORTS) {
   await page.goto(`${base}#/daten`, { waitUntil: 'networkidle0' });
   await page.waitForFunction(() => document.body.innerText.includes('Sicherung erstellen'));
   await noOverflow('data');
+  await page.waitForFunction(() => document.body.innerText.includes('1 Foto,'), { timeout: 5000 }).catch(() => {});
+  const photoSize = await page.evaluate(() => /1 Foto, zusammen (\d+) KB/.exec(document.body.innerText)?.[1]);
+  check('photo stored small (<= 300 KB)', !!photoSize && Number(photoSize) <= 300, `${photoSize} KB`);
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-data.png` });
+  await page.goto(`${base}#/rezepte?q=Kürbis`, { waitUntil: 'networkidle0' });
+  await page.waitForSelector('main li img');
+  await noOverflow('recipe list with photo');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipes-photo.png` });
 
   // Recipe list filtered by tag.
   await page.goto(`${base}#/rezepte?tag=vegan`, { waitUntil: 'networkidle0' });

@@ -10,6 +10,7 @@ import { NutritionCard } from '../nutrition/NutritionCard';
 import { useSettings } from '../settings/settings';
 import { AddToPlan } from '../plans/AddToPlan';
 import { AddToCookbook } from '../library/AddToCookbook';
+import { RecipePhoto } from '../photos/PhotoViews';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
 import { formatMinutes, formatQuantity, groupIngredients } from './format';
@@ -64,94 +65,97 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
           </Link>
         </div>
       </div>
-      <header className="mt-2 mb-6">
-        <p className="text-sm font-medium" style={{ color: categoryColor(recipe.category) }}>
-          {CATEGORY_LABEL[recipe.category]}
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{recipe.title}</h1>
-        {recipe.description && <p className="mt-2 max-w-2xl text-muted">{recipe.description}</p>}
-        {recipe.tags.length > 0 && (
-          <ul aria-label="Stichworte" className="mt-3 flex flex-wrap gap-2">
-            {recipe.tags.map((t) => (
-              <li key={t} className="max-w-full">
-                <Link
-                  to={`/rezepte?tag=${encodeURIComponent(t)}`}
-                  className="inline-flex min-h-11 max-w-full items-center rounded-full border border-border px-4 text-sm break-all text-muted hover:text-text"
-                >
-                  {t}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <li className="flex items-center gap-2">
-            <Clock size={18} aria-hidden className="text-muted" />
-            {formatMinutes(recipe.prepMinutes + recipe.cookMinutes)}
-            {recipe.cookMinutes > 0 && (
-              <span className="text-muted">
-                ({formatMinutes(recipe.prepMinutes)} Vorbereitung)
-              </span>
-            )}
-          </li>
-          <li className="flex items-center gap-2">
-            <Gauge size={18} aria-hidden className="text-muted" />
-            {DIFFICULTY_LABEL[recipe.difficulty]}
-          </li>
-          {best !== undefined && (
-            <li className="flex items-center gap-2">
-              <Trophy size={18} aria-hidden className="text-muted" />
-              Bestzeit {formatClock(best)} · {sessions!.length}× trainiert
-            </li>
-          )}
-          {recipe.source && <li className="text-muted">Quelle: {recipe.source}</li>}
-        </ul>
-        {books && books.length > 0 && (
-          <p className="mt-3 flex flex-wrap items-center gap-x-1 text-sm text-muted">
-            In
-            {books.map((b, i) => (
-              <span key={b!.id}>
-                <Link to={`/kochbuch/${b!.id}`} className="inline-flex min-h-11 items-center font-medium text-text hover:text-accent">
-                  {b!.title}
-                </Link>
-                {i < books.length - 1 && ','}
-              </span>
-            ))}
+      <header className="mt-2 mb-6 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)] md:items-start lg:gap-8">
+        <div className="order-last min-w-0 md:order-first">
+          <p className="text-sm font-medium" style={{ color: categoryColor(recipe.category) }}>
+            {CATEGORY_LABEL[recipe.category]}
           </p>
-        )}
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Link
-            to={`/rezept/${recipe.id}/kochen?portionen=${servings}`}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:brightness-110"
-          >
-            <ChefHat size={20} aria-hidden />
-            Kochmodus starten
-          </Link>
-          <Link
-            to={`/rezept/${recipe.id}/trainer?portionen=${servings}`}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
-          >
-            <Dumbbell size={20} aria-hidden />
-            Kochtrainer
-          </Link>
-          <button
-            type="button"
-            onClick={() => setPlanning(true)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
-          >
-            <CalendarPlus size={20} aria-hidden />
-            Zum Wochenplan
-          </button>
-          <button
-            type="button"
-            onClick={() => setCollecting(true)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
-          >
-            <BookPlus size={20} aria-hidden />
-            Zu Kochbuch hinzufügen
-          </button>
-          <ShareButton load={() => exportRecipe(recipe.id)} />
+          <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{recipe.title}</h1>
+          {recipe.description && <p className="mt-2 max-w-2xl text-muted">{recipe.description}</p>}
+          {recipe.tags.length > 0 && (
+            <ul aria-label="Stichworte" className="mt-3 flex flex-wrap gap-2">
+              {recipe.tags.map((t) => (
+                <li key={t} className="max-w-full">
+                  <Link
+                    to={`/rezepte?tag=${encodeURIComponent(t)}`}
+                    className="inline-flex min-h-11 max-w-full items-center rounded-full border border-border px-4 text-sm break-all text-muted hover:text-text"
+                  >
+                    {t}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <li className="flex items-center gap-2">
+              <Clock size={18} aria-hidden className="text-muted" />
+              {formatMinutes(recipe.prepMinutes + recipe.cookMinutes)}
+              {recipe.cookMinutes > 0 && (
+                <span className="text-muted">
+                  ({formatMinutes(recipe.prepMinutes)} Vorbereitung)
+                </span>
+              )}
+            </li>
+            <li className="flex items-center gap-2">
+              <Gauge size={18} aria-hidden className="text-muted" />
+              {DIFFICULTY_LABEL[recipe.difficulty]}
+            </li>
+            {best !== undefined && (
+              <li className="flex items-center gap-2">
+                <Trophy size={18} aria-hidden className="text-muted" />
+                Bestzeit {formatClock(best)} · {sessions!.length}× trainiert
+              </li>
+            )}
+            {recipe.source && <li className="text-muted">Quelle: {recipe.source}</li>}
+          </ul>
+          {books && books.length > 0 && (
+            <p className="mt-3 flex flex-wrap items-center gap-x-1 text-sm text-muted">
+              In
+              {books.map((b, i) => (
+                <span key={b!.id}>
+                  <Link to={`/kochbuch/${b!.id}`} className="inline-flex min-h-11 items-center font-medium text-text hover:text-accent">
+                    {b!.title}
+                  </Link>
+                  {i < books.length - 1 && ','}
+                </span>
+              ))}
+            </p>
+          )}
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              to={`/rezept/${recipe.id}/kochen?portionen=${servings}`}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:brightness-110"
+            >
+              <ChefHat size={20} aria-hidden />
+              Kochmodus starten
+            </Link>
+            <Link
+              to={`/rezept/${recipe.id}/trainer?portionen=${servings}`}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
+            >
+              <Dumbbell size={20} aria-hidden />
+              Kochtrainer
+            </Link>
+            <button
+              type="button"
+              onClick={() => setPlanning(true)}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
+            >
+              <CalendarPlus size={20} aria-hidden />
+              Zum Wochenplan
+            </button>
+            <button
+              type="button"
+              onClick={() => setCollecting(true)}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
+            >
+              <BookPlus size={20} aria-hidden />
+              Zu Kochbuch hinzufügen
+            </button>
+            <ShareButton load={() => exportRecipe(recipe.id)} />
+          </div>
         </div>
+        <RecipePhoto recipe={recipe} />
         {collecting && <AddToCookbook recipe={recipe} onClose={() => setCollecting(false)} />}
         {planning && <AddToPlan recipe={recipe} servings={servings} onClose={() => setPlanning(false)} />}
       </header>

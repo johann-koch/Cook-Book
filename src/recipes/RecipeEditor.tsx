@@ -18,6 +18,8 @@ import { UNITS, unitLabel } from '../i18n/labels';
 import { rememberTags } from '../tags/tags';
 import { TagPicker } from '../tags/TagPicker';
 import { NutritionFields } from '../nutrition/NutritionFields';
+import { PhotoField } from '../photos/PhotoViews';
+import { savePhoto, type PhotoData } from '../photos/photos';
 
 /** Same look as fieldClass, but the width is set per field. */
 const rowField = `${fieldClass.replace('w-full ', '')} bg-bg px-3`;
@@ -50,6 +52,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
   const [book, setBook] = useState<CookbookChoice>({ value: initialBook, newTitle: '' });
   const [problems, setProblems] = useState<string[]>([]);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [pendingPhoto, setPendingPhoto] = useState<PhotoData>();
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
   const setTrainer = (patch: Partial<Draft['trainer']>) => setDraft((d) => ({ ...d, trainer: { ...d.trainer, ...patch } }));
 
@@ -62,11 +65,13 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
       await rememberTags(data.tags);
       // Fields the form does not show stay as they were.
       // Cookbooks are changed on the recipe page ("Zu Kochbuch hinzufügen").
-      const keep = { language: recipe.language, favorite: recipe.favorite, cookbookIds: recipe.cookbookIds };
+      // The photo is saved on its own, so its marker is read fresh.
+      const keep = { language: recipe.language, favorite: recipe.favorite, photo: (await db.recipes.get(recipe.id))?.photo, cookbookIds: recipe.cookbookIds };
       await db.recipes.put({ ...data, ...keep, id: recipe.id, createdAt: recipe.createdAt });
       navigate(`/rezept/${recipe.id}`, { replace: true });
     } else {
       const [newId] = await addRecipes([data], await resolveCookbook(book));
+      if (pendingPhoto) await savePhoto(newId!, pendingPhoto);
       navigate(`/rezept/${newId}`, { replace: true });
     }
   };
@@ -102,6 +107,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
         }}
       >
         <Section title="Allgemein">
+          <PhotoField recipe={recipe} pending={pendingPhoto} onPending={setPendingPhoto} />
           <Field label="Titel">
             <input value={draft.title} onChange={(e) => set({ title: e.target.value })} className={fieldClass} />
           </Field>

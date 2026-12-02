@@ -4,6 +4,18 @@ import { lang, type Lang } from '../i18n/i18n';
 import { parseRecipe, type RecipeData } from '../import/parse';
 import { SEED_VERSION } from '../db/seed';
 import { rememberTags } from '../tags/tags';
+import { fromDataUrl, toDataUrl, type PhotoData } from '../photos/photos';
+
+/** Photo fields of a recipe in a file, only if both are valid images. */
+function photoOf(raw: Record<string, unknown>): { photo?: string; photoThumb?: string } {
+  return fromDataUrl(raw.photo) && fromDataUrl(raw.photoThumb) ? { photo: raw.photo as string, photoThumb: raw.photoThumb as string } : {};
+}
+
+function photoFrom(photo: string, thumb: string): PhotoData | undefined {
+  const full = fromDataUrl(photo);
+  const small = fromDataUrl(thumb);
+  return full && small ? { type: full.type, full: full.buffer, thumb: small.buffer } : undefined;
+}
 
 /**
  * Exchange format for sharing with friends and for backups. Ids are replaced by `ref`s that are only
@@ -23,7 +35,8 @@ export interface PackageCookbook {
  * cookbookRefs: all cookbooks of the recipe in this file. cookbookRef (the first one) is still written,
  * so app versions from before multiple cookbooks per recipe can read the file.
  */
-export type PackageRecipe = RecipeData & { ref: number; cookbookRef?: number; cookbookRefs?: number[] };
+/** photo and photoThumb: the stored (already small) images as data URLs. */
+export type PackageRecipe = RecipeData & { ref: number; cookbookRef?: number; cookbookRefs?: number[]; photo?: string; photoThumb?: string };
 export interface PackagePlan {
   ref: number;
   name: string;
@@ -59,12 +72,23 @@ function pack(kind: PackageKind, title: string, parts: Partial<SharePackage>): S
   return { app: 'kochbuch', format: 1, kind, title, exportedAt: new Date().toISOString(), language: lang, cookbooks: [], recipes: [], plans: [], ...parts };
 }
 
-/** books: the cookbooks that are part of the file; memberships in other cookbooks are not sent. */
-function packRecipes(recipes: Recipe[], books: ReadonlySet<number> = new Set()): PackageRecipe[] {
+/**
+ * books: the cookbooks that are part of the file; memberships in other cookbooks are not sent.
+ * Photos go along except for shopping lists, which only need the ingredients.
+ */
+async function packRecipes(recipes: Recipe[], books: ReadonlySet<number> = new Set(), photos = true): Promise<PackageRecipe[]> {
+  const stored = photos ? await db.photos.bulkGet(recipes.filter((r) => r.photo).map((r) => r.id)) : [];
+  const byId = new Map(stored.filter((p) => !!p).map((p) => [p.recipeId, p]));
   return recipes.map((r) => {
-    const { cookbookIds, ...rest } = strip(r);
+    const { cookbookIds, photo: _stamp, ...rest } = strip(r);
     const refs = cookbookIds.filter((id) => books.has(id));
-    return { ...rest, ref: r.id, ...(refs.length ? { cookbookRef: refs[0], cookbookRefs: refs } : {}) };
+    const p = byId.get(r.id);
+    return {
+      ...rest,
+      ref: r.id,
+      ...(refs.length ? { cookbookRef: refs[0], cookbookRefs: refs } : {}),
+      ...(p ? { photo: toDataUrl(p.type, p.full), photoThumb: toDataUrl(p.type, p.thumb) } : {}),
+    };
   });
 }
 
@@ -83,13 +107,13 @@ function packPlan(plan: WeekPlan, entries: { day: number; meal: Meal; recipeId: 
 
 export async function exportRecipe(id: number): Promise<SharePackage> {
   const r = (await db.recipes.get(id))!;
-  return pack('recipe', r.title, { recipes: packRecipes([r]) });
+  return pack('recipe', r.title, { recipes: await packRecipes([r]) });
 }
 
 export async function exportCookbook(id: number): Promise<SharePackage> {
   const book = (await db.cookbooks.get(id))!;
   const recipes = await db.recipes.where('cookbookIds').equals(id).toArray();
-  return pack('cookbook', book.title, { cookbooks: [{ ref: book.id, ...strip(book) }], recipes: packRecipes(recipes, new Set([id])) });
+  return pack('cookbook', book.title, { cookbooks: [{ ref: book.id, ...strip(book) }], recipes: await packRecipes(recipes, new Set([id])) });
 }
 
 /** A plan travels with its recipes, so the receiver can cook it; with `shopping` also the ticks and own items. */
@@ -99,7 +123,7 @@ export async function exportPlan(id: number, kind: 'plan' | 'shopping' = 'plan')
   const recipes = (await db.recipes.bulkGet([...new Set(entries.map((e) => e.recipeId))])).filter((r): r is Recipe => !!r);
   const known = new Set(recipes.map((r) => r.id));
   const shopping = kind === 'shopping' ? await db.shopping.where('planId').equals(id).toArray() : undefined;
-  return pack(kind, plan.name, { recipes: packRecipes(recipes), plans: [packPlan(plan, entries.filter((e) => known.has(e.recipeId)), shopping)] });
+  return pack(kind, plan.name, { recipes: await packRecipes(recipes, new Set(), kind === 'plan'), plans: [packPlan(plan, entries.filter((e) => known.has(e.recipeId)), shopping)] });
 }
 
 export async function exportBackup(): Promise<SharePackage> {
@@ -113,7 +137,7 @@ export async function exportBackup(): Promise<SharePackage> {
   ]);
   return pack('backup', 'Sicherung', {
     cookbooks: cookbooks.map((b) => ({ ref: b.id, ...strip(b) })),
-    recipes: packRecipes(recipes, new Set(cookbooks.map((b) => b.id))),
+    recipes: await packRecipes(recipes, new Set(cookbooks.map((b) => b.id))),
     plans: plans.map((p) =>
       packPlan(
         p,
@@ -167,6 +191,7 @@ export function readPackage(content: string): SharePackage {
         ...(refs.length ? { cookbookRef: refs[0], cookbookRefs: refs } : {}),
         ...(language === 'de' || language === 'en' ? { language } : {}),
         ...(favorite ? { favorite } : {}),
+        ...photoOf(raw as Obj),
       });
     }
   }
@@ -275,10 +300,10 @@ export interface ImportResult {
 }
 
 export async function importPackage(pkg: SharePackage, options: ImportOptions = {}): Promise<ImportResult> {
-  const tables = [db.cookbooks, db.recipes, db.plans, db.planEntries, db.shopping, db.sessions, db.meta];
+  const tables = [db.cookbooks, db.recipes, db.plans, db.planEntries, db.shopping, db.sessions, db.meta, db.photos];
   return db.transaction('rw', tables, async () => {
     if (options.replace) {
-      await Promise.all([db.cookbooks.clear(), db.recipes.clear(), db.plans.clear(), db.planEntries.clear(), db.shopping.clear(), db.sessions.clear()]);
+      await Promise.all([db.cookbooks.clear(), db.recipes.clear(), db.plans.clear(), db.planEntries.clear(), db.shopping.clear(), db.sessions.clear(), db.photos.clear()]);
       // The restored data replaces the bundled cookbooks too: do not add them again.
       await db.meta.put({ key: 'seedVersion', value: SEED_VERSION });
     }
@@ -298,7 +323,8 @@ export async function importPackage(pkg: SharePackage, options: ImportOptions = 
     const recipeIds = new Map<number, number>();
     let added = 0;
     for (const recipe of pkg.recipes) {
-      const { ref, cookbookRef: _first, cookbookRefs, ...data } = recipe;
+      const { ref, cookbookRef: _first, cookbookRefs, photo, photoThumb, ...data } = recipe;
+      const image = photo && photoThumb ? photoFrom(photo, photoThumb) : undefined;
       const fromFile = (cookbookRefs ?? []).map((r) => bookIds.get(r)).filter((id): id is number => id !== undefined);
       const cookbookIds = fromFile.length ? fromFile : options.targetCookbookId !== undefined ? [options.targetCookbookId] : [];
       const known = byPrint.get(fingerprint(recipe));
@@ -310,10 +336,16 @@ export async function importPackage(pkg: SharePackage, options: ImportOptions = 
           .modify((r) => {
             r.cookbookIds = [...new Set([...r.cookbookIds, ...cookbookIds])];
           });
+        // A photo from the file fills in a missing one, but never replaces the user's own.
+        if (image && !(await db.photos.get(known))) {
+          await db.photos.put({ recipeId: known, ...image });
+          await db.recipes.update(known, { photo: now });
+        }
         recipeIds.set(ref, known);
         continue;
       }
-      const id = await db.recipes.add({ language: pkg.language, ...data, cookbookIds, createdAt: now + order++ } as Recipe);
+      const id = await db.recipes.add({ language: pkg.language, ...data, cookbookIds, ...(image ? { photo: now } : {}), createdAt: now + order++ } as Recipe);
+      if (image) await db.photos.put({ recipeId: id, ...image });
       byPrint.set(fingerprint(recipe), id);
       recipeIds.set(ref, id);
       added++;

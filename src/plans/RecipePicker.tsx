@@ -4,7 +4,8 @@ import { Check, Plus, Search } from 'lucide-react';
 import { CATEGORIES, CATEGORY_LABEL, db, type Category, type Recipe } from '../db/db';
 import { filterRecipes } from '../recipes/search';
 import { Sheet } from '../ui/Sheet';
-import { RecipeMeta, categoryColor } from '../ui/ui';
+import { RecipeMeta } from '../ui/ui';
+import { RecipeThumb } from '../photos/PhotoViews';
 
 /**
  * Search and pick a recipe. `suggest` preselects a category filter.
@@ -69,7 +70,7 @@ export function RecipePicker({
               onClick={() => onPick(r)}
               className="flex min-h-16 w-full items-center gap-3 rounded-xl px-2 py-2 text-left hover:bg-surface-2"
             >
-              <span aria-hidden className="size-10 shrink-0 rounded-lg" style={{ background: categoryColor(r.category) }} />
+              <RecipeThumb recipe={r} className="size-12 rounded-lg text-lg" />
               <span className="flex min-w-0 flex-col">
                 <span className="truncate font-medium">{r.title}</span>
                 <RecipeMeta recipe={r} />

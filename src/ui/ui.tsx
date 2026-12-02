@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, totalMinutes, type Category, type Recipe } from '../db/db';
 import { formatMinutes } from '../recipes/format';
+import { RecipeThumb } from '../photos/PhotoViews';
 
 /** Page frame: fluid padding that grows with the screen, capped reading width. */
 export function Page({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
@@ -55,13 +56,7 @@ export function RecipeRow({ recipe }: { recipe: Recipe }) {
     // min-w-0: in a grid, a long title would otherwise widen the column past the screen.
     <li className="min-w-0">
       <Link to={`/rezept/${recipe.id}`} className="flex min-h-16 items-center gap-4 rounded-xl px-2 py-2 hover:bg-surface">
-        <span
-          aria-hidden
-          className="grid size-12 shrink-0 place-items-center rounded-lg text-lg font-bold text-black/70"
-          style={{ background: categoryColor(recipe.category) }}
-        >
-          {recipe.title.charAt(0)}
-        </span>
+        <RecipeThumb recipe={recipe} />
         <span className="flex min-w-0 flex-col">
           <span className="truncate font-medium">{recipe.title}</span>
           <RecipeMeta recipe={recipe} />

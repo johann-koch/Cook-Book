@@ -20,7 +20,9 @@ function recipeHtml(r: PackageRecipe): string {
   const steps = r.steps.map((s) => `<li>${esc(s.text)}${s.tip ? `<br><small>Tipp: ${esc(s.tip)}</small>` : ''}</li>`).join('');
   const n = r.nutrition;
   const nutrition = n ? `<p class="meta">Pro Portion (geschätzt): ${n.kcal} kcal · Eiweiß ${formatNutrient(n.protein)} g · Kohlenhydrate ${formatNutrient(n.carbs)} g · Fett ${formatNutrient(n.fat)} g</p>` : '';
-  return `<article><h2>${esc(r.title)}</h2><p class="meta">${esc(meta)}</p>${nutrition}${r.description ? `<p>${esc(r.description)}</p>` : ''}<h3>Zutaten</h3><ul>${ingredients}</ul><h3>Zubereitung</h3><ol>${steps}</ol></article>`;
+  // Only a checked data URL (see readPackage / packRecipes) ends up here, never a link.
+  const photo = r.photo?.startsWith('data:image/') ? `<img src="${esc(r.photo)}" alt="" style="width:100%;max-width:32rem;border-radius:1rem;display:block;margin:.5rem 0">` : '';
+  return `<article><h2>${esc(r.title)}</h2>${photo}<p class="meta">${esc(meta)}</p>${nutrition}${r.description ? `<p>${esc(r.description)}</p>` : ''}<h3>Zutaten</h3><ul>${ingredients}</ul><h3>Zubereitung</h3><ol>${steps}</ol></article>`;
 }
 
 function planHtml(pkg: SharePackage): string {
@@ -49,7 +51,7 @@ function planHtml(pkg: SharePackage): string {
 function shoppingHtml(pkg: SharePackage): string {
   const plan = pkg.plans[0];
   if (!plan) return '';
-  const recipes = new Map(pkg.recipes.map((r) => [r.ref, { ...r, id: r.ref, cookbookIds: [], createdAt: 0 }]));
+  const recipes = new Map(pkg.recipes.map(({ photo: _p, photoThumb: _t, ...r }) => [r.ref, { ...r, id: r.ref, cookbookIds: [], createdAt: 0 }]));
   const entries = plan.entries.map((e, i) => ({ ...e, id: i, planId: 0, recipeId: e.recipeRef }));
   const ticked = new Set((plan.shopping ?? []).filter((s) => s.checked && !s.manual).map((s) => s.key));
   const lines = buildShoppingList(plan, entries, recipes).filter((l) => !ticked.has(l.key));

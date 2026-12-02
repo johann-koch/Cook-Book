@@ -15,6 +15,7 @@
 - Eigene Farben fertig: Akzentfarbe und Kochbuch-Cover wählen aus 8 Standardfarben (= Kochbuchfarben) oder einer gemeinsamen Liste eigener Farben (Systemfarbwähler oder Farbcode; `settings.customColors`). Gemeinsame Auswahl `src/ui/ColorPicker.tsx`, Farbrechnung `src/ui/colors.ts`: die Akzentfarbe wird je Thema so wenig wie nötig aufgehellt/abgedunkelt (Kontrast >= 4,5) und als CSS-Variable auf <html> gesetzt; Cover-Titel schwarz oder weiß je nach Farbe.
 - Wochenplan-Cover fertig: `plan.color` (ohne Index, keine neue DB-Version; alte Pläne bekommen über `planColor` eine Farbe aus der Id), Cover mit Wochenleiste (`src/plans/PlanCover.tsx`), Farbe in den Plan-Einstellungen, in geteilten Dateien enthalten. Startseite: Wochenplan als Karte mit farbigem Kopf, heutigen Rezepten mit Kochen-Knopf und den nächsten Kochtagen mit Datum.
 - Seed-Version 4: Kochbuch "Wie bei Oma" mit 15 österreichischen Rezepten (jetzt 7 Kochbücher, 42 Rezepte). Bücher tragen `since` in `src/db/seed/de.json`; ab installierter Version 3 kommen nur neuere Bücher dazu, gelöschte Startkochbücher bleiben gelöscht. Neue Startrezepte: Buch mit `since: <neue Version>` anhängen und `SEED_VERSION` erhöhen.
+- Rezeptfotos fertig (DB v5): Foto im Rezept (groß, ohne Foto farbiger Platzhalter mit Anfangsbuchstabe und "Foto hinzufügen"), im Editor und als Kachel in Listen (statt Buchstabe, jetzt größer). Fotos werden im Browser verkleinert: groß max. 1280 px, Ziel <= 250 KB, WebP (sonst JPEG), dazu 320-px-Quadrat für Listen; ein 12-MP-Kamerafoto braucht ca. 64 KB. Datenseite zeigt Anzahl und Größe. Sicherung und geteiltes Rezept/Kochbuch/Wochenplan enthalten Fotos als Data-URL, Einkaufsliste nicht.
 - Danach Phase 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
@@ -36,18 +37,21 @@
 - `src/plans/` – Wochenpläne: Liste, Plan-Ansicht, Einstellungen, Rezeptauswahl, "Zum Wochenplan", Generator (`generate.ts`, reine Funktion), Schreibaktionen (`actions.ts`)
 - `src/ui/Sheet.tsx` – Dialog: unten auf dem Handy, mittig ab sm
 - `src/recipes/` – Rezeptliste/Suche, Rezeptansicht, Kochmodus, Editor (`RecipeEditor.tsx`, Formularzustand `draft.ts`), Formatierung, Einheiten (`units.ts`)
+- `src/photos/` – Rezeptfotos: Verkleinern, Speichern, Object-URLs, Data-URLs für Dateien (`photos.ts`), Ansichten Kachel/Großbild/Editorfeld (`PhotoViews.tsx`)
 - `src/storage/` – persistenter Speicher
 - `src/pwa/` – Service-Worker-Registrierung, Update-Hinweis
 - Tests neben dem Code (`*.test.ts(x)`), Setup `src/test/setup.ts`; Browsertest `tests/e2e/run.mjs`
 
-## Datenmodell (Dexie `cookbook-db`, Version 4)
+## Datenmodell (Dexie `cookbook-db`, Version 5)
 - `cookbooks`: Titel, Autor, Farbe
 - `recipes`: `cookbookIds[]` (Multi-Index; leer = in keinem Kochbuch, wie ein Song ohne Album in der Sammlung), `favorite?`, Kategorie (feste Liste `CATEGORIES`), Portionen, Zeiten, Schwierigkeit 1–3, Tags, `ingredients[]` {name, amount?, unit?, note?, group?}, `steps[]` {text, minutes?, tip?, technique?, mistake?, speed?, check?}, `trainer?` {targetMinutes?, skills, miseEnPlace, workflow, progression}, `nutrition?` {kcal, protein, carbs, fat, fiber?, sugar?, salt?, note?} pro Portion (ohne Index, daher keine neue DB-Version), `language?`. Kategorie als Id (`main`), Einheit als Code (`tbsp`), Anzeige über `labels.ts`
 - `plans`: Name, Kochtage (`days`: Wochentage 0 = Montag, z. B. [0, 1, 4]), Mahlzeiten, Personen (Standard-Portionen)
 - `planEntries` (Tag, Mahlzeit fruehstueck/mittag/abend, Rezept, Portionen, Reihenfolge; mehrere pro Mahlzeit). Einträge ausgeblendeter Tage/Mahlzeiten bleiben gespeichert, werden aber nicht angezeigt und nicht eingeplant.
 - `shopping`: Haken (Schlüssel = normalisierter Zutatenname, damit Haken Planänderungen überstehen) und eigene Posten pro Plan
 - `sessions`: Kochtrainer-Durchläufe (Gesamtzeit, Zeit je Schritt, Notiz; Sterne-Bewertung nur noch in alten Einträgen)
+- `photos` (Schlüssel `recipeId`): `type`, `full`, `thumb` als ArrayBuffer (nicht Blob: Safari/Tests). `recipe.photo` ist nur ein Zeitstempel, damit Listen ohne Bilddaten wissen, ob es ein Foto gibt, und neu laden, wenn es sich ändert. Rezept/Kochbuch löschen löscht die Fotos mit.
 - `meta`: z. B. `seedVersion`
+- Version 5 legt `photos` an.
 - Version 4 wandelt `cookbookId` in `cookbookIds` um. Kochbuch löschen "mit Rezepten" löscht nur Rezepte, die in keinem anderen Kochbuch stehen. Dateien tragen `cookbookRefs` (alte Dateien `cookbookRef`); ein bekanntes Rezept tritt beim Import den Kochbüchern der Datei bei.
 - Version 3 wandelt die alte Tageszahl in eine Liste von Wochentagen um.
 - Version 2 wandelt deutsche Kategorie-/Einheitentexte aus Version 1 in Ids/Codes um.

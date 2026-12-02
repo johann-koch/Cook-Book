@@ -49,8 +49,9 @@ export async function setPinned(id: number, pinned: boolean): Promise<void> {
 
 /** Removes the recipe and every place it is used in week plans. */
 export async function deleteRecipe(id: number): Promise<void> {
-  await db.transaction('rw', db.recipes, db.planEntries, async () => {
+  await db.transaction('rw', db.recipes, db.planEntries, db.photos, async () => {
     await db.planEntries.where('recipeId').equals(id).delete();
+    await db.photos.delete(id);
     await db.recipes.delete(id);
   });
 }
@@ -64,13 +65,14 @@ export async function updateCookbook(id: number, patch: Partial<Omit<Cookbook, '
  * including their places in week plans; recipes also in other cookbooks only leave this one.
  */
 export async function deleteCookbook(id: number, withRecipes: boolean): Promise<void> {
-  await db.transaction('rw', db.cookbooks, db.recipes, db.planEntries, db.sessions, async () => {
+  await db.transaction('rw', [db.cookbooks, db.recipes, db.planEntries, db.sessions, db.photos], async () => {
     const recipes = await db.recipes.where('cookbookIds').equals(id).toArray();
     const only = withRecipes ? recipes.filter((r) => r.cookbookIds.length === 1).map((r) => r.id) : [];
     if (only.length) {
       await db.planEntries.where('recipeId').anyOf(only).delete();
       await db.sessions.where('recipeId').anyOf(only).delete();
       await db.recipes.bulkDelete(only);
+      await db.photos.bulkDelete(only);
     }
     await db.recipes.where('cookbookIds').equals(id).modify((r) => {
       r.cookbookIds = r.cookbookIds.filter((b) => b !== id);

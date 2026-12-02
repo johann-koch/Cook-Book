@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { CalendarDays, ChefHat, ChevronRight, Pin, PlusCircle, Settings, ShoppingCart } from 'lucide-react';
 import { DAY_LONG, MEAL_LABEL, MEALS, db, totalMinutes, type PlanEntry, type Recipe, type WeekPlan } from '../db/db';
 import { formatMinutes } from '../recipes/format';
+import { RecipeThumb } from '../photos/PhotoViews';
 import { daysSummary } from '../plans/days';
 import { planColor, textOn } from '../ui/colors';
 import { CookbookTile, TILE_GRID } from '../library/CookbookTile';
@@ -206,13 +207,7 @@ function TodayItem({ entry, recipe }: { entry: PlanEntry; recipe: Recipe }) {
   return (
     <li className="flex min-w-0 items-center gap-3">
       <Link to={`/rezept/${recipe.id}?portionen=${entry.servings}`} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-xl hover:text-accent">
-        <span
-          aria-hidden
-          className="grid size-12 shrink-0 place-items-center rounded-xl text-lg font-bold text-black/70"
-          style={{ background: categoryColor(recipe.category) }}
-        >
-          {recipe.title.charAt(0)}
-        </span>
+        <RecipeThumb recipe={recipe} />
         <span className="flex min-w-0 flex-col">
           <span className="font-medium break-words">{recipe.title}</span>
           <span className="text-sm text-muted">

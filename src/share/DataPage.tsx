@@ -4,14 +4,21 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
 import { FileUp, HardDrive } from 'lucide-react';
 import { db } from '../db/db';
-import { BackButton, Page } from '../ui/ui';
+import { BackButton, Page, recipeCount } from '../ui/ui';
 import { ShareButton } from './ShareButton';
 import { exportBackup } from './package';
+import { photoBytes } from '../photos/photos';
+
+/** 1234567 -> "1,2 MB". */
+const formatBytes = (n: number) => (n < 1_000_000 ? `${Math.max(1, Math.round(n / 1000))} KB` : `${(n / 1_000_000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} MB`);
 
 const LAST_BACKUP = 'last-backup';
 
 export function DataPage() {
-  const counts = useLiveQuery(async () => ({ recipes: await db.recipes.count(), books: await db.cookbooks.count(), plans: await db.plans.count() }), []);
+  const counts = useLiveQuery(
+    async () => ({ recipes: await db.recipes.count(), books: await db.cookbooks.count(), plans: await db.plans.count(), photos: await photoBytes() }),
+    [],
+  );
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [last, setLast] = useState(() => localStorage.getItem(LAST_BACKUP));
   useEffect(() => {
@@ -38,9 +45,14 @@ export function DataPage() {
           Auf diesem Gerät
         </h2>
         <p className="mt-1 text-muted">
-          {counts ? `${counts.recipes} Rezepte, ${counts.books} Kochbücher, ${counts.plans} Wochenpläne.` : ' '} Alles bleibt auf diesem Gerät, es gibt
+          {counts ? `${recipeCount(counts.recipes)}, ${counts.books} ${counts.books === 1 ? 'Kochbuch' : 'Kochbücher'}, ${counts.plans} ${counts.plans === 1 ? 'Wochenplan' : 'Wochenpläne'}.` : ' '} Alles bleibt auf diesem Gerät, es gibt
           keinen Server.
         </p>
+        {counts && counts.photos.count > 0 && (
+          <p className="mt-1 text-sm text-muted">
+            {counts.photos.count} {counts.photos.count === 1 ? 'Foto' : 'Fotos'}, zusammen {formatBytes(counts.photos.bytes)} (beim Hinzufügen automatisch verkleinert).
+          </p>
+        )}
         {persisted === false && (
           <p className="mt-2 text-sm text-warn">
             Der Browser darf die Daten bei Speichermangel löschen. Installiere die App auf dem Startbildschirm und erstelle regelmäßig eine Sicherung.

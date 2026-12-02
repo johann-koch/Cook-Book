@@ -91,8 +91,10 @@ export interface Recipe {
   trainer?: Trainer;
   /** Per serving, estimated. */
   nutrition?: Nutrition;
-  /** Personal: shown on the start page, not sent to friends. */
+  /** Personal: in the favorites cookbook, not sent to friends. */
   favorite?: boolean;
+  /** Set when the recipe has a photo (table photos); the time it was saved, so cached images refresh. */
+  photo?: number;
   /** Language the recipe text is written in. */
   language?: Lang;
   createdAt: number;
@@ -132,11 +134,22 @@ export interface CookSession {
   totalSeconds: number;
   /** Seconds spent per step, same order as the recipe's steps. */
   stepSeconds: number[];
-  /** 1–5, how well it turned out. */
   /** 1 to 5 stars; only in sessions saved by older versions, no longer asked. */
   rating?: number;
   /** "Next time better": shown in the next briefing. */
   note?: string;
+}
+
+/**
+ * A recipe photo, kept apart from the recipe so lists stay fast. Both images are already shrunk
+ * (see src/photos/photos.ts); stored as ArrayBuffer, which every browser's IndexedDB handles.
+ */
+export interface Photo {
+  recipeId: number;
+  /** MIME type of both images, image/webp or image/jpeg. */
+  type: string;
+  full: ArrayBuffer;
+  thumb: ArrayBuffer;
 }
 
 /** Small key-value store, e.g. which seed data was added. */
@@ -162,6 +175,7 @@ export const db = new Dexie('cookbook-db') as Dexie & {
   shopping: EntityTable<ShoppingItem, 'id'>;
   sessions: EntityTable<CookSession, 'id'>;
   meta: EntityTable<Meta, 'key'>;
+  photos: EntityTable<Photo, 'recipeId'>;
 };
 
 // Bump the version and add .upgrade() for every schema change.
@@ -215,5 +229,8 @@ db.version(4)
         delete r.cookbookId;
       });
   });
+
+// v5: recipe photos in their own table.
+db.version(5).stores({ photos: 'recipeId' });
 
 export const totalMinutes = (r: Pick<Recipe, 'prepMinutes' | 'cookMinutes'>) => r.prepMinutes + r.cookMinutes;
