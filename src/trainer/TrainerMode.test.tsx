@@ -54,13 +54,13 @@ describe('TrainerMode', () => {
     expect(await screen.findByText('Kochtrainer · Auswertung')).toBeInTheDocument();
     expect(screen.getByText(/Zielzeit 12 Min\./)).toBeInTheDocument();
     expect(screen.getByText('Ohne Timer')).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: '4 von 5' }));
+    expect(screen.queryByRole('radiogroup', { name: 'Bewertung' })).not.toBeInTheDocument();
     await user.type(screen.getByRole('textbox'), 'Salz nicht vergessen');
     await user.click(screen.getByRole('button', { name: 'Speichern' }));
 
     expect(await screen.findByText(/Bestzeit .* 1× trainiert/)).toBeInTheDocument();
     const [session] = await db.sessions.toArray();
-    expect(session).toMatchObject({ recipeId: id, rating: 4, note: 'Salz nicht vergessen', stepSeconds: [expect.any(Number), expect.any(Number)] });
+    expect(session).toMatchObject({ recipeId: id, note: 'Salz nicht vergessen', stepSeconds: [expect.any(Number), expect.any(Number)] });
 
     await user.click(screen.getByRole('link', { name: /Kochtrainer/ }));
     const focus = await screen.findByText('Dein Fokus heute');

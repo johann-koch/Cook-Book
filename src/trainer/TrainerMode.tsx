@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, Check, ChevronLeft, ChevronRight, Eye, Gauge, Hand, ListChecks, Pause, Play, Rocket, Star, Target, Trophy, X, Zap } from 'lucide-react';
+import { AlertTriangle, Check, ChevronLeft, ChevronRight, Eye, Gauge, Hand, ListChecks, Pause, Play, Rocket, Target, Trophy, X, Zap } from 'lucide-react';
 import { db, type CookSession, type Recipe, type Step } from '../db/db';
 import { formatMinutes, formatQuantity } from '../recipes/format';
 import { Ingredients } from '../recipes/RecipePage';
@@ -374,7 +374,6 @@ function Debrief({
   onDone: () => void;
 }) {
   const s = summarize(recipe, stepSeconds, sessions);
-  const [rating, setRating] = useState(0);
   const [note, setNote] = useState('');
   const max = Math.max(...stepSeconds, 1);
   const slow = s.slowestStep === undefined ? undefined : recipe.steps[s.slowestStep];
@@ -385,7 +384,6 @@ function Debrief({
       startedAt,
       totalSeconds: s.total,
       stepSeconds,
-      ...(rating ? { rating } : {}),
       ...(note.trim() ? { note: note.trim() } : {}),
     } as CookSession);
     onDone();
@@ -453,23 +451,7 @@ function Debrief({
           )}
 
           <div className="flex flex-col gap-2 rounded-2xl bg-surface p-4">
-            <span className="text-sm font-semibold text-muted">Wie ist es geworden?</span>
-            <div role="radiogroup" aria-label="Bewertung" className="flex gap-1">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  role="radio"
-                  aria-checked={rating === n}
-                  aria-label={`${n} von 5`}
-                  onClick={() => setRating(n)}
-                  className="grid size-11 place-items-center rounded-full hover:bg-surface-2"
-                >
-                  <Star size={26} aria-hidden className={n <= rating ? 'fill-accent text-accent' : 'text-muted'} />
-                </button>
-              ))}
-            </div>
-            <label className="mt-2 flex flex-col gap-1">
+            <label className="flex flex-col gap-1">
               <span className="text-sm font-semibold text-muted">Was machst du nächstes Mal besser?</span>
               <textarea
                 value={note}

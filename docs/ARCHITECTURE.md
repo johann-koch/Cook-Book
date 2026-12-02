@@ -46,7 +46,7 @@
 - `plans`: Name, Kochtage (`days`: Wochentage 0 = Montag, z. B. [0, 1, 4]), Mahlzeiten, Personen (Standard-Portionen)
 - `planEntries` (Tag, Mahlzeit fruehstueck/mittag/abend, Rezept, Portionen, Reihenfolge; mehrere pro Mahlzeit). Einträge ausgeblendeter Tage/Mahlzeiten bleiben gespeichert, werden aber nicht angezeigt und nicht eingeplant.
 - `shopping`: Haken (Schlüssel = normalisierter Zutatenname, damit Haken Planänderungen überstehen) und eigene Posten pro Plan
-- `sessions`: Kochtrainer-Durchläufe (Gesamtzeit, Zeit je Schritt, Bewertung, Notiz)
+- `sessions`: Kochtrainer-Durchläufe (Gesamtzeit, Zeit je Schritt, Notiz; Sterne-Bewertung nur noch in alten Einträgen)
 - `meta`: z. B. `seedVersion`
 - Version 4 wandelt `cookbookId` in `cookbookIds` um. Kochbuch löschen "mit Rezepten" löscht nur Rezepte, die in keinem anderen Kochbuch stehen. Dateien tragen `cookbookRefs` (alte Dateien `cookbookRef`); ein bekanntes Rezept tritt beim Import den Kochbüchern der Datei bei.
 - Version 3 wandelt die alte Tageszahl in eine Liste von Wochentagen um.

@@ -133,6 +133,7 @@ export interface CookSession {
   /** Seconds spent per step, same order as the recipe's steps. */
   stepSeconds: number[];
   /** 1–5, how well it turned out. */
+  /** 1 to 5 stars; only in sessions saved by older versions, no longer asked. */
   rating?: number;
   /** "Next time better": shown in the next briefing. */
   note?: string;
