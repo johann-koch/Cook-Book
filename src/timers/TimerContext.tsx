@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ring, unlockAudio } from './alarm';
+import { askNotificationPermission, notifyTimerDone } from './notify';
+import { useWakeLock } from './wakeLock';
 import * as T from './timers';
 import type { KitchenTimer } from './timers';
 
@@ -46,6 +48,18 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(id);
   }, [anyRunning]);
 
+  // Keep the screen on while a timer runs or rings: a locked or hidden web app cannot make a sound.
+  const anyDone = timers.some((t) => T.timerState(t, now) === 'done');
+  useWakeLock(anyRunning || anyDone);
+
+  // Wake up exactly when the next timer ends; matters when the tab is hidden and the interval is throttled.
+  const nextEnd = Math.min(...timers.map((t) => t.endsAt ?? Infinity));
+  useEffect(() => {
+    if (!Number.isFinite(nextEnd)) return;
+    const id = window.setTimeout(() => setNow(Date.now()), Math.max(0, nextEnd - Date.now()) + 50);
+    return () => window.clearTimeout(id);
+  }, [nextEnd]);
+
   // Ring when a timer finishes and repeat until it is dismissed or changed.
   useEffect(() => {
     let shouldRing = false;
@@ -58,6 +72,8 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       if (last === undefined || now - last >= RING_EVERY_MS) {
         rungAt.current.set(t.id, now);
         shouldRing = true;
+        if (last === undefined && document.visibilityState === 'hidden')
+          void notifyTimerDone(t.id, `Timer abgelaufen: ${t.recipeTitle}`, `Schritt ${t.step + 1}: ${t.stepText}`);
       }
     }
     if (shouldRing) ring();
@@ -75,6 +91,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       now,
       start: (input, minutes) => {
         unlockAudio();
+        askNotificationPermission();
         const at = Date.now();
         setNow(at);
         setTimers((list) => [...list.filter((t) => !(t.recipeId === input.recipeId && t.step === input.step)), T.createTimer(input, minutes, at)]);

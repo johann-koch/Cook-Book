@@ -33,6 +33,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,woff2,wasm}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Focuses the app when a timer notification is tapped.
+        importScripts: ['sw-notify.js'],
       },
       devOptions: { enabled: false },
     }),

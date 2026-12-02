@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BellRing, Minus, Pause, Play, Plus, RotateCcw, Square, Timer as TimerIcon } from 'lucide-react';
+import { BellRing, Minus, Pause, Play, Plus, RotateCcw, Square, Timer as TimerIcon, Info } from 'lucide-react';
 import { Sheet } from '../ui/Sheet';
 import { useTimers } from './TimerContext';
 import { formatClock, remainingSeconds, timerState, type KitchenTimer } from './timers';
@@ -50,6 +50,11 @@ export function TimerBar({ className = '' }: { className?: string }) {
       {open && <TimerSheet timer={open} onClose={() => setOpenId(null)} />}
     </>
   );
+}
+
+function notifyHint(): string {
+  if (typeof Notification !== 'undefined' && Notification.permission === 'granted') return 'per Mitteilung, sofern das System die App nicht pausiert, sonst beim Zurückkehren';
+  return 'erst, wenn du zur App zurückkehrst';
 }
 
 export function TimerSheet({ timer, onClose }: { timer: KitchenTimer; onClose: () => void }) {
@@ -120,6 +125,13 @@ export function TimerSheet({ timer, onClose }: { timer: KitchenTimer; onClose: (
           Timer beenden
         </button>
       )}
+      <p className="mt-4 flex gap-2 text-sm text-muted">
+        <Info size={16} className="mt-0.5 shrink-0" aria-hidden />
+        <span>
+          Der Ton kommt nur, solange die App offen ist. Der Bildschirm bleibt dafür an, solange ein Timer läuft. Bei Tastensperre oder in einer anderen
+          App läuft die Zeit weiter, gemeldet wird sie {notifyHint()}.
+        </span>
+      </p>
     </Sheet>
   );
 }

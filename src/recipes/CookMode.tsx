@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useWakeLock } from '../timers/wakeLock';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ListChecks, X } from 'lucide-react';
@@ -6,23 +7,6 @@ import { db, type Recipe } from '../db/db';
 import { Ingredients, Tip } from './RecipePage';
 import { StepTimer } from '../timers/StepTimer';
 import { TimerBar } from '../timers/TimerBar';
-
-/** Keeps the screen on while cooking, where supported. */
-export function useWakeLock() {
-  useEffect(() => {
-    let lock: WakeLockSentinel | undefined;
-    const request = () => {
-      if (document.visibilityState === 'visible' && navigator.wakeLock)
-        navigator.wakeLock.request('screen').then((l) => (lock = l), () => {});
-    };
-    request();
-    document.addEventListener('visibilitychange', request);
-    return () => {
-      document.removeEventListener('visibilitychange', request);
-      void lock?.release().catch(() => {});
-    };
-  }, []);
-}
 
 export function CookMode() {
   const id = Number(useParams().id);

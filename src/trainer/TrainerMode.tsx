@@ -5,7 +5,7 @@ import { AlertTriangle, Check, ChevronLeft, ChevronRight, Eye, Gauge, Hand, List
 import { db, type CookSession, type Recipe, type Step } from '../db/db';
 import { formatMinutes, formatQuantity } from '../recipes/format';
 import { Ingredients } from '../recipes/RecipePage';
-import { useWakeLock } from '../recipes/CookMode';
+import { useWakeLock } from '../timers/wakeLock';
 import { StepTimer } from '../timers/StepTimer';
 import { TimerBar } from '../timers/TimerBar';
 import { formatClock } from '../timers/timers';
