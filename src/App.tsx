@@ -1,3 +1,5 @@
+import { ShoppingPage } from './shopping/ShoppingPage';
+import { ShoppingStart } from './shopping/ShoppingStart';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './app/AppShell';
 import { CookbookPage } from './library/CookbookPage';
@@ -30,6 +32,8 @@ export function App() {
             <Route path="neu" element={<ImportPage />} />
             <Route path="plaene" element={<PlansPage />} />
             <Route path="plan/:id" element={<PlanPage />} />
+            <Route path="plan/:id/einkauf" element={<ShoppingPage />} />
+            <Route path="einkauf" element={<ShoppingStart />} />
             <Route path="*" element={<Page>Seite nicht gefunden.</Page>} />
           </Route>
         </Routes>

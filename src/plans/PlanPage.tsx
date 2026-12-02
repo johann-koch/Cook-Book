@@ -2,7 +2,7 @@ import { daysSummary, pickDay } from './days';
 import { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowUp, BookOpen, MoreVertical, Plus, Settings2, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowUp, BookOpen, MoreVertical, Plus, Settings2, ShoppingCart, Sparkles, Trash2 } from 'lucide-react';
 import { DAY_LONG, DAY_SHORT, MEALS, MEAL_LABEL, db, type Meal, type PlanEntry, type Recipe, type WeekPlan } from '../db/db';
 import { ServingsStepper } from '../recipes/RecipePage';
 import { Sheet } from '../ui/Sheet';
@@ -93,6 +93,13 @@ function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEnt
             <Settings2 size={18} aria-hidden />
             Einstellungen
           </button>
+          <Link
+            to={`/plan/${plan.id}/einkauf`}
+            className="flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 font-medium hover:bg-border"
+          >
+            <ShoppingCart size={18} aria-hidden />
+            Einkaufsliste
+          </Link>
         </div>
       </header>
 

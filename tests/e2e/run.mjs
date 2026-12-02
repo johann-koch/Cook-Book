@@ -165,6 +165,16 @@ for (const vp of VIEWPORTS) {
   await page.waitForFunction(() => document.body.innerText.includes('Mo, Di, Fr'));
   check('cooking days selectable', true);
 
+  // Shopping list from the plan: tick an item, look at the layout.
+  await page.locator('a ::-p-text(Einkaufsliste)').click();
+  await page.waitForFunction(() => document.body.textContent.includes('Vorrat prüfen'));
+  await page.locator('section [role=checkbox]').click();
+  await page.waitForFunction(() => document.body.textContent.includes('Erledigt'));
+  await noOverflow('shopping');
+  const smallShop = await smallTargets();
+  check('shopping touch targets >= 44px', smallShop.length === 0, smallShop.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-shopping.png` });
+
   // Import: paste an AI answer, check the preview, save, then open the editor.
   await page.goto(`${base}#/neu`, { waitUntil: 'networkidle0' });
   await page.waitForSelector('textarea');

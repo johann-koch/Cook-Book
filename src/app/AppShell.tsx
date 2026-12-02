@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { BookOpen, CalendarDays, PlusCircle, Search, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, PlusCircle, Search, type LucideIcon, ShoppingCart } from 'lucide-react';
 import { UpdatePrompt } from '../pwa/UpdatePrompt';
 import { TimerBar } from '../timers/TimerBar';
 
@@ -13,6 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Bibliothek', icon: BookOpen },
   { to: '/rezepte', label: 'Rezepte', icon: Search },
   { to: '/plaene', label: 'Wochenplan', icon: CalendarDays },
+  { to: '/einkauf', label: 'Einkauf', icon: ShoppingCart },
   { to: '/neu', label: 'Hinzufügen', icon: PlusCircle },
 ];
 
@@ -61,11 +62,11 @@ export function AppShell() {
             to={to}
             end={to === '/'}
             className={({ isActive }) =>
-              `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs ${isActive ? 'text-text' : 'text-muted'}`
+              `flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-xs ${isActive ? 'text-text' : 'text-muted'}`
             }
           >
             <Icon size={22} aria-hidden />
-            {label}
+            <span className="max-w-full truncate px-0.5">{label}</span>
           </NavLink>
         ))}
       </nav>
