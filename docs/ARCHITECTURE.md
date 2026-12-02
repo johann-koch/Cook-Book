@@ -1,14 +1,18 @@
 # Architektur
 
 ## Stand
-- Phase 1 fertig: Datenmodell, Seed (Kochbuch "Starter", 3 Rezepte), Bibliothek, Rezeptliste mit Suche/Kategorien, Rezeptansicht mit Portionen-Regler, Kochmodus (Wake Lock, Schritt-Timer, Tastatur).
+- Phase 1 fertig: Datenmodell, Seed, Bibliothek, Rezeptliste mit Suche/Kategorien, Rezeptansicht mit Portionen-Regler, Kochmodus (Wake Lock, Schritt-Timer, Tastatur).
 - Phase 2 fertig: KI-Import (Prompt kopieren, Antwort einfügen, Vorschau, in bestehendes/neues Kochbuch speichern), Rezept-Editor (neu, bearbeiten, löschen).
 - Phase 3 fertig: Wochenpläne (anlegen, Einstellungen: Name/Tage/Mahlzeiten/Personen, duplizieren, leeren, löschen), mehrere Rezepte je Mahlzeit, Rezeptauswahl, "Zum Wochenplan" im Rezept, automatisches Füllen.
-- Nächste Phasen: 4 Einkaufsliste, 5 Backup/Export + Veröffentlichung.
+- Zwischenschritt fertig: i18n-Vorbereitung (DB v2), Küchentimer (mehrere parallel), Kochtrainer, 6 Kochbücher mit 27 Rezepten.
+- Nächste Phasen: 4 Einkaufsliste, 5 Backup/Export + Veröffentlichung, 6 Ideen aus `docs/IDEEN.md`, 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
 ## Ordner
-- `src/db/` – Dexie-Datenbank, Typen (`db.ts`), Startdaten (`seed.ts`), Schreibaktionen (`actions.ts`)
+- `src/db/` – Dexie-Datenbank, Typen (`db.ts`), Startdaten (`seed.ts` Logik, `seed/de.json` Rezepte im KI-Importformat, `seed/data.ts` lädt sie über den Parser), Schreibaktionen (`actions.ts`)
+- `src/i18n/` – Sprache (`i18n.ts`: localStorage `lang` → Systemsprache → Englisch; freigeschaltet nur `ENABLED_LANGUAGES`), Beschriftungen für Kategorien/Einheiten/Tage (`labels.ts`)
+- `src/timers/` – Küchentimer: Logik (`timers.ts`, über `endsAt`-Zeitstempel, localStorage `kitchen-timers`), `TimerProvider` auf App-Ebene, Leiste + Steuer-Popup (`TimerBar.tsx`), Ton (`alarm.ts`)
+- `src/trainer/` – Kochtrainer: Zeitmessung pro Schritt (`stats.ts`, reine Funktionen), Ansicht Vorbereitung/Training/Auswertung (`TrainerMode.tsx`)
 - `src/import/` – KI-Prompt (`prompt.ts`), toleranter Parser (`parse.ts`), Import-Seite; Testantwort einer KI in `fixtures/`
 - `src/app/AppShell.tsx` – Layout: Tab-Leiste unten (< md), Seitenleiste (≥ md, ab lg mit Text)
 - `src/ui/ui.tsx` – kleine gemeinsame Bausteine (Page, BackButton, RecipeRow, Empty)
@@ -20,21 +24,29 @@
 - `src/pwa/` – Service-Worker-Registrierung, Update-Hinweis
 - Tests neben dem Code (`*.test.ts(x)`), Setup `src/test/setup.ts`; Browsertest `tests/e2e/run.mjs`
 
-## Datenmodell (Dexie `cookbook-db`, Version 1)
+## Datenmodell (Dexie `cookbook-db`, Version 2)
 - `cookbooks`: Titel, Autor, Farbe
-- `recipes`: Kategorie (feste Liste `CATEGORIES`), Portionen, Zeiten, Schwierigkeit 1–3, Tags, `ingredients[]` {name, amount?, unit?, note?, group?}, `steps[]` {text, minutes?, tip?}
+- `recipes`: Kategorie (feste Liste `CATEGORIES`), Portionen, Zeiten, Schwierigkeit 1–3, Tags, `ingredients[]` {name, amount?, unit?, note?, group?}, `steps[]` {text, minutes?, tip?, technique?, mistake?, speed?, check?}, `trainer?` {targetMinutes?, skills, miseEnPlace, workflow, progression}, `language?`. Kategorie als Id (`main`), Einheit als Code (`tbsp`), Anzeige über `labels.ts`
 - `plans`: Name, Tage (1–7 ab Montag), Mahlzeiten, Personen (Standard-Portionen)
 - `planEntries` (Tag, Mahlzeit fruehstueck/mittag/abend, Rezept, Portionen, Reihenfolge; mehrere pro Mahlzeit). Einträge ausgeblendeter Tage/Mahlzeiten bleiben gespeichert, werden aber nicht angezeigt und nicht eingeplant.
 - `shopping`: Haken und manuelle Posten pro Plan
+- `sessions`: Kochtrainer-Durchläufe (Gesamtzeit, Zeit je Schritt, Bewertung, Notiz)
+- `meta`: z. B. `seedVersion`
+- Version 2 wandelt deutsche Kategorie-/Einheitentexte aus Version 1 in Ids/Codes um.
 
 ## Entscheidungen
 - Router: `HashRouter` (GitHub Pages ohne Rewrite). Kochmodus liegt außerhalb der AppShell (Vollbild).
-- KI-Import über JSON mit deutschen Schlüsseln (titel, zutaten, schritte …). Parser akzeptiert auch englische Schlüssel, Codeblöcke, Text drumherum, Arrays, Kommazahlen, Brüche, Zutaten als Textzeilen. Fehlende Werte werden mit Warnung ergänzt.
+- KI-Import über JSON mit englischen Schlüsseln (title, ingredients, steps, trainer …), Inhalte in der App-Sprache. Eine Prompt je Sprache (`PROMPTS`), angezeigt wird die der App-Sprache. Parser akzeptiert auch deutsche Schlüssel, Codeblöcke, Text drumherum, Arrays, Kommazahlen, Brüche, Zutaten als Textzeilen. Fehlende Werte werden mit Warnung ergänzt.
 - Prompt ändern: `src/import/prompt.ts`; Test prüft, dass das Beispiel in der Prompt vom Parser akzeptiert wird.
 - Einheiten werden normalisiert (Esslöffel → EL), damit die Einkaufsliste zusammenfassen kann.
 - Plan-Layout: < md Tages-Tabs, ab md Spalten nebeneinander (seitlich scrollbar, `data-scroll-x`), ab xl alle 7 Tage ohne Scrollen.
 - Generator: Gänge pro Mahlzeit als Kategorien-Liste, keine Wiederholung bis eine Kategorie ausgeschöpft ist, Optionen in localStorage.
 - Mengen: Stück/Löffel als Brüche, Gewichte/Volumen gerundet (`src/recipes/format.ts`).
+- Startdaten: `SEED_VERSION` in `seed.ts`. Neue Rezepte in `seed/de.json` ergänzen und Version erhöhen; bestehende Datenbanken bekommen nur fehlende Kochbücher/Rezepte (Abgleich über Titel), vom Nutzer geleerte Datenbanken werden nicht neu befüllt.
+- Timer laufen unabhängig vom Schritt weiter; fertige Timer klingeln alle 15 s, bis man sie beendet.
+- Kochtrainer misst die Zeit je Schritt über Zeitstempel (Pause zählt nicht). "Meiste Zeit" zieht die angegebene Wartezeit des Schritts ab und erscheint erst ab 30 s Mehrzeit.
+- Kochbuch-Ansicht: Kapitel in Menüreihenfolge (`CATEGORIES`), darin alphabetisch. Bibliothek: Kochbücher alphabetisch.
+- Englisch: am Ende UI-Texte auslagern, `'en'` in `ENABLED_LANGUAGES`, Startrezepte als `seed/en.json`.
 - Icons: `public/icon.svg` ändern, dann `npm run generate-pwa-assets`.
 
 ## Phasen
@@ -42,4 +54,6 @@
 2. KI-Import + Editor (fertig)
 3. Wochenplaner + Generator (fertig)
 4. Einkaufsliste (skaliert, zusammengefasst, abhakbar)
-5. Backup/Export, Feinschliff, GitHub Pages
+5. Backup/Export, Kochbuch umbenennen/löschen, Feinschliff, GitHub Pages
+6. Ideen aus `docs/IDEEN.md`
+7. Englische Oberfläche und Startrezepte
