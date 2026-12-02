@@ -1,13 +1,13 @@
 import { ShareButton } from '../share/ShareButton';
 import { exportPlan } from '../share/package';
 import { ALL_DAYS, toggleDay } from './days';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Copy, Eraser, Trash2 } from 'lucide-react';
 import { DAY_LONG, DAY_SHORT, MEALS, MEAL_LABEL, type WeekPlan } from '../db/db';
 import { ServingsStepper } from '../recipes/RecipePage';
 import { fieldClass } from '../ui/CookbookPicker';
-import { Sheet } from '../ui/Sheet';
+import { ConfirmButton, Sheet } from '../ui/Sheet';
 import { clearPlan, deletePlan, duplicatePlan, updatePlan } from './actions';
 
 export function PlanSettings({ plan, onClose }: { plan: WeekPlan; onClose: () => void }) {
@@ -123,32 +123,5 @@ export function PlanSettings({ plan, onClose }: { plan: WeekPlan; onClose: () =>
         </div>
       </div>
     </Sheet>
-  );
-}
-
-function ConfirmButton({
-  icon,
-  label,
-  confirmLabel,
-  active,
-  onAsk,
-  onConfirm,
-}: {
-  icon: ReactNode;
-  label: string;
-  confirmLabel: string;
-  active: boolean;
-  onAsk: () => void;
-  onConfirm: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={active ? onConfirm : onAsk}
-      className={`flex min-h-12 items-center gap-3 rounded-xl px-2 text-left ${active ? 'bg-red-600 font-semibold text-white' : 'text-red-300 hover:bg-surface-2'}`}
-    >
-      {icon}
-      {active ? confirmLabel : label}
-    </button>
   );
 }

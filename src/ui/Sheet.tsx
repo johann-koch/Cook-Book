@@ -7,16 +7,20 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
 
+  // Latest onClose without re-running the effect: re-running would move focus out of the field being typed in.
+  const close = useRef(onClose);
+  close.current = onClose;
+
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     panel.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close.current();
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
       previous?.focus?.();
     };
-  }, [onClose]);
+  }, []);
 
   return createPortal(
     <div className="fixed inset-0 z-40 flex items-end justify-center sm:items-center sm:p-6">
@@ -43,5 +47,33 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
       </div>
     </div>,
     document.body,
+  );
+}
+
+/** Destructive action that needs a second tap. */
+export function ConfirmButton({
+  icon,
+  label,
+  confirmLabel,
+  active,
+  onAsk,
+  onConfirm,
+}: {
+  icon: ReactNode;
+  label: string;
+  confirmLabel: string;
+  active: boolean;
+  onAsk: () => void;
+  onConfirm: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={active ? onConfirm : onAsk}
+      className={`flex min-h-12 items-center gap-3 rounded-xl px-2 text-left ${active ? 'bg-red-600 font-semibold text-white' : 'text-red-300 hover:bg-surface-2'}`}
+    >
+      {icon}
+      {active ? confirmLabel : label}
+    </button>
   );
 }

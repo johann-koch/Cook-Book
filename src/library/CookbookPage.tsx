@@ -1,13 +1,16 @@
+import { useState } from 'react';
+import { CookbookSettings } from './CookbookSettings';
 import { ShareButton } from '../share/ShareButton';
 import { exportCookbook } from '../share/package';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import { Plus, Settings2 } from 'lucide-react';
 import { CATEGORIES, CATEGORY_LABEL, db } from '../db/db';
 import { BackButton, Empty, Page, RecipeRow } from '../ui/ui';
 
 export function CookbookPage() {
   const id = Number(useParams().id);
+  const [editing, setEditing] = useState(false);
   const book = useLiveQuery(() => db.cookbooks.get(id), [id]);
   const recipes = useLiveQuery(() => db.recipes.where('cookbookId').equals(id).toArray(), [id]);
   // Chapters in menu order (breakfast ... drink), recipes alphabetical within.
@@ -50,6 +53,14 @@ export function CookbookPage() {
                 <Plus size={18} aria-hidden />
                 Rezept hinzufügen
               </Link>
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border"
+              >
+                <Settings2 size={18} aria-hidden />
+                Bearbeiten
+              </button>
               <ShareButton
                 load={() => exportCookbook(book.id)}
                 label="Kochbuch teilen"
@@ -59,6 +70,7 @@ export function CookbookPage() {
           </div>
         </header>
       )}
+      {editing && book && <CookbookSettings book={book} recipeCount={recipes?.length ?? 0} onClose={() => setEditing(false)} />}
       {recipes?.length === 0 && <Empty>Dieses Kochbuch ist noch leer.</Empty>}
       {chapters.map(({ category, recipes: list }) => (
         <section key={category} aria-labelledby={`ch-${category}`} className="mb-6">

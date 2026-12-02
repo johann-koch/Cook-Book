@@ -83,6 +83,14 @@ for (const vp of VIEWPORTS) {
   await page.waitForFunction(() => document.body.innerText.includes('Kürbissuppe'));
   await noOverflow('cookbook');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook.png` });
+  await page.locator('button ::-p-text(Bearbeiten)').click();
+  await page.waitForSelector('[role=dialog]');
+  await noOverflow('cookbook settings');
+  const smallBook = await smallTargets();
+  check('cookbook settings touch targets >= 44px', smallBook.length === 0, smallBook.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook-settings.png` });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('[role=dialog]'));
   await page.locator('a ::-p-text(Kürbissuppe)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Zubereitung'));
   await noOverflow('recipe');
