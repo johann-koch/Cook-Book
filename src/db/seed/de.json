@@ -1,0 +1,1497 @@
+{
+  "cookbooks": [
+    {
+      "key": "breakfast",
+      "title": "Frühstück & Brunch",
+      "description": "Gut in den Tag: schnell unter der Woche, ausgiebig am Wochenende.",
+      "color": "#e9b44c",
+      "recipes": [
+        {
+          "title": "Overnight Oats mit Beeren",
+          "description": "Cremiges Frühstück, am Vorabend in 5 Minuten vorbereitet.",
+          "category": "breakfast",
+          "servings": 2,
+          "prep_minutes": 5,
+          "cook_minutes": 0,
+          "difficulty": 1,
+          "tags": ["vegetarisch", "vorbereiten", "schnell"],
+          "ingredients": [
+            { "amount": 100, "unit": "g", "name": "Haferflocken (zart)" },
+            { "amount": 200, "unit": "ml", "name": "Milch oder Haferdrink" },
+            { "amount": 150, "unit": "g", "name": "Naturjoghurt" },
+            { "amount": 1, "unit": "EL", "name": "Honig oder Ahornsirup" },
+            { "amount": 1, "unit": "EL", "name": "Chiasamen", "note": "optional" },
+            { "amount": 1, "unit": "Prise", "name": "Salz" },
+            { "amount": 150, "unit": "g", "name": "Beeren (frisch oder TK)" }
+          ],
+          "steps": [
+            {
+              "text": "Haferflocken, Milch, Joghurt, Honig, Chiasamen und Salz in einer Schüssel gründlich verrühren.",
+              "tip": "Die Prise Salz schmeckt man nicht heraus, sie macht das Ganze aber runder.",
+              "speed": "Direkt im Glas mit Deckel mischen und schütteln: eine Schüssel weniger zu spülen."
+            },
+            { "text": "Die Mischung auf zwei Gläser mit Deckel verteilen." },
+            {
+              "text": "Gläser verschließen und über Nacht, mindestens aber 4 Stunden, in den Kühlschrank stellen.",
+              "minutes": 240,
+              "tip": "Die Flocken saugen die Flüssigkeit auf und werden weich. Ist es dir morgens zu fest, einen Schuss Milch unterrühren.",
+              "check": "Die Flocken sind weich und die Masse ist löffelfest."
+            },
+            {
+              "text": "Morgens die Beeren darauf verteilen und sofort essen.",
+              "tip": "TK-Beeren am Vorabend direkt obenauf geben: Über Nacht tauen sie auf und färben die Oats."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 4,
+            "skills": ["Abmessen ohne Waage", "Meal Prep"],
+            "mise_en_place": ["Gläser mit Deckel bereitstellen", "Alle Zutaten auf einen Fleck stellen"],
+            "workflow": ["Gleich für 3 bis 4 Tage vorbereiten: Die Oats halten im Kühlschrank 3 Tage."],
+            "progression": ["Ohne Waage: 100 g Flocken sind etwa 10 gehäufte Esslöffel. Einmal abwiegen, dann nach Augenmaß.", "Variieren: Kakao, Erdnussmus oder geriebener Apfel mit Zimt."]
+          }
+        },
+        {
+          "title": "Perfektes Rührei",
+          "description": "Cremig statt trocken: Der Trick ist wenig Hitze und Geduld.",
+          "category": "breakfast",
+          "servings": 2,
+          "prep_minutes": 2,
+          "cook_minutes": 5,
+          "difficulty": 1,
+          "tags": ["vegetarisch", "schnell", "eier"],
+          "ingredients": [
+            { "amount": 4, "unit": "Stk", "name": "Eier" },
+            { "amount": 15, "unit": "g", "name": "Butter" },
+            { "amount": 1, "unit": "EL", "name": "Schmand oder Crème fraîche", "note": "optional" },
+            { "amount": 1, "unit": "Prise", "name": "Salz" },
+            { "name": "Pfeffer" },
+            { "amount": 0.5, "unit": "Bund", "name": "Schnittlauch" }
+          ],
+          "steps": [
+            {
+              "text": "Eier mit Salz in einer Schüssel mit der Gabel verquirlen, bis keine Schlieren mehr zu sehen sind.",
+              "technique": "Gabel flach halten und schnell kreisen, nicht schaumig schlagen.",
+              "speed": "Eier direkt am Schüsselrand aufschlagen und Schalen sofort wegwerfen."
+            },
+            { "text": "Schnittlauch in feine Röllchen schneiden.", "speed": "Bund zusammenhalten und mit der Küchenschere direkt über einem Brett schneiden." },
+            {
+              "text": "Butter in einer beschichteten Pfanne bei kleiner bis mittlerer Hitze schmelzen, bis sie schäumt.",
+              "minutes": 1,
+              "mistake": "Zu heiße Pfanne: Die Butter wird braun und das Ei sofort gummiartig."
+            },
+            {
+              "text": "Eier hineingeben, kurz warten und dann mit einem Silikonspatel langsam vom Rand zur Mitte schieben. Immer wieder wiederholen.",
+              "minutes": 3,
+              "technique": "Große, langsame Bahnen ziehen. So entstehen weiche, große Flocken statt Krümel.",
+              "check": "Die Masse ist fast gestockt, glänzt aber noch feucht."
+            },
+            {
+              "text": "Pfanne vom Herd nehmen, Schmand unterziehen, pfeffern und mit Schnittlauch bestreuen.",
+              "tip": "Rührei gart auf dem Teller nach. Lieber eine Spur zu früh herunternehmen.",
+              "mistake": "Zu lange in der Pfanne lassen: Es wird trocken und gibt Wasser ab."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 7,
+            "skills": ["Hitzekontrolle", "Garpunkt erkennen"],
+            "mise_en_place": ["Teller vorwärmen", "Silikonspatel bereitlegen", "Schnittlauch vor dem Braten schneiden"],
+            "workflow": ["Toast in den Toaster, sobald die Butter in der Pfanne ist: Beides ist gleichzeitig fertig."],
+            "progression": ["Französisch: im Wasserbad unter ständigem Rühren, 10 Minuten, extrem cremig.", "Ohne Spatel nur durch Schwenken der Pfanne arbeiten."]
+          }
+        },
+        {
+          "title": "Fluffige Pancakes",
+          "description": "Amerikanische Pfannkuchen, hoch und luftig.",
+          "category": "breakfast",
+          "servings": 4,
+          "prep_minutes": 10,
+          "cook_minutes": 15,
+          "difficulty": 1,
+          "tags": ["vegetarisch", "süß", "wochenende"],
+          "ingredients": [
+            { "amount": 250, "unit": "g", "name": "Weizenmehl (Type 405)" },
+            { "amount": 2, "unit": "TL", "name": "Backpulver" },
+            { "amount": 2, "unit": "EL", "name": "Zucker" },
+            { "amount": 1, "unit": "Prise", "name": "Salz" },
+            { "amount": 2, "unit": "Stk", "name": "Eier" },
+            { "amount": 300, "unit": "ml", "name": "Milch" },
+            { "amount": 40, "unit": "g", "name": "Butter", "note": "geschmolzen, plus etwas zum Braten" },
+            { "name": "Ahornsirup und Beeren", "group": "Zum Servieren" }
+          ],
+          "steps": [
+            {
+              "text": "Mehl, Backpulver, Zucker und Salz in einer großen Schüssel mischen.",
+              "speed": "Trockene Zutaten direkt in die Schüssel auf der Waage wiegen, Tara zwischendurch drücken."
+            },
+            { "text": "Eier, Milch und geschmolzene Butter in einer zweiten Schüssel verquirlen." },
+            {
+              "text": "Die flüssigen Zutaten zu den trockenen geben und nur kurz mit dem Schneebesen unterrühren, bis kein trockenes Mehl mehr zu sehen ist.",
+              "technique": "Höchstens 10 Sekunden rühren. Kleine Klümpchen sind gewollt.",
+              "mistake": "Zu lange rühren: Das Klebereiweiß entwickelt sich und die Pancakes werden zäh und flach."
+            },
+            { "text": "Teig 5 Minuten ruhen lassen.", "minutes": 5, "tip": "Das Backpulver beginnt zu arbeiten, der Teig wird dicker und luftiger." },
+            {
+              "text": "Pfanne bei mittlerer Hitze erhitzen, dünn mit Butter auspinseln und pro Pancake eine kleine Kelle Teig hineingeben.",
+              "speed": "Drei bis vier Pancakes gleichzeitig backen. Ein Messbecher als Kelle sorgt für gleich große Stücke."
+            },
+            {
+              "text": "Backen, bis sich Blasen auf der Oberfläche bilden und platzen, dann wenden und noch 1 Minute backen.",
+              "minutes": 3,
+              "check": "Die Blasen bleiben offen und der Rand wirkt matt: Jetzt wenden.",
+              "mistake": "Zu hohe Hitze: außen dunkel, innen roh."
+            },
+            { "text": "Mit Ahornsirup und Beeren servieren.", "tip": "Fertige Pancakes im Ofen bei 80 °C warm halten, bis alle gebacken sind." }
+          ],
+          "trainer": {
+            "target_minutes": 22,
+            "skills": ["Teig richtig mischen", "Pfannentemperatur halten"],
+            "mise_en_place": ["Ofen auf 80 °C zum Warmhalten", "Butter schmelzen", "Teller und Kelle neben den Herd"],
+            "workflow": ["Während der Teig ruht, die Pfanne vorheizen und die Beeren waschen."],
+            "progression": ["Zwei Pfannen parallel benutzen.", "Buttermilch statt Milch und ein Teil Natron: noch fluffiger."]
+          }
+        },
+        {
+          "title": "Shakshuka",
+          "description": "Eier, in würziger Tomaten-Paprika-Soße pochiert.",
+          "category": "breakfast",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 20,
+          "difficulty": 2,
+          "tags": ["vegetarisch", "eier", "orientalisch"],
+          "ingredients": [
+            { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
+            { "amount": 1, "unit": "Stk", "name": "rote Paprika" },
+            { "amount": 2, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 2, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 1, "unit": "TL", "name": "Kreuzkümmel, gemahlen" },
+            { "amount": 1, "unit": "TL", "name": "Paprikapulver, edelsüß" },
+            { "amount": 1, "unit": "Dose", "name": "gehackte Tomaten", "note": "400 g" },
+            { "amount": 4, "unit": "Stk", "name": "Eier" },
+            { "name": "Salz und Pfeffer" },
+            { "amount": 0.5, "unit": "Bund", "name": "Petersilie oder Koriander", "group": "Zum Servieren" },
+            { "amount": 50, "unit": "g", "name": "Feta", "group": "Zum Servieren" }
+          ],
+          "steps": [
+            {
+              "text": "Zwiebel und Paprika in feine Streifen schneiden, Knoblauch fein hacken.",
+              "technique": "Paprika: oben und unten abschneiden, einmal längs aufschneiden, flach ausrollen und das Weiße mit dem Messer wegschneiden.",
+              "speed": "Erst alles schneiden, dann Herd an. Das spart Hin und Her."
+            },
+            { "text": "Öl in einer Pfanne mit Deckel erhitzen. Zwiebel und Paprika 6 Minuten weich braten.", "minutes": 6 },
+            {
+              "text": "Knoblauch, Kreuzkümmel und Paprikapulver zugeben und 30 Sekunden mitrösten.",
+              "technique": "Gewürze im Fett anrösten weckt ihre Aromen.",
+              "mistake": "Zu lange: Paprikapulver verbrennt schnell und wird bitter."
+            },
+            {
+              "text": "Tomaten zugeben, salzen, pfeffern und 8 Minuten offen einköcheln lassen.",
+              "minutes": 8,
+              "check": "Ein Löffel zieht eine Spur durch die Soße, die sich nur langsam schließt."
+            },
+            {
+              "text": "Mit einem Löffel vier Mulden formen, je ein Ei hineinschlagen. Deckel auflegen und bei kleiner Hitze 5 bis 6 Minuten stocken lassen.",
+              "minutes": 6,
+              "technique": "Eier vorher einzeln in eine Tasse schlagen, dann sauber in die Mulde gleiten lassen.",
+              "check": "Das Eiweiß ist weiß und fest, das Eigelb wackelt noch."
+            },
+            { "text": "Mit Kräutern und zerbröseltem Feta bestreuen und in der Pfanne servieren.", "tip": "Dazu passt Fladenbrot zum Tunken." }
+          ],
+          "trainer": {
+            "target_minutes": 28,
+            "skills": ["Paprika schneiden", "Eier pochieren"],
+            "mise_en_place": ["Gewürze vorab in ein Schälchen", "Pfanne mit passendem Deckel heraussuchen", "Eier bereitstellen"],
+            "workflow": ["Während die Soße einkocht, Kräuter hacken und Brot aufbacken."],
+            "progression": ["Harissa oder frische Chili für mehr Schärfe.", "Ohne Tasse: Eier direkt in die Mulden schlagen."]
+          }
+        }
+      ]
+    },
+    {
+      "key": "italian",
+      "title": "Italienisch",
+      "description": "Klassiker aus Rom, der Toskana und dem Norden. Wenige, gute Zutaten.",
+      "color": "#c8553d",
+      "recipes": [
+        {
+          "title": "Spaghetti Carbonara",
+          "description": "Das Original aus Rom: ohne Sahne, nur Ei, Käse und Guanciale.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 15,
+          "difficulty": 3,
+          "tags": ["italienisch", "pasta", "klassiker"],
+          "ingredients": [
+            { "amount": 200, "unit": "g", "name": "Spaghetti" },
+            { "amount": 100, "unit": "g", "name": "Guanciale", "note": "ersatzweise Pancetta" },
+            { "amount": 3, "unit": "Stk", "name": "Eigelb" },
+            { "amount": 1, "unit": "Stk", "name": "Ei" },
+            { "amount": 50, "unit": "g", "name": "Pecorino Romano, fein gerieben" },
+            { "name": "Schwarzer Pfeffer, frisch gemahlen" },
+            { "name": "Salz", "note": "für das Nudelwasser" }
+          ],
+          "steps": [
+            {
+              "text": "Reichlich Wasser aufkochen und salzen. Guanciale in 1 cm breite Streifen schneiden.",
+              "tip": "Pro 100 g Nudeln 1 l Wasser und 10 g Salz. Das Wasser soll schmecken wie leichte Brühe.",
+              "speed": "Wasser im Wasserkocher vorkochen und erst dann in den Topf: spart 5 Minuten."
+            },
+            {
+              "text": "Eigelbe, Ei, den Pecorino und reichlich Pfeffer in einer Schüssel zu einer dicken Creme verrühren.",
+              "check": "Die Creme ist dick wie Pudding, ohne Käseklümpchen."
+            },
+            {
+              "text": "Guanciale in einer kalten, großen Pfanne ohne Öl bei mittlerer Hitze 8 Minuten auslassen, bis es knusprig ist. Pfanne vom Herd nehmen.",
+              "minutes": 8,
+              "tip": "In der kalten Pfanne starten: So schmilzt das Fett langsam aus, bevor das Fleisch bräunt.",
+              "check": "Das Fett ist glasig, die Streifen goldbraun und knusprig."
+            },
+            {
+              "text": "Spaghetti nach Packungsangabe minus 1 Minute kochen.",
+              "minutes": 9,
+              "speed": "Nudeln ins Wasser, sobald das Guanciale in der Pfanne ist: Beides ist gleichzeitig fertig."
+            },
+            {
+              "text": "Eine Tasse Nudelwasser abschöpfen. Spaghetti mit einer Zange direkt in die Pfanne zum Guanciale geben und gut schwenken.",
+              "tip": "Das stärkehaltige Nudelwasser ist der Schlüssel für eine cremige Soße, nicht wegschütten.",
+              "mistake": "Nudeln in ein Sieb abgießen: Das Nudelwasser ist weg."
+            },
+            {
+              "text": "2 EL Nudelwasser in die Eiercreme rühren. Dann die Creme über die Nudeln geben und alles 1 Minute kräftig schwenken, bis eine glänzende Soße entsteht.",
+              "minutes": 1,
+              "tip": "Die Pfanne darf nicht mehr auf der heißen Platte stehen, sonst stockt das Ei zu Rührei. Ideal sind ca. 65 °C: Die Soße bindet, ohne zu gerinnen. Zu dick: Nudelwasser nachgeben.",
+              "technique": "Emulgieren: Stärke aus dem Nudelwasser, Fett und Ei verbinden sich durch kräftiges Schwenken zu einer Soße.",
+              "mistake": "Pfanne zu heiß: Das Ei gerinnt und wird krümelig.",
+              "check": "Die Soße glänzt und überzieht die Nudeln wie ein dünner Film."
+            },
+            { "text": "Sofort auf vorgewärmte Teller verteilen, mit Pecorino und Pfeffer bestreuen." }
+          ],
+          "trainer": {
+            "target_minutes": 20,
+            "skills": ["Emulgieren", "Fett auslassen", "Pasta al dente"],
+            "mise_en_place": ["Wasser aufsetzen, bevor du irgendetwas schneidest", "Käse reiben und Eiercreme fertig rühren", "Zange, Tasse fürs Nudelwasser und Teller bereitstellen"],
+            "workflow": ["Guanciale und Nudeln laufen parallel: Starte das Guanciale, wenn das Wasser kocht.", "Teller im Ofen bei 60 °C vorwärmen, während die Nudeln kochen."],
+            "progression": ["Ohne Thermometer: Pfanne 1 Minute neben dem Herd abkühlen lassen, dann die Creme zugeben.", "Pfeffer vorher in der Pfanne kurz anrösten, wie in Rom."]
+          }
+        },
+        {
+          "title": "Risotto ai funghi",
+          "description": "Cremiges Pilzrisotto, ganz ohne Sahne.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 30,
+          "difficulty": 2,
+          "tags": ["italienisch", "vegetarisch", "pilze"],
+          "ingredients": [
+            { "amount": 300, "unit": "g", "name": "Risottoreis (Carnaroli oder Arborio)" },
+            { "amount": 400, "unit": "g", "name": "Champignons oder gemischte Pilze" },
+            { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
+            { "amount": 1, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 1.2, "unit": "l", "name": "Gemüsebrühe" },
+            { "amount": 100, "unit": "ml", "name": "Weißwein, trocken" },
+            { "amount": 3, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 40, "unit": "g", "name": "Butter, kalt" },
+            { "amount": 60, "unit": "g", "name": "Parmesan, gerieben" },
+            { "amount": 0.5, "unit": "Bund", "name": "Petersilie" },
+            { "name": "Salz und Pfeffer" }
+          ],
+          "steps": [
+            {
+              "text": "Brühe in einem Topf erhitzen und auf kleiner Flamme heiß halten.",
+              "mistake": "Kalte Brühe angießen: Das Risotto kühlt jedes Mal ab und wird ungleichmäßig."
+            },
+            {
+              "text": "Pilze putzen und in Scheiben schneiden. Zwiebel und Knoblauch fein würfeln.",
+              "technique": "Pilze nicht waschen, sondern mit Küchenpapier abreiben. Sie saugen sonst Wasser.",
+              "speed": "Die Pilze mit einem Eierschneider in Scheiben schneiden."
+            },
+            {
+              "text": "1 EL Öl in einer großen Pfanne sehr heiß werden lassen und die Pilze darin 5 Minuten scharf anbraten. Salzen und herausnehmen.",
+              "minutes": 5,
+              "technique": "Pilze in einer Lage braten und erst bewegen, wenn sie unten braun sind.",
+              "mistake": "Pfanne zu voll: Die Pilze kochen im eigenen Saft statt zu bräunen."
+            },
+            { "text": "Restliches Öl im Topf erhitzen, Zwiebel und Knoblauch 3 Minuten glasig dünsten.", "minutes": 3 },
+            {
+              "text": "Reis zugeben und unter Rühren 2 Minuten anschwitzen, bis die Körner glasig sind. Mit Wein ablöschen und einkochen lassen.",
+              "minutes": 2,
+              "technique": "Tostatura: Das Anrösten versiegelt die Körner, sie bleiben bissfest.",
+              "check": "Die Körner sind am Rand durchscheinend, in der Mitte noch weiß."
+            },
+            {
+              "text": "Eine Kelle heiße Brühe angießen und rühren, bis sie fast aufgenommen ist. So weiter verfahren, insgesamt etwa 18 Minuten.",
+              "minutes": 18,
+              "technique": "Regelmäßig, aber nicht ständig rühren. Die Reibung löst Stärke und macht das Risotto cremig.",
+              "speed": "Du musst nicht ununterbrochen rühren. Alle 30 Sekunden reicht, dazwischen Petersilie hacken und Käse reiben.",
+              "check": "Der Reis ist weich mit einem kleinen festen Kern."
+            },
+            {
+              "text": "Pilze unterheben. Topf vom Herd nehmen, kalte Butter und Parmesan kräftig unterrühren, 2 Minuten ruhen lassen.",
+              "minutes": 2,
+              "technique": "Mantecatura: Kalte Butter und Käse kräftig einrühren, so entsteht die typische Cremigkeit.",
+              "check": "All'onda: Auf dem Teller fließt das Risotto wie eine Welle langsam auseinander."
+            },
+            { "text": "Mit Salz und Pfeffer abschmecken und mit Petersilie bestreuen." }
+          ],
+          "trainer": {
+            "target_minutes": 40,
+            "skills": ["Pilze braten", "Tostatura", "Mantecatura"],
+            "mise_en_place": ["Brühe heiß halten", "Pilze, Zwiebel und Knoblauch fertig geschnitten", "Butter gewürfelt im Kühlschrank lassen"],
+            "workflow": ["Pilze in der Pfanne braten, während im Topf schon die Zwiebel dünstet.", "Die Rührphase nutzen, um Käse zu reiben und aufzuräumen."],
+            "progression": ["Mit getrockneten Steinpilzen: Einweichwasser als Teil der Brühe verwenden.", "Garpunkt allein nach Biss bestimmen, ohne auf die Uhr zu schauen."]
+          }
+        },
+        {
+          "title": "Minestrone",
+          "description": "Toskanische Gemüsesuppe mit Bohnen und kleinen Nudeln.",
+          "category": "soup",
+          "servings": 4,
+          "prep_minutes": 20,
+          "cook_minutes": 30,
+          "difficulty": 1,
+          "tags": ["italienisch", "vegetarisch", "gemüse"],
+          "ingredients": [
+            { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
+            { "amount": 2, "unit": "Stk", "name": "Karotten" },
+            { "amount": 2, "unit": "Stk", "name": "Stangen Staudensellerie" },
+            { "amount": 1, "unit": "Stk", "name": "Zucchini" },
+            { "amount": 2, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 3, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 1, "unit": "Dose", "name": "gehackte Tomaten", "note": "400 g" },
+            { "amount": 1, "unit": "Dose", "name": "weiße Bohnen", "note": "abgetropft" },
+            { "amount": 1, "unit": "l", "name": "Gemüsebrühe" },
+            { "amount": 80, "unit": "g", "name": "kleine Suppennudeln" },
+            { "amount": 1, "unit": "Stk", "name": "Parmesanrinde", "note": "optional" },
+            { "name": "Parmesan und Basilikum", "group": "Zum Servieren" },
+            { "name": "Salz und Pfeffer" }
+          ],
+          "steps": [
+            {
+              "text": "Zwiebel, Karotten, Sellerie und Zucchini in kleine Würfel (ca. 1 cm) schneiden, Knoblauch hacken.",
+              "technique": "Gleich große Würfel garen gleichmäßig. Erst Scheiben, dann Stifte, dann Würfel.",
+              "speed": "Zucchini erst schneiden, während der Rest schon im Topf dünstet."
+            },
+            {
+              "text": "Öl in einem großen Topf erhitzen. Zwiebel, Karotte und Sellerie 8 Minuten bei mittlerer Hitze anschwitzen.",
+              "minutes": 8,
+              "technique": "Soffritto: Langsam angeschwitzt bildet es die süßliche Grundlage der Suppe.",
+              "check": "Das Gemüse ist weich und duftet süß, aber kaum gebräunt."
+            },
+            { "text": "Zucchini und Knoblauch 2 Minuten mitdünsten.", "minutes": 2 },
+            {
+              "text": "Tomaten, Brühe und Parmesanrinde zugeben, aufkochen und 15 Minuten köcheln.",
+              "minutes": 15,
+              "tip": "Die Parmesanrinde gibt viel Geschmack. Sammle Rinden dafür im Gefrierfach."
+            },
+            {
+              "text": "Bohnen und Nudeln zugeben und weitere 8 Minuten köcheln, bis die Nudeln gar sind.",
+              "minutes": 8,
+              "mistake": "Nudeln zu früh: Sie werden matschig und saugen die Suppe auf."
+            },
+            { "text": "Rinde entfernen, abschmecken und mit Parmesan, Basilikum und einem Schuss Olivenöl servieren.", "tip": "Am nächsten Tag schmeckt sie noch besser. Dann etwas Brühe nachgießen." }
+          ],
+          "trainer": {
+            "target_minutes": 45,
+            "skills": ["Gemüse würfeln", "Soffritto"],
+            "mise_en_place": ["Alles Gemüse schneiden, bevor der Topf heiß wird", "Bohnen abtropfen lassen", "Brühe abmessen"],
+            "workflow": ["Während das Soffritto dünstet, Zucchini schneiden und Dosen öffnen."],
+            "progression": ["Gemüse nach Saison tauschen: Kürbis im Herbst, grüne Bohnen im Sommer.", "Würfeltechnik auf Tempo üben: 1 Karotte in unter einer Minute."]
+          }
+        },
+        {
+          "title": "Bruschetta al pomodoro",
+          "description": "Geröstetes Brot mit frischen Tomaten und Basilikum.",
+          "category": "starter",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 5,
+          "difficulty": 1,
+          "tags": ["italienisch", "vegetarisch", "vegan", "schnell"],
+          "ingredients": [
+            { "amount": 8, "unit": "Scheibe", "name": "Ciabatta oder Landbrot" },
+            { "amount": 4, "unit": "Stk", "name": "reife Tomaten" },
+            { "amount": 1, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 1, "unit": "Handvoll", "name": "Basilikum" },
+            { "amount": 3, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 1, "unit": "TL", "name": "Balsamico", "note": "optional" },
+            { "name": "Salz und Pfeffer" }
+          ],
+          "steps": [
+            {
+              "text": "Tomaten entkernen und in kleine Würfel schneiden. Mit Öl, Salz, Pfeffer und Balsamico mischen und 10 Minuten ziehen lassen.",
+              "minutes": 10,
+              "technique": "Tomaten vierteln, das Kerngehäuse mit dem Messer flach herausschneiden. So wird das Brot nicht matschig.",
+              "check": "Die Tomaten haben Saft gezogen und schmecken kräftig."
+            },
+            {
+              "text": "Brot im Ofen unter dem Grill oder in einer Grillpfanne von beiden Seiten goldbraun rösten.",
+              "minutes": 4,
+              "mistake": "Unter dem Grill nicht weggehen: Zwischen golden und schwarz liegen 30 Sekunden.",
+              "speed": "Alle Scheiben gleichzeitig auf einem Blech rösten statt portionsweise in der Pfanne."
+            },
+            {
+              "text": "Knoblauchzehe halbieren und mit der Schnittfläche über das noch heiße Brot reiben.",
+              "technique": "Die raue Röstfläche wirkt wie eine Reibe, der Knoblauch verteilt sich hauchdünn."
+            },
+            { "text": "Basilikum zupfen, unter die Tomaten heben und auf dem Brot verteilen. Sofort servieren.", "tip": "Erst kurz vor dem Servieren belegen, sonst weicht das Brot durch." }
+          ],
+          "trainer": {
+            "target_minutes": 15,
+            "skills": ["Tomaten entkernen", "Rösten unter dem Grill"],
+            "mise_en_place": ["Grill vorheizen", "Brot in Scheiben schneiden", "Servierplatte bereitstellen"],
+            "workflow": ["Die Ziehzeit der Tomaten nutzen, um das Brot zu rösten."],
+            "progression": ["Variante mit Burrata obenauf.", "Tomaten im Sommer vom Markt: Der Unterschied ist enorm."]
+          }
+        },
+        {
+          "title": "Panzanella",
+          "description": "Toskanischer Brotsalat: Altes Brot saugt das Tomatendressing auf.",
+          "category": "salad",
+          "servings": 4,
+          "prep_minutes": 20,
+          "cook_minutes": 10,
+          "difficulty": 1,
+          "tags": ["italienisch", "vegetarisch", "vegan", "sommer", "resteverwertung"],
+          "ingredients": [
+            { "amount": 250, "unit": "g", "name": "Ciabatta vom Vortag" },
+            { "amount": 500, "unit": "g", "name": "Tomaten, gemischt" },
+            { "amount": 1, "unit": "Stk", "name": "Salatgurke" },
+            { "amount": 1, "unit": "Stk", "name": "rote Zwiebel" },
+            { "amount": 1, "unit": "Handvoll", "name": "Basilikum" },
+            { "amount": 5, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 2, "unit": "EL", "name": "Rotweinessig" },
+            { "name": "Salz und Pfeffer" }
+          ],
+          "steps": [
+            {
+              "text": "Backofen auf 200 °C vorheizen. Brot in 2 cm große Würfel reißen, mit 2 EL Öl mischen und 8 bis 10 Minuten goldbraun rösten.",
+              "minutes": 10,
+              "technique": "Reißen statt schneiden: Die rauen Ränder werden knuspriger und saugen mehr Dressing."
+            },
+            {
+              "text": "Tomaten grob würfeln, salzen und in einem Sieb über einer Schüssel 10 Minuten abtropfen lassen.",
+              "minutes": 10,
+              "tip": "Der aufgefangene Tomatensaft ist die Basis des Dressings."
+            },
+            { "text": "Zwiebel in feine Ringe schneiden und in etwas Essig marinieren. Gurke längs halbieren und in Scheiben schneiden.", "technique": "Der Essig nimmt der Zwiebel die Schärfe." },
+            {
+              "text": "Tomatensaft mit dem restlichen Öl, Essig, Salz und Pfeffer verrühren.",
+              "check": "Das Dressing schmeckt kräftig, eine Spur zu salzig: Das Brot nimmt viel auf."
+            },
+            {
+              "text": "Brot, Tomaten, Gurke, Zwiebel und Basilikum mit dem Dressing mischen und 10 Minuten ziehen lassen.",
+              "minutes": 10,
+              "mistake": "Zu lange ziehen lassen: Das Brot wird zu Brei. Außen weich, innen noch etwas Biss ist ideal."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 30,
+            "skills": ["Tomaten salzen und abtropfen", "Dressing abschmecken"],
+            "mise_en_place": ["Ofen vorheizen", "Sieb über einer Schüssel bereitstellen", "Große Salatschüssel"],
+            "workflow": ["Brot röstet, Tomaten tropfen ab, Zwiebel mariniert: alles gleichzeitig. In der Zeit die Gurke schneiden."],
+            "progression": ["Kapern und Sardellen dazu, wie in Florenz.", "Dressing ohne Rezept nach Geschmack balancieren: sauer, salzig, fett."]
+          }
+        },
+        {
+          "title": "Tiramisu",
+          "description": "Ohne Backen: Löffelbiskuits, Espresso und Mascarponecreme.",
+          "category": "dessert",
+          "servings": 6,
+          "prep_minutes": 25,
+          "cook_minutes": 0,
+          "difficulty": 2,
+          "tags": ["italienisch", "süß", "vorbereiten"],
+          "ingredients": [
+            { "amount": 4, "unit": "Stk", "name": "sehr frische Eier" },
+            { "amount": 80, "unit": "g", "name": "Zucker" },
+            { "amount": 500, "unit": "g", "name": "Mascarpone" },
+            { "amount": 300, "unit": "ml", "name": "Espresso, abgekühlt" },
+            { "amount": 2, "unit": "EL", "name": "Amaretto oder Marsala", "note": "optional" },
+            { "amount": 200, "unit": "g", "name": "Löffelbiskuits" },
+            { "amount": 2, "unit": "EL", "name": "Kakaopulver, ungesüßt" }
+          ],
+          "steps": [
+            {
+              "text": "Espresso kochen, mit Amaretto mischen und in einer flachen Schale abkühlen lassen.",
+              "speed": "Espresso schon am Vortag oder als Erstes kochen. Eiswürfel beschleunigen das Abkühlen nicht ohne Verwässern, also lieber früh anfangen."
+            },
+            {
+              "text": "Eier trennen. Eigelbe mit dem Zucker 4 Minuten hell und dick aufschlagen.",
+              "minutes": 4,
+              "technique": "Eier kalt trennen: Das Eigelb ist fester und reißt nicht so leicht.",
+              "check": "Die Masse ist fast weiß und fällt in Bändern vom Schneebesen."
+            },
+            { "text": "Mascarpone esslöffelweise unter die Eigelbmasse rühren, bis sie glatt ist.", "mistake": "Mascarpone zu lange schlagen: Sie flockt aus und die Creme wird grieselig." },
+            {
+              "text": "Eiweiße in einer fettfreien Schüssel steif schlagen und in zwei Portionen locker unter die Creme heben.",
+              "technique": "Unterheben: Mit dem Spatel von unten nach oben falten und die Schüssel drehen. Nicht rühren, sonst geht die Luft verloren.",
+              "check": "Steif: Ein Schnitt mit dem Messer bleibt sichtbar."
+            },
+            {
+              "text": "Löffelbiskuits einzeln kurz (1 Sekunde pro Seite) in den Espresso tauchen und eine Lage in eine Form legen. Die Hälfte der Creme darauf verteilen. Wiederholen.",
+              "mistake": "Zu lange tunken: Die Biskuits zerfallen und das Tiramisu wird nass.",
+              "speed": "Fließband: links die Schale mit Espresso, rechts die Form. Tauchen und legen in einer Bewegung."
+            },
+            {
+              "text": "Mindestens 6 Stunden, besser über Nacht, kühlen. Vor dem Servieren mit Kakao bestäuben.",
+              "minutes": 360,
+              "tip": "Kakao erst kurz vor dem Servieren durch ein feines Sieb streuen, sonst wird er feucht."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 25,
+            "skills": ["Eier trennen", "Eischnee", "Unterheben"],
+            "mise_en_place": ["Espresso abgekühlt", "Zwei saubere, fettfreie Schüsseln", "Form, Spatel und Sieb bereit"],
+            "workflow": ["Erst das Eiweiß schlagen, dann mit demselben Rührbesen ungespült das Eigelb. Andersherum würde Fett den Eischnee verhindern."],
+            "progression": ["Eier trennen mit den Händen, ohne Schalenhälften.", "Pasteurisierte Eier oder Zabaione-Methode für mehr Sicherheit lernen."]
+          }
+        }
+      ]
+    },
+    {
+      "key": "asian",
+      "title": "Asiatisch",
+      "description": "Wok, Curry und frische Aromen aus Thailand, China und Japan.",
+      "color": "#4f9fa3",
+      "recipes": [
+        {
+          "title": "Gebratener Reis mit Ei",
+          "description": "Der Klassiker aus dem Wok, ideal für Reis vom Vortag.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 10,
+          "difficulty": 1,
+          "tags": ["asiatisch", "wok", "schnell", "resteverwertung"],
+          "ingredients": [
+            { "amount": 500, "unit": "g", "name": "gekochter Reis vom Vortag", "note": "ca. 200 g roh" },
+            { "amount": 3, "unit": "Stk", "name": "Eier" },
+            { "amount": 4, "unit": "Stk", "name": "Frühlingszwiebeln" },
+            { "amount": 150, "unit": "g", "name": "TK-Erbsen und Möhren" },
+            { "amount": 2, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 3, "unit": "EL", "name": "neutrales Öl" },
+            { "amount": 2, "unit": "EL", "name": "Sojasoße" },
+            { "amount": 1, "unit": "TL", "name": "Sesamöl" },
+            { "name": "Weißer Pfeffer" }
+          ],
+          "steps": [
+            {
+              "text": "Reis mit den Händen auflockern, sodass keine Klumpen bleiben. Eier verquirlen, Frühlingszwiebeln in Ringe schneiden, Knoblauch hacken.",
+              "tip": "Frisch gekochter Reis wird matschig. Notfalls frischen Reis auf einem Blech ausbreiten und 30 Minuten offen in den Kühlschrank stellen.",
+              "speed": "Weißes und Grünes der Frühlingszwiebel getrennt auf das Brett legen, du brauchst sie zu verschiedenen Zeiten."
+            },
+            {
+              "text": "Wok oder große Pfanne stark erhitzen, 1 EL Öl zugeben. Eier hineingeben, 30 Sekunden stocken lassen, grob zerteilen und herausnehmen.",
+              "minutes": 1,
+              "check": "Das Ei ist gerade gestockt, noch glänzend."
+            },
+            {
+              "text": "Restliches Öl erhitzen. Knoblauch und das Weiße der Frühlingszwiebeln 30 Sekunden anbraten, dann Erbsen und Möhren 2 Minuten mitbraten.",
+              "minutes": 3
+            },
+            {
+              "text": "Reis zugeben, flach drücken und 1 Minute ohne Rühren braten lassen, dann wenden. Dies 3 bis 4 Mal wiederholen.",
+              "minutes": 5,
+              "technique": "Wok Hei: Der Reis braucht Kontakt mit dem heißen Metall, um leicht zu rösten. Nicht ständig rühren.",
+              "mistake": "Zu viel Reis auf einmal oder zu wenig Hitze: Der Reis dämpft statt zu braten.",
+              "check": "Einzelne Körner springen in der Pfanne und duften leicht geröstet."
+            },
+            {
+              "text": "Sojasoße am Rand der Pfanne angießen, Ei und Frühlingszwiebelgrün unterheben. Mit Sesamöl und weißem Pfeffer abschmecken.",
+              "technique": "Am heißen Rand karamellisiert die Sojasoße kurz und gibt mehr Aroma."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 15,
+            "skills": ["Wok-Hitze", "Ei im Wok"],
+            "mise_en_place": ["Alle Zutaten in Schälchen neben den Herd, im Wok gibt es keine Pause", "Reis aufgelockert", "Sojasoße abgemessen"],
+            "workflow": ["Erst alles schneiden, dann wird in 10 Minuten am Stück gekocht."],
+            "progression": ["Reis mit Schwung aus dem Handgelenk wenden statt mit dem Spatel.", "Mit Garnelen oder Hähnchen erweitern: Protein zuerst separat braten."]
+          }
+        },
+        {
+          "title": "Rotes Thai-Curry mit Hähnchen",
+          "description": "Cremig, scharf und in 30 Minuten auf dem Tisch.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 20,
+          "difficulty": 2,
+          "tags": ["asiatisch", "thai", "curry", "scharf"],
+          "ingredients": [
+            { "amount": 500, "unit": "g", "name": "Hähnchenbrust oder -schenkel" },
+            { "amount": 2, "unit": "EL", "name": "rote Currypaste" },
+            { "amount": 400, "unit": "ml", "name": "Kokosmilch" },
+            { "amount": 150, "unit": "ml", "name": "Hühnerbrühe" },
+            { "amount": 1, "unit": "Stk", "name": "rote Paprika" },
+            { "amount": 150, "unit": "g", "name": "Zuckerschoten oder grüne Bohnen" },
+            { "amount": 1, "unit": "EL", "name": "Fischsoße" },
+            { "amount": 1, "unit": "TL", "name": "brauner Zucker" },
+            { "amount": 1, "unit": "Stk", "name": "Limette" },
+            { "amount": 1, "unit": "Handvoll", "name": "Thai-Basilikum oder Koriander" },
+            { "amount": 1, "unit": "EL", "name": "neutrales Öl" },
+            { "amount": 300, "unit": "g", "name": "Jasminreis", "group": "Beilage" }
+          ],
+          "steps": [
+            {
+              "text": "Reis nach Packungsangabe kochen.",
+              "minutes": 15,
+              "speed": "Reis zuerst aufsetzen, dann alles andere schneiden. Er braucht am längsten."
+            },
+            {
+              "text": "Hähnchen in mundgerechte Stücke, Paprika in Streifen schneiden.",
+              "technique": "Fleisch zuletzt schneiden und das Brett danach sofort heiß spülen."
+            },
+            {
+              "text": "Öl in einem Wok erhitzen. Die dicke Kokoscreme oben aus der Dose und die Currypaste darin 2 Minuten braten, bis es duftet und das Fett sich absetzt.",
+              "minutes": 2,
+              "technique": "Currypaste im Kokosfett anbraten: Erst dann entfalten sich die Gewürze.",
+              "check": "Rote Fettperlen trennen sich von der Paste."
+            },
+            {
+              "text": "Hähnchen zugeben und 3 Minuten rundum anbraten.",
+              "minutes": 3
+            },
+            {
+              "text": "Restliche Kokosmilch, Brühe und Paprika zugeben und 8 Minuten sanft köcheln.",
+              "minutes": 8,
+              "mistake": "Sprudelnd kochen: Die Kokosmilch flockt aus und das Fleisch wird trocken."
+            },
+            { "text": "Zuckerschoten zugeben und 2 Minuten mitköcheln.", "minutes": 2 },
+            {
+              "text": "Mit Fischsoße, Zucker und Limettensaft abschmecken. Kräuter darüberzupfen und mit Reis servieren.",
+              "technique": "Thai-Balance: salzig (Fischsoße), süß (Zucker), sauer (Limette), scharf (Paste). Eins nach dem anderen nachjustieren.",
+              "check": "Kein Geschmack dominiert, alles ist rund."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 30,
+            "skills": ["Currypaste anbraten", "Abschmecken nach Thai-Balance"],
+            "mise_en_place": ["Reis aufsetzen", "Kokosmilch nicht schütteln, die Creme oben wird gebraucht", "Würzzutaten neben den Herd"],
+            "workflow": ["Reis und Curry laufen parallel, beide sind nach 20 Minuten fertig."],
+            "progression": ["Currypaste selbst im Mörser herstellen.", "Mit Hähnchenschenkel statt Brust: saftiger und verzeiht Fehler."]
+          }
+        },
+        {
+          "title": "Tom Kha Gai",
+          "description": "Thailändische Kokossuppe mit Hähnchen, Zitronengras und Galgant.",
+          "category": "soup",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 20,
+          "difficulty": 2,
+          "tags": ["asiatisch", "thai", "suppe"],
+          "ingredients": [
+            { "amount": 2, "unit": "Stk", "name": "Stangen Zitronengras" },
+            { "amount": 40, "unit": "g", "name": "Galgant oder Ingwer" },
+            { "amount": 4, "unit": "Blatt", "name": "Kaffirlimettenblätter" },
+            { "amount": 800, "unit": "ml", "name": "Kokosmilch" },
+            { "amount": 400, "unit": "ml", "name": "Hühnerbrühe" },
+            { "amount": 300, "unit": "g", "name": "Hähnchenbrust" },
+            { "amount": 200, "unit": "g", "name": "Champignons" },
+            { "amount": 2, "unit": "EL", "name": "Fischsoße" },
+            { "amount": 1, "unit": "TL", "name": "Zucker" },
+            { "amount": 2, "unit": "Stk", "name": "Limetten" },
+            { "amount": 1, "unit": "Stk", "name": "rote Chili", "note": "optional" },
+            { "amount": 1, "unit": "Handvoll", "name": "Koriander" }
+          ],
+          "steps": [
+            {
+              "text": "Zitronengras mit dem Messerrücken andrücken und in 4 cm lange Stücke schneiden. Galgant in Scheiben schneiden, Limettenblätter einreißen.",
+              "technique": "Andrücken bricht die Fasern auf, so gibt das Zitronengras mehr Aroma ab."
+            },
+            {
+              "text": "Kokosmilch und Brühe mit Zitronengras, Galgant und Limettenblättern aufkochen und 10 Minuten sanft ziehen lassen.",
+              "minutes": 10,
+              "mistake": "Stark kochen: Die Kokosmilch trennt sich."
+            },
+            {
+              "text": "Währenddessen Hähnchen in dünne Scheiben schneiden und Pilze vierteln.",
+              "speed": "Hähnchen leicht angefroren lässt sich viel dünner schneiden."
+            },
+            {
+              "text": "Hähnchen und Pilze zugeben und 6 Minuten leise köcheln.",
+              "minutes": 6,
+              "check": "Das Fleisch ist innen nicht mehr rosa."
+            },
+            {
+              "text": "Vom Herd nehmen. Mit Fischsoße, Zucker, Limettensaft und Chili abschmecken. Mit Koriander servieren.",
+              "tip": "Zitronengras, Galgant und Blätter werden nicht gegessen. Einfach am Tellerrand ablegen.",
+              "technique": "Limettensaft erst ganz am Ende zugeben: Durch Kochen verliert er seine Frische."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 30,
+            "skills": ["Aromaten vorbereiten", "Sanft köcheln"],
+            "mise_en_place": ["Aromaten geschnitten", "Limetten ausgepresst", "Fischsoße und Zucker abgemessen"],
+            "workflow": ["Die Ziehzeit der Brühe zum Schneiden von Hähnchen und Pilzen nutzen."],
+            "progression": ["Vegetarisch mit Tofu und Sojasoße statt Fischsoße.", "Galgant und Ingwer nebeneinander probieren und den Unterschied merken."]
+          }
+        },
+        {
+          "title": "Asiatischer Gurkensalat",
+          "description": "Geschlagene Gurke mit Knoblauch, Sesam und Chili.",
+          "category": "salad",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 0,
+          "difficulty": 1,
+          "tags": ["asiatisch", "vegan", "schnell", "beilage"],
+          "ingredients": [
+            { "amount": 1, "unit": "Stk", "name": "Salatgurke" },
+            { "amount": 1, "unit": "TL", "name": "Salz" },
+            { "amount": 1, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 1, "unit": "EL", "name": "Reisessig" },
+            { "amount": 1, "unit": "EL", "name": "Sojasoße" },
+            { "amount": 1, "unit": "TL", "name": "Sesamöl" },
+            { "amount": 1, "unit": "TL", "name": "Zucker" },
+            { "amount": 1, "unit": "TL", "name": "Chiliöl oder Chiliflocken" },
+            { "amount": 1, "unit": "EL", "name": "geröstete Sesamsaat" }
+          ],
+          "steps": [
+            {
+              "text": "Gurke auf ein Brett legen und mit der flachen Seite eines großen Messers oder einem Topfboden kräftig daraufschlagen, bis sie aufplatzt. Dann in mundgerechte Stücke schneiden.",
+              "technique": "Durch das Schlagen entstehen raue Bruchkanten, an denen das Dressing besser haftet.",
+              "mistake": "Zu fest schlagen: Die Gurke wird zu Brei. Sie soll nur aufreißen."
+            },
+            {
+              "text": "Gurkenstücke mit Salz mischen und 10 Minuten in einem Sieb ziehen lassen. Dann das Wasser abgießen.",
+              "minutes": 10,
+              "tip": "Das Salz zieht Wasser, so verwässert das Dressing nicht."
+            },
+            {
+              "text": "Knoblauch fein reiben und mit Essig, Sojasoße, Sesamöl, Zucker und Chili verrühren.",
+              "check": "Der Zucker hat sich aufgelöst."
+            },
+            { "text": "Gurke mit dem Dressing mischen und mit Sesam bestreuen. Sofort servieren." }
+          ],
+          "trainer": {
+            "target_minutes": 12,
+            "skills": ["Gurke schlagen", "Salzen zum Entwässern"],
+            "mise_en_place": ["Sieb über einer Schüssel", "Dressing-Zutaten in einem Glas"],
+            "workflow": ["Dressing in einem Schraubglas schütteln, während die Gurke Wasser zieht."],
+            "progression": ["Selbst gemachtes Chiliöl verwenden.", "Mit Rettich oder Kohlrabi genauso zubereiten."]
+          }
+        },
+        {
+          "title": "Teriyaki-Lachs",
+          "description": "Glasierter Lachs mit selbst gemachter Teriyaki-Soße.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 5,
+          "cook_minutes": 12,
+          "difficulty": 2,
+          "tags": ["asiatisch", "japanisch", "fisch", "schnell"],
+          "ingredients": [
+            { "amount": 2, "unit": "Stk", "name": "Lachsfilets mit Haut", "note": "je ca. 150 g" },
+            { "amount": 3, "unit": "EL", "name": "Sojasoße" },
+            { "amount": 2, "unit": "EL", "name": "Mirin" },
+            { "amount": 1, "unit": "EL", "name": "Sake oder Wasser" },
+            { "amount": 1, "unit": "EL", "name": "Honig oder Zucker" },
+            { "amount": 1, "unit": "TL", "name": "neutrales Öl" },
+            { "amount": 1, "unit": "TL", "name": "Sesam" },
+            { "amount": 1, "unit": "Stk", "name": "Frühlingszwiebel" }
+          ],
+          "steps": [
+            {
+              "text": "Sojasoße, Mirin, Sake und Honig verrühren.",
+              "speed": "Die Soße in doppelter Menge anrühren und den Rest im Kühlschrank für das nächste Mal aufheben."
+            },
+            {
+              "text": "Lachs mit Küchenpapier trocken tupfen.",
+              "technique": "Trockene Haut wird knusprig, feuchte klebt an der Pfanne."
+            },
+            {
+              "text": "Öl in einer Pfanne bei mittlerer bis hoher Hitze erhitzen. Lachs mit der Hautseite nach unten hineinlegen und 5 Minuten braten, ohne ihn zu bewegen.",
+              "minutes": 5,
+              "technique": "Die ersten 10 Sekunden mit dem Spatel leicht andrücken, damit die Haut nicht wellt.",
+              "check": "Das Filet ist von unten bis etwa zur Hälfte hell geworden."
+            },
+            { "text": "Lachs wenden und 2 Minuten auf der Fleischseite braten.", "minutes": 2 },
+            {
+              "text": "Hitze reduzieren, Soße angießen und unter ständigem Beträufeln 2 bis 3 Minuten einkochen lassen, bis sie den Lachs glänzend überzieht.",
+              "minutes": 3,
+              "mistake": "Zu hohe Hitze: Der Zucker in der Soße verbrennt in Sekunden.",
+              "check": "Die Soße ist sirupartig und zieht Blasen."
+            },
+            { "text": "Mit Sesam und Frühlingszwiebelringen bestreuen. Dazu passt Reis und der asiatische Gurkensalat." }
+          ],
+          "trainer": {
+            "target_minutes": 17,
+            "skills": ["Fisch auf der Haut braten", "Glasieren"],
+            "mise_en_place": ["Soße angerührt", "Lachs trocken getupft", "Löffel zum Beträufeln bereit"],
+            "workflow": ["Reis zuerst aufsetzen, der Lachs ist danach in 12 Minuten fertig."],
+            "progression": ["Garpunkt per Druck mit dem Finger erkennen: innen noch glasig.", "Gleiche Technik mit Hähnchenschenkel üben."]
+          }
+        },
+        {
+          "title": "Mango-Lassi",
+          "description": "Erfrischender Joghurtdrink aus Indien.",
+          "category": "drink",
+          "servings": 2,
+          "prep_minutes": 5,
+          "cook_minutes": 0,
+          "difficulty": 1,
+          "tags": ["indisch", "vegetarisch", "schnell", "süß"],
+          "ingredients": [
+            { "amount": 1, "unit": "Stk", "name": "reife Mango", "note": "oder 250 g Mangopüree" },
+            { "amount": 250, "unit": "g", "name": "Naturjoghurt" },
+            { "amount": 100, "unit": "ml", "name": "Milch" },
+            { "amount": 1, "unit": "EL", "name": "Honig" },
+            { "amount": 1, "unit": "Prise", "name": "Kardamom, gemahlen" },
+            { "amount": 4, "unit": "Stk", "name": "Eiswürfel" }
+          ],
+          "steps": [
+            {
+              "text": "Mango schälen und das Fruchtfleisch vom Kern schneiden.",
+              "technique": "Mango hochkant stellen und links und rechts knapp am flachen Kern vorbeischneiden. Die Hälften gitterförmig einschneiden und umstülpen.",
+              "speed": "TK-Mango oder Mangopüree aus der Dose sparen das Schälen und ersetzen die Eiswürfel."
+            },
+            {
+              "text": "Alle Zutaten im Mixer 30 Sekunden fein pürieren.",
+              "check": "Keine Fasern mehr sichtbar, schön schaumig."
+            },
+            { "text": "Abschmecken, in Gläser füllen und sofort servieren.", "tip": "Eine überreife Mango braucht keinen Honig." }
+          ],
+          "trainer": {
+            "target_minutes": 5,
+            "skills": ["Mango schneiden"],
+            "mise_en_place": ["Gläser kalt stellen", "Mixer bereit"],
+            "workflow": ["Gläser in das Gefrierfach, bevor du anfängst."],
+            "progression": ["Salzige Variante mit Kreuzkümmel probieren.", "Mango-Igel-Technik ohne hinzusehen."]
+          }
+        }
+      ]
+    },
+    {
+      "key": "german",
+      "title": "Deutsche Klassiker",
+      "description": "Hausmannskost aus Deutschland und Österreich, wie sie sein soll.",
+      "color": "#6c9ab8",
+      "recipes": [
+        {
+          "title": "Wiener Schnitzel",
+          "description": "Dünn geklopft, mit welliger, lockerer Panade.",
+          "category": "main",
+          "servings": 2,
+          "prep_minutes": 15,
+          "cook_minutes": 10,
+          "difficulty": 2,
+          "tags": ["österreichisch", "klassiker", "fleisch"],
+          "ingredients": [
+            { "amount": 2, "unit": "Stk", "name": "Kalbsschnitzel", "note": "je ca. 150 g, alternativ Schwein" },
+            { "amount": 50, "unit": "g", "name": "Mehl" },
+            { "amount": 2, "unit": "Stk", "name": "Eier" },
+            { "amount": 1, "unit": "EL", "name": "Sahne oder Milch" },
+            { "amount": 80, "unit": "g", "name": "Semmelbrösel" },
+            { "amount": 200, "unit": "ml", "name": "Butterschmalz oder Rapsöl" },
+            { "amount": 1, "unit": "Stk", "name": "Zitrone" },
+            { "name": "Salz" }
+          ],
+          "steps": [
+            {
+              "text": "Schnitzel zwischen zwei Lagen Frischhaltefolie mit einem Plattiereisen oder Topfboden gleichmäßig auf 4 bis 5 mm klopfen.",
+              "technique": "Von der Mitte nach außen klopfen und dabei schieben, nicht hämmern. So reißt das Fleisch nicht.",
+              "check": "Überall gleich dünn, ohne Löcher."
+            },
+            {
+              "text": "Drei tiefe Teller vorbereiten: Mehl, Eier mit Sahne verquirlt, Semmelbrösel.",
+              "speed": "Teller in einer Reihe von links nach rechts aufstellen, rechts daneben ein Blech für die fertigen Schnitzel."
+            },
+            {
+              "text": "Schnitzel salzen, in Mehl wenden und abklopfen, durch das Ei ziehen und in den Bröseln wenden, ohne die Brösel anzudrücken.",
+              "technique": "Eine Hand trocken (Mehl, Brösel), eine Hand nass (Ei). So vermeidest du Panier-Finger.",
+              "mistake": "Brösel festdrücken: Die Panade liegt dann fest an und kann nicht souffliert aufgehen."
+            },
+            {
+              "text": "Fett in einer großen Pfanne etwa 1 cm hoch auf 170 °C erhitzen.",
+              "check": "Ein Bröselkrümel schäumt sofort auf und steigt nach oben."
+            },
+            {
+              "text": "Schnitzel einlegen und die Pfanne leicht schwenken, sodass Fett über die Oberseite schwappt. Pro Seite 2 Minuten goldbraun backen.",
+              "minutes": 4,
+              "technique": "Schwenken lässt das heiße Fett über die Panade laufen, sie wirft dadurch die typischen Wellen.",
+              "mistake": "Fett zu kalt: Die Panade saugt sich voll und wird fettig."
+            },
+            { "text": "Auf Küchenpapier abtropfen lassen und sofort mit Zitronenspalten servieren.", "tip": "Klassisch dazu: Kartoffelsalat und Preiselbeeren." }
+          ],
+          "trainer": {
+            "target_minutes": 25,
+            "skills": ["Plattieren", "Panieren", "Ausbacken in Fett"],
+            "mise_en_place": ["Panierstraße aufgebaut", "Küchenpapier auf einem Teller", "Kartoffelsalat schon fertig"],
+            "workflow": ["Den Kartoffelsalat zuerst machen, er muss ziehen. Schnitzel ganz am Ende frisch braten."],
+            "progression": ["Zwei Pfannen gleichzeitig führen.", "Temperatur ohne Thermometer anhand der Brotkrume sicher einschätzen."]
+          }
+        },
+        {
+          "title": "Schwäbischer Kartoffelsalat",
+          "description": "Ohne Mayonnaise, mit warmer Brühe angemacht, schön schlotzig.",
+          "category": "side",
+          "servings": 4,
+          "prep_minutes": 20,
+          "cook_minutes": 25,
+          "difficulty": 1,
+          "tags": ["deutsch", "vegetarisch", "beilage", "klassiker"],
+          "ingredients": [
+            { "amount": 1, "unit": "kg", "name": "festkochende Kartoffeln" },
+            { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
+            { "amount": 250, "unit": "ml", "name": "Gemüsebrühe" },
+            { "amount": 4, "unit": "EL", "name": "Weißweinessig" },
+            { "amount": 1, "unit": "TL", "name": "mittelscharfer Senf" },
+            { "amount": 1, "unit": "TL", "name": "Zucker" },
+            { "amount": 4, "unit": "EL", "name": "Rapsöl" },
+            { "amount": 0.5, "unit": "Bund", "name": "Schnittlauch" },
+            { "name": "Salz und Pfeffer" }
+          ],
+          "steps": [
+            {
+              "text": "Kartoffeln mit Schale in Salzwasser 20 bis 25 Minuten kochen.",
+              "minutes": 22,
+              "check": "Ein Messer gleitet fast ohne Widerstand hinein."
+            },
+            {
+              "text": "Währenddessen Zwiebel sehr fein würfeln und mit Brühe, Essig, Senf, Zucker, Salz und Pfeffer aufkochen.",
+              "minutes": 2,
+              "technique": "Die Zwiebel in der heißen Brühe mitkochen nimmt ihr die Schärfe."
+            },
+            {
+              "text": "Kartoffeln abgießen, kurz ausdampfen lassen und noch heiß pellen.",
+              "speed": "Kartoffel auf eine Gabel spießen und die Schale mit einem Messer abziehen, so verbrennst du dir nicht die Finger.",
+              "mistake": "Kartoffeln abschrecken: Sie werden wässrig und nehmen weniger Marinade auf."
+            },
+            {
+              "text": "Kartoffeln in dünne Scheiben direkt in eine Schüssel schneiden und sofort mit der heißen Brühe übergießen. Vorsichtig mischen.",
+              "technique": "Warme Kartoffeln saugen die Marinade auf, kalte nicht. Deshalb muss alles heiß sein.",
+              "check": "Die Scheiben am Rand zerfallen leicht und binden den Salat: Das ist das Schlotzige."
+            },
+            {
+              "text": "Mindestens 30 Minuten ziehen lassen, dann das Öl unterheben und abschmecken.",
+              "minutes": 30,
+              "tip": "Öl erst zum Schluss: Vorher würde es die Kartoffeln versiegeln.",
+              "mistake": "Zu früh abschmecken: Nach dem Ziehen schmeckt er milder, meist fehlt dann Salz oder Essig."
+            },
+            { "text": "Schnittlauch in Röllchen darüberstreuen und lauwarm servieren." }
+          ],
+          "trainer": {
+            "target_minutes": 50,
+            "skills": ["Kartoffeln heiß pellen", "Marinieren"],
+            "mise_en_place": ["Große Schüssel bereit", "Marinade fertig, bevor die Kartoffeln gar sind"],
+            "workflow": ["Kartoffeln kochen und Marinade vorbereiten gleichzeitig.", "Während der Salat zieht, das Hauptgericht kochen."],
+            "progression": ["Mit Gurke oder Feldsalat, wie in vielen Familien.", "Kartoffelsorten vergleichen: Sieglinde, Linda, Annabelle."]
+          }
+        },
+        {
+          "title": "Linseneintopf",
+          "description": "Deftiger Eintopf mit Wurst, Gemüse und einem Schuss Essig.",
+          "category": "soup",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 40,
+          "difficulty": 1,
+          "tags": ["deutsch", "eintopf", "winter", "klassiker"],
+          "ingredients": [
+            { "amount": 250, "unit": "g", "name": "Tellerlinsen" },
+            { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
+            { "amount": 2, "unit": "Stk", "name": "Karotten" },
+            { "amount": 100, "unit": "g", "name": "Knollensellerie" },
+            { "amount": 1, "unit": "Stk", "name": "Lauchstange" },
+            { "amount": 3, "unit": "Stk", "name": "Kartoffeln, mehligkochend" },
+            { "amount": 100, "unit": "g", "name": "durchwachsener Speck", "note": "optional" },
+            { "amount": 1.2, "unit": "l", "name": "Gemüsebrühe" },
+            { "amount": 2, "unit": "Blatt", "name": "Lorbeer" },
+            { "amount": 4, "unit": "Stk", "name": "Wiener Würstchen" },
+            { "amount": 2, "unit": "EL", "name": "Rotweinessig" },
+            { "amount": 1, "unit": "EL", "name": "Öl" },
+            { "name": "Salz, Pfeffer, Zucker" }
+          ],
+          "steps": [
+            {
+              "text": "Linsen in einem Sieb abspülen. Zwiebel, Karotten, Sellerie und Kartoffeln würfeln, Lauch in Ringe schneiden und gründlich waschen.",
+              "technique": "Lauch erst schneiden, dann in einer Schüssel mit Wasser waschen: Der Sand sinkt nach unten.",
+              "speed": "Gemüse in derselben Größe würfeln wie die Kartoffeln, dann gart alles gleich."
+            },
+            {
+              "text": "Öl in einem großen Topf erhitzen und Speck und Zwiebel 4 Minuten anbraten.",
+              "minutes": 4
+            },
+            { "text": "Karotten, Sellerie und Lauch 3 Minuten mitdünsten.", "minutes": 3 },
+            {
+              "text": "Linsen, Kartoffeln, Brühe und Lorbeer zugeben und zugedeckt 30 Minuten köcheln.",
+              "minutes": 30,
+              "mistake": "Linsen am Anfang salzen: Sie bleiben dann länger hart. Erst am Ende würzen.",
+              "check": "Die Linsen sind weich, die Kartoffeln zerfallen am Rand."
+            },
+            {
+              "text": "Würstchen in Scheiben schneiden und 5 Minuten im Eintopf erwärmen.",
+              "minutes": 5
+            },
+            {
+              "text": "Lorbeer entfernen. Mit Essig, Salz, Pfeffer und einer Prise Zucker kräftig abschmecken.",
+              "technique": "Der Essig ist kein Extra, sondern hebt den erdigen Geschmack der Linsen. Löffelweise zugeben und probieren.",
+              "check": "Süß-sauer ausgewogen, nicht sauer."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 55,
+            "skills": ["Gemüse würfeln", "Säure zum Abschmecken"],
+            "mise_en_place": ["Alles Gemüse gewürfelt", "Linsen abgespült", "Brühe bereit"],
+            "workflow": ["Die 30 Minuten Kochzeit zum Aufräumen und Tischdecken nutzen."],
+            "progression": ["Vegetarisch mit Räuchertofu und geräuchertem Paprikapulver.", "Doppelte Menge kochen und portionsweise einfrieren."]
+          }
+        },
+        {
+          "title": "Kaiserschmarrn",
+          "description": "Zerrupfter, karamellisierter Pfannkuchen mit Rosinen.",
+          "category": "dessert",
+          "servings": 2,
+          "prep_minutes": 10,
+          "cook_minutes": 15,
+          "difficulty": 2,
+          "tags": ["österreichisch", "süß", "vegetarisch", "klassiker"],
+          "ingredients": [
+            { "amount": 3, "unit": "Stk", "name": "Eier" },
+            { "amount": 120, "unit": "g", "name": "Mehl" },
+            { "amount": 200, "unit": "ml", "name": "Milch" },
+            { "amount": 25, "unit": "g", "name": "Zucker" },
+            { "amount": 1, "unit": "Prise", "name": "Salz" },
+            { "amount": 30, "unit": "g", "name": "Rosinen", "note": "optional, in Rum eingeweicht" },
+            { "amount": 30, "unit": "g", "name": "Butter" },
+            { "amount": 1, "unit": "EL", "name": "Zucker zum Karamellisieren" },
+            { "name": "Puderzucker und Apfelmus", "group": "Zum Servieren" }
+          ],
+          "steps": [
+            {
+              "text": "Eier trennen. Eigelbe mit Mehl, Milch und Salz glatt rühren.",
+              "check": "Der Teig ist glatt und dickflüssig wie Sahne."
+            },
+            {
+              "text": "Eiweiß mit dem Zucker steif schlagen und locker unter den Teig heben.",
+              "technique": "Erst ein Drittel des Eischnees kräftig unterrühren, um den Teig zu lockern, dann den Rest vorsichtig unterheben.",
+              "mistake": "Zu stark rühren: Der Schmarrn wird flach und zäh."
+            },
+            {
+              "text": "Die Hälfte der Butter in einer großen ofenfesten Pfanne schmelzen, Teig hineingießen, Rosinen darüberstreuen. Bei mittlerer Hitze 4 Minuten backen, bis die Unterseite goldbraun ist.",
+              "minutes": 4,
+              "speed": "Pfanne anschließend für 5 Minuten in den Ofen bei 200 °C schieben statt zu wenden. Stressfrei und gleichmäßig gar."
+            },
+            {
+              "text": "Den Fladen vierteln, die Stücke wenden und weitere 3 Minuten backen.",
+              "minutes": 3,
+              "technique": "Mit zwei Pfannenwendern arbeiten: Ein Viertel nach dem anderen umdrehen."
+            },
+            {
+              "text": "Mit zwei Gabeln in grobe Stücke zerrupfen. Restliche Butter und Zucker zugeben und unter Schwenken 2 Minuten karamellisieren.",
+              "minutes": 2,
+              "check": "Die Stücke glänzen und haben knusprige Kanten."
+            },
+            { "text": "Mit Puderzucker bestäuben und mit Apfelmus oder Zwetschgenröster servieren." }
+          ],
+          "trainer": {
+            "target_minutes": 22,
+            "skills": ["Eischnee unterheben", "Karamellisieren"],
+            "mise_en_place": ["Eier getrennt", "Ofen auf 200 °C, falls du ohne Wenden arbeitest", "Puderzucker mit Sieb bereit"],
+            "workflow": ["Rosinen ganz am Anfang einweichen, dann sind sie bis zum Backen saftig."],
+            "progression": ["Den ganzen Fladen in einem Schwung wenden.", "Mit Mascarpone im Teig für extra Cremigkeit."]
+          }
+        }
+      ]
+    },
+    {
+      "key": "veggie",
+      "title": "Gemüseküche",
+      "description": "Vegetarisch und vegan, ohne dass etwas fehlt.",
+      "color": "#5fa36a",
+      "recipes": [
+        {
+          "title": "Kürbissuppe mit Ingwer",
+          "description": "Samtige Hokkaido-Suppe, der Kürbis muss nicht geschält werden.",
+          "category": "soup",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 25,
+          "difficulty": 2,
+          "tags": ["vegetarisch", "herbst"],
+          "ingredients": [
+            { "amount": 1000, "unit": "g", "name": "Hokkaido-Kürbis", "note": "ca. 1 kleiner Kürbis" },
+            { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
+            { "amount": 1, "unit": "Stk", "name": "Knoblauchzehe" },
+            { "amount": 20, "unit": "g", "name": "Ingwer" },
+            { "amount": 2, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 800, "unit": "ml", "name": "Gemüsebrühe" },
+            { "amount": 200, "unit": "ml", "name": "Kokosmilch" },
+            { "name": "Salz" },
+            { "name": "Pfeffer" },
+            { "amount": 2, "unit": "EL", "name": "Kürbiskerne", "group": "Zum Servieren" }
+          ],
+          "steps": [
+            {
+              "text": "Kürbis waschen, halbieren und die Kerne mit einem Löffel herauskratzen. Das Fruchtfleisch mit Schale in ca. 3 cm große Würfel schneiden.",
+              "tip": "Hokkaido-Schale wird beim Kochen weich. Bei anderen Sorten (z. B. Butternut) die Schale vorher abschälen.",
+              "technique": "Kürbis sicher schneiden: Erst eine flache Seite abschneiden, damit er nicht wegrollt.",
+              "speed": "Die Würfel dürfen ungleich sein, alles wird püriert."
+            },
+            {
+              "text": "Zwiebel und Knoblauch schälen und fein würfeln. Ingwer schälen und fein reiben.",
+              "tip": "Ingwer lässt sich am einfachsten mit der Kante eines Teelöffels schälen."
+            },
+            {
+              "text": "Öl in einem großen Topf bei mittlerer Hitze erhitzen. Zwiebel darin 3 Minuten glasig dünsten, dann Knoblauch und Ingwer 1 Minute mitdünsten.",
+              "minutes": 4,
+              "tip": "Glasig heißt: durchscheinend, aber noch nicht braun. Knoblauch verbrennt schnell und wird dann bitter.",
+              "speed": "Zwiebel schon andünsten, während du den Kürbis fertig schneidest."
+            },
+            { "text": "Kürbiswürfel zugeben und 2 Minuten unter Rühren anschwitzen.", "minutes": 2 },
+            {
+              "text": "Brühe angießen, aufkochen und zugedeckt bei kleiner Hitze 20 Minuten köcheln, bis der Kürbis ganz weich ist.",
+              "minutes": 20,
+              "tip": "Test: Ein Würfel lässt sich mit einer Gabel mühelos zerdrücken.",
+              "speed": "Kleinere Würfel (2 cm) sind schon nach 12 Minuten weich."
+            },
+            {
+              "text": "Kokosmilch zugeben und alles mit dem Stabmixer fein pürieren.",
+              "tip": "Topf dafür vom Herd nehmen und den Mixer erst einschalten, wenn er eingetaucht ist, sonst spritzt es. Profis passieren die Suppe zusätzlich durch ein feines Sieb.",
+              "check": "Die Suppe ist samtig ohne Stückchen und läuft dickflüssig vom Löffel."
+            },
+            {
+              "text": "Mit Salz und Pfeffer abschmecken. Kürbiskerne in einer trockenen Pfanne 2 Minuten rösten und über die Suppe streuen.",
+              "minutes": 2,
+              "tip": "Zu dick? Etwas Brühe nachgießen. Ein Spritzer Zitronensaft hebt den Geschmack.",
+              "mistake": "Kürbiskerne unbeaufsichtigt rösten: Sie verbrennen innerhalb von Sekunden."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 35,
+            "skills": ["Kürbis zerteilen", "Pürieren"],
+            "mise_en_place": ["Brühe abgemessen", "Stabmixer eingesteckt", "Ingwer geschält"],
+            "workflow": ["Kürbiskerne rösten, während die Suppe köchelt.", "Aufräumen in der 20-Minuten-Kochzeit."],
+            "progression": ["Kürbis im Ofen rösten statt kochen: tieferer Geschmack.", "Mit Curry oder geräuchertem Paprika variieren."]
+          }
+        },
+        {
+          "title": "Ofengemüse mit Feta",
+          "description": "Ein Blech, wenig Arbeit, viel Röstaroma.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 15,
+          "cook_minutes": 35,
+          "difficulty": 1,
+          "tags": ["vegetarisch", "ofen", "einfach"],
+          "ingredients": [
+            { "amount": 600, "unit": "g", "name": "kleine Kartoffeln" },
+            { "amount": 2, "unit": "Stk", "name": "Paprika, bunt" },
+            { "amount": 1, "unit": "Stk", "name": "Zucchini" },
+            { "amount": 2, "unit": "Stk", "name": "rote Zwiebeln" },
+            { "amount": 250, "unit": "g", "name": "Kirschtomaten" },
+            { "amount": 200, "unit": "g", "name": "Feta" },
+            { "amount": 4, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 2, "unit": "TL", "name": "getrockneter Oregano oder Thymian" },
+            { "amount": 2, "unit": "Zehe", "name": "Knoblauch" },
+            { "name": "Salz und Pfeffer" }
+          ],
+          "steps": [
+            {
+              "text": "Backofen auf 220 °C Umluft vorheizen. Kartoffeln halbieren, mit 2 EL Öl und Salz mischen und 15 Minuten auf einem Blech vorbacken.",
+              "minutes": 15,
+              "technique": "Kartoffeln brauchen länger als das restliche Gemüse, deshalb kommen sie zuerst in den Ofen."
+            },
+            {
+              "text": "Paprika, Zucchini und Zwiebeln in große Stücke schneiden, mit restlichem Öl, Kräutern, gehacktem Knoblauch, Salz und Pfeffer mischen.",
+              "speed": "In einer großen Schüssel mischen statt auf dem Blech, so wird alles gleichmäßig überzogen."
+            },
+            {
+              "text": "Gemüse und Tomaten zu den Kartoffeln geben und alles in einer Lage verteilen. Weitere 15 Minuten backen.",
+              "minutes": 15,
+              "mistake": "Blech zu voll: Das Gemüse dämpft statt zu rösten. Lieber zwei Bleche nehmen.",
+              "check": "Ränder sind gebräunt, die Tomaten platzen auf."
+            },
+            {
+              "text": "Feta in groben Stücken darüberbröseln und 5 Minuten weiterbacken.",
+              "minutes": 5
+            },
+            { "text": "Mit einem Schuss Olivenöl beträufeln und servieren.", "tip": "Ein Klecks Joghurt mit Zitrone passt sehr gut dazu." }
+          ],
+          "trainer": {
+            "target_minutes": 45,
+            "skills": ["Rösten im Ofen", "Garzeiten staffeln"],
+            "mise_en_place": ["Ofen vorheizen, bevor du schneidest", "Große Schüssel zum Mischen"],
+            "workflow": ["Während die Kartoffeln vorbacken, das restliche Gemüse schneiden."],
+            "progression": ["Mit Kichererbsen und Harissa variieren.", "Garzeiten verschiedener Gemüse auswendig kennen."]
+          }
+        },
+        {
+          "title": "Rote-Linsen-Dal",
+          "description": "Cremiges indisches Linsencurry mit gerösteten Gewürzen.",
+          "category": "main",
+          "servings": 4,
+          "prep_minutes": 10,
+          "cook_minutes": 25,
+          "difficulty": 1,
+          "tags": ["indisch", "vegan", "curry", "günstig"],
+          "ingredients": [
+            { "amount": 250, "unit": "g", "name": "rote Linsen" },
+            { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
+            { "amount": 2, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 20, "unit": "g", "name": "Ingwer" },
+            { "amount": 1, "unit": "Dose", "name": "gehackte Tomaten", "note": "400 g" },
+            { "amount": 400, "unit": "ml", "name": "Kokosmilch" },
+            { "amount": 400, "unit": "ml", "name": "Wasser" },
+            { "amount": 2, "unit": "TL", "name": "Currypulver" },
+            { "amount": 1, "unit": "TL", "name": "Kurkuma" },
+            { "amount": 1, "unit": "TL", "name": "Kreuzkümmelsamen" },
+            { "amount": 1, "unit": "TL", "name": "Senfsamen", "note": "optional" },
+            { "amount": 2, "unit": "EL", "name": "Öl" },
+            { "amount": 1, "unit": "Stk", "name": "Limette" },
+            { "amount": 1, "unit": "Handvoll", "name": "Koriander oder Spinat" },
+            { "name": "Salz" }
+          ],
+          "steps": [
+            {
+              "text": "Linsen in einem Sieb abspülen, bis das Wasser klar ist. Zwiebel würfeln, Knoblauch und Ingwer fein reiben.",
+              "technique": "Abspülen entfernt Stärke, die sonst stark schäumt."
+            },
+            {
+              "text": "1 EL Öl im Topf erhitzen, Zwiebel 4 Minuten anbraten. Knoblauch, Ingwer, Curry und Kurkuma 1 Minute mitrösten.",
+              "minutes": 5
+            },
+            {
+              "text": "Linsen, Tomaten, Kokosmilch und Wasser zugeben, salzen und 20 Minuten köcheln, gelegentlich umrühren.",
+              "minutes": 20,
+              "mistake": "Nicht rühren: Rote Linsen setzen am Topfboden schnell an.",
+              "check": "Die Linsen sind zerfallen und das Dal ist sämig."
+            },
+            {
+              "text": "Für das Tadka restliches Öl in einer kleinen Pfanne heiß werden lassen, Kreuzkümmel und Senfsamen darin rösten, bis sie springen. Über das Dal gießen.",
+              "minutes": 1,
+              "technique": "Tadka: In heißem Öl geröstete ganze Gewürze geben dem Gericht kurz vor dem Servieren ein intensives Aroma.",
+              "check": "Die Senfsamen knistern und hüpfen."
+            },
+            { "text": "Mit Limettensaft abschmecken, Koriander oder Spinat unterheben. Mit Reis oder Fladenbrot servieren." }
+          ],
+          "trainer": {
+            "target_minutes": 30,
+            "skills": ["Tadka", "Gewürze anrösten"],
+            "mise_en_place": ["Gewürze abgemessen in zwei Schälchen (Pulver und ganze Samen)", "Linsen abgespült"],
+            "workflow": ["Reis aufsetzen, bevor die Linsen in den Topf kommen."],
+            "progression": ["Garam Masala und frische Chili ergänzen.", "Tadka mit Ghee und Curryblättern."]
+          }
+        },
+        {
+          "title": "Griechischer Salat",
+          "description": "Horiatiki: Tomaten, Gurke, Oliven und ein ganzes Stück Feta.",
+          "category": "salad",
+          "servings": 2,
+          "prep_minutes": 15,
+          "cook_minutes": 0,
+          "difficulty": 1,
+          "tags": ["griechisch", "vegetarisch", "sommer", "schnell"],
+          "ingredients": [
+            { "amount": 3, "unit": "Stk", "name": "reife Tomaten" },
+            { "amount": 0.5, "unit": "Stk", "name": "Salatgurke" },
+            { "amount": 1, "unit": "Stk", "name": "grüne Paprika" },
+            { "amount": 0.5, "unit": "Stk", "name": "rote Zwiebel" },
+            { "amount": 1, "unit": "Handvoll", "name": "Kalamata-Oliven" },
+            { "amount": 200, "unit": "g", "name": "Feta am Stück" },
+            { "amount": 4, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 1, "unit": "EL", "name": "Rotweinessig" },
+            { "amount": 1, "unit": "TL", "name": "getrockneter Oregano" },
+            { "name": "Salz" }
+          ],
+          "steps": [
+            {
+              "text": "Tomaten in Spalten, Gurke in dicke Halbmonde, Paprika in Ringe, Zwiebel in dünne Ringe schneiden.",
+              "technique": "Grob schneiden: Im griechischen Salat sollen die Stücke groß und saftig sein.",
+              "speed": "Tomaten direkt über der Schüssel in Spalten schneiden, der Saft gehört dazu."
+            },
+            {
+              "text": "Gemüse in eine Schüssel geben, salzen und mit Essig beträufeln. Oliven darauf verteilen.",
+              "tip": "Klassisch ohne Blattsalat. Wenig Salz, der Feta ist schon salzig."
+            },
+            {
+              "text": "Feta als ganzes Stück obenauf legen, mit Oregano bestreuen und großzügig mit Olivenöl übergießen.",
+              "mistake": "Feta zerbröseln: Er soll am Tisch mit der Gabel geteilt werden."
+            },
+            { "text": "Sofort mit Brot servieren, um das Öl aufzutunken." }
+          ],
+          "trainer": {
+            "target_minutes": 10,
+            "skills": ["Gemüse grob schneiden", "Würzen in Schichten"],
+            "mise_en_place": ["Gemüse gewaschen", "Brot aufgeschnitten"],
+            "workflow": ["Zwiebel als Erstes schneiden und kurz in kaltes Wasser legen, sie wird milder."],
+            "progression": ["Mit Kapern und Paprika in Streifen nach Kreta-Art.", "Messertechnik: Tomaten ohne Quetschen schneiden."]
+          }
+        },
+        {
+          "title": "Hummus",
+          "description": "Seidiger Kichererbsen-Dip mit Tahin und Zitrone.",
+          "category": "snack",
+          "servings": 4,
+          "prep_minutes": 10,
+          "cook_minutes": 0,
+          "difficulty": 1,
+          "tags": ["orientalisch", "vegan", "dip", "schnell"],
+          "ingredients": [
+            { "amount": 1, "unit": "Dose", "name": "Kichererbsen", "note": "400 g, Wasser auffangen" },
+            { "amount": 3, "unit": "EL", "name": "Tahin" },
+            { "amount": 1, "unit": "Stk", "name": "Zitrone" },
+            { "amount": 1, "unit": "Zehe", "name": "Knoblauch" },
+            { "amount": 4, "unit": "EL", "name": "Eiswasser" },
+            { "amount": 0.5, "unit": "TL", "name": "Kreuzkümmel, gemahlen" },
+            { "amount": 2, "unit": "EL", "name": "Olivenöl" },
+            { "amount": 1, "unit": "Prise", "name": "Paprikapulver, geräuchert" },
+            { "name": "Salz" }
+          ],
+          "steps": [
+            {
+              "text": "Kichererbsen abgießen und abspülen. Für extra cremigen Hummus 10 Minuten mit einer Prise Natron in Wasser kochen.",
+              "minutes": 10,
+              "tip": "Das Kochen mit Natron lässt die Häutchen platzen, der Hummus wird sehr fein. Für die schnelle Version überspringen.",
+              "speed": "Schnelle Variante ohne Kochen, dann aber länger pürieren."
+            },
+            {
+              "text": "Tahin, Zitronensaft, Knoblauch und Salz im Mixer 1 Minute aufschlagen.",
+              "technique": "Tahin zuerst mit Zitrone mixen: Es wird hell und fluffig, bevor die Kichererbsen dazukommen.",
+              "check": "Die Masse ist hell und dick wie Erdnussbutter."
+            },
+            {
+              "text": "Kichererbsen und Kreuzkümmel zugeben und 3 Minuten pürieren. Dabei esslöffelweise Eiswasser zugeben.",
+              "minutes": 3,
+              "technique": "Eiswasser macht den Hummus heller und luftiger.",
+              "mistake": "Zu kurz pürieren: Er bleibt körnig. Lieber eine Minute länger als nötig."
+            },
+            {
+              "text": "Abschmecken, mit einem Löffel eine Mulde formen, mit Olivenöl füllen und mit Paprikapulver bestäuben.",
+              "tip": "Dazu Fladenbrot und Gemüsesticks."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 10,
+            "skills": ["Pürieren und Emulgieren", "Abschmecken mit Säure"],
+            "mise_en_place": ["Eiswasser bereitstellen", "Zitrone ausgepresst", "Mixer bereit"],
+            "workflow": ["Gemüsesticks schneiden, während der Mixer läuft."],
+            "progression": ["Getrocknete Kichererbsen selbst einweichen und kochen.", "Varianten mit Rote Bete oder gerösteter Paprika."]
+          }
+        }
+      ]
+    },
+    {
+      "key": "baking",
+      "title": "Backen & Süßes",
+      "description": "Kuchen und Gebäck, die immer gelingen.",
+      "color": "#c97b9b",
+      "recipes": [
+        {
+          "title": "Bananenbrot",
+          "description": "Saftig, schnell gerührt und perfekt für überreife Bananen.",
+          "category": "baking",
+          "servings": 12,
+          "prep_minutes": 15,
+          "cook_minutes": 55,
+          "difficulty": 1,
+          "tags": ["backen", "vegetarisch", "resteverwertung", "süß"],
+          "ingredients": [
+            { "amount": 3, "unit": "Stk", "name": "sehr reife Bananen" },
+            { "amount": 80, "unit": "g", "name": "Butter, geschmolzen" },
+            { "amount": 100, "unit": "g", "name": "brauner Zucker" },
+            { "amount": 1, "unit": "Stk", "name": "Ei" },
+            { "amount": 1, "unit": "TL", "name": "Vanilleextrakt" },
+            { "amount": 1, "unit": "TL", "name": "Natron" },
+            { "amount": 1, "unit": "Prise", "name": "Salz" },
+            { "amount": 1, "unit": "TL", "name": "Zimt" },
+            { "amount": 200, "unit": "g", "name": "Mehl (Type 405)" },
+            { "amount": 50, "unit": "g", "name": "Walnüsse oder Schokolade", "note": "optional" }
+          ],
+          "steps": [
+            {
+              "text": "Backofen auf 175 °C Ober-/Unterhitze vorheizen. Eine Kastenform (25 cm) mit Backpapier auslegen.",
+              "speed": "Backpapier quer einlegen und an den Seiten überstehen lassen: Das Brot lässt sich daran herausheben."
+            },
+            {
+              "text": "Bananen in einer Schüssel mit der Gabel zerdrücken.",
+              "check": "Fast glatt, ein paar kleine Stücke sind gut."
+            },
+            {
+              "text": "Butter, Zucker, Ei und Vanille unterrühren. Natron, Salz und Zimt darüberstreuen und mischen.",
+              "technique": "Natron wirkt mit der Säure der Bananen sofort. Die Form also bereit haben und zügig weiterarbeiten."
+            },
+            {
+              "text": "Mehl und Nüsse nur so lange unterheben, bis kein Mehl mehr sichtbar ist.",
+              "mistake": "Zu viel rühren: Das Brot wird zäh und bekommt Tunnel."
+            },
+            {
+              "text": "Teig in die Form füllen und 50 bis 60 Minuten backen.",
+              "minutes": 55,
+              "check": "Stäbchenprobe: Ein Holzstäbchen in der Mitte kommt ohne feuchten Teig heraus.",
+              "tip": "Wird die Oberfläche zu dunkel, nach 35 Minuten mit Alufolie abdecken."
+            },
+            { "text": "10 Minuten in der Form, dann auf einem Gitter vollständig abkühlen lassen.", "minutes": 10, "tip": "Am nächsten Tag ist es noch saftiger." }
+          ],
+          "trainer": {
+            "target_minutes": 15,
+            "skills": ["Rührteig ohne Mixer", "Stäbchenprobe"],
+            "mise_en_place": ["Ofen vorheizen", "Form auslegen", "Butter schmelzen und kurz abkühlen lassen"],
+            "workflow": ["Alles in einer Schüssel: Nur Gabel, Schüssel, Spatel. Abwasch während der Backzeit."],
+            "progression": ["Eine Banane längs halbiert obenauf legen.", "Butter bräunen für ein nussiges Aroma."]
+          }
+        },
+        {
+          "title": "Saftige Brownies",
+          "description": "Außen knusprig, innen fudgy, mit glänzender Kruste.",
+          "category": "baking",
+          "servings": 16,
+          "prep_minutes": 15,
+          "cook_minutes": 25,
+          "difficulty": 2,
+          "tags": ["backen", "schokolade", "süß"],
+          "ingredients": [
+            { "amount": 200, "unit": "g", "name": "Zartbitterschokolade (60 bis 70 %)" },
+            { "amount": 150, "unit": "g", "name": "Butter" },
+            { "amount": 200, "unit": "g", "name": "Zucker" },
+            { "amount": 3, "unit": "Stk", "name": "Eier, zimmerwarm" },
+            { "amount": 1, "unit": "TL", "name": "Vanilleextrakt" },
+            { "amount": 80, "unit": "g", "name": "Mehl" },
+            { "amount": 20, "unit": "g", "name": "Kakaopulver" },
+            { "amount": 1, "unit": "Prise", "name": "Salz" }
+          ],
+          "steps": [
+            {
+              "text": "Ofen auf 180 °C Ober-/Unterhitze vorheizen. Eine quadratische Form (20 x 20 cm) mit Backpapier auslegen."
+            },
+            {
+              "text": "Schokolade hacken und mit der Butter in einer Schüssel über einem Wasserbad schmelzen. Etwas abkühlen lassen.",
+              "minutes": 5,
+              "technique": "Wasserbad: Die Schüssel darf das Wasser nicht berühren, sonst wird die Schokolade zu heiß.",
+              "speed": "In der Mikrowelle in 30-Sekunden-Schritten schmelzen und dazwischen rühren."
+            },
+            {
+              "text": "Eier, Zucker und Vanille mit dem Handrührgerät 5 Minuten schaumig schlagen.",
+              "minutes": 5,
+              "technique": "Das lange Aufschlagen löst den Zucker, daraus entsteht die glänzende, papierdünne Kruste.",
+              "check": "Die Masse hat ihr Volumen verdoppelt und ist hellgelb."
+            },
+            { "text": "Schokoladenbutter unterrühren. Mehl, Kakao und Salz darübersieben und vorsichtig unterheben." },
+            {
+              "text": "Teig in die Form streichen und 22 bis 25 Minuten backen.",
+              "minutes": 23,
+              "mistake": "Zu lange backen: Brownies werden kuchenartig und trocken.",
+              "check": "Der Rand ist fest, die Mitte wackelt noch leicht. Ein Stäbchen zeigt feuchte Krümel, aber keinen flüssigen Teig."
+            },
+            {
+              "text": "In der Form vollständig abkühlen lassen, dann in 16 Stücke schneiden.",
+              "minutes": 60,
+              "technique": "Für saubere Schnitte das Messer in heißes Wasser tauchen und nach jedem Schnitt abwischen."
+            }
+          ],
+          "trainer": {
+            "target_minutes": 20,
+            "skills": ["Schokolade schmelzen", "Eier aufschlagen", "Garpunkt bei Brownies"],
+            "mise_en_place": ["Eier rechtzeitig aus dem Kühlschrank", "Form auslegen", "Mehl und Kakao abwiegen"],
+            "workflow": ["Eier aufschlagen, während die Schokolade abkühlt."],
+            "progression": ["Brownies mit Salzkaramell oder Erdnussbutter marmorieren.", "Garpunkt allein am Wackeln der Mitte erkennen."]
+          }
+        }
+      ]
+    }
+  ]
+}

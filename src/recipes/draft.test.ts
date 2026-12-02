@@ -1,20 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import type { Recipe } from '../db/db';
-import { SEED_RECIPES } from '../db/seed';
+import { SEED_RECIPES } from '../db/seed/data';
 import { emptyDraft, emptyStep, fromDraft, toDraft } from './draft';
 
 describe('draft', () => {
-  it('round-trips a recipe', () => {
-    const recipe = { ...SEED_RECIPES[1]!, id: 1, createdAt: 0 } as Recipe;
-    const { recipe: back, problems } = fromDraft(toDraft(recipe));
+  it.each(SEED_RECIPES.map((r) => [r.title, r] as const))('round-trips %s', (_title, data) => {
+    const { language: _l, ...rest } = data;
+    const { recipe: back, problems } = fromDraft(toDraft({ ...data, id: 1, createdAt: 0 } as Recipe));
     expect(problems).toEqual([]);
-    const { id: _id, createdAt: _c, cookbookId: _b, ...data } = recipe;
-    expect(back).toEqual(data);
+    expect(back).toEqual(rest);
   });
 
   it('round-trips trainer data', () => {
     const recipe = {
-      ...SEED_RECIPES[2]!,
+      ...SEED_RECIPES[0]!,
       id: 1,
       createdAt: 0,
       trainer: { targetMinutes: 20, skills: ['Emulsion'], miseEnPlace: ['a', 'b'], workflow: ['c'], progression: [] },

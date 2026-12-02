@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Recipe } from '../db/db';
-import { SEED_RECIPES } from '../db/seed';
+import { SEED_RECIPES } from '../db/seed/data';
 import { filterRecipes } from './search';
 
-const recipes = SEED_RECIPES.map((r, i) => ({ ...r, id: i + 1, createdAt: i }) as Recipe);
+const SAMPLE = ['Overnight Oats mit Beeren', 'Kürbissuppe mit Ingwer', 'Spaghetti Carbonara'];
+const recipes = SEED_RECIPES.filter((r) => SAMPLE.includes(r.title)).map((r, i) => ({ ...r, id: i + 1, createdAt: i }) as Recipe);
 const titles = (rs: Recipe[]) => rs.map((r) => r.title);
 
 describe('filterRecipes', () => {

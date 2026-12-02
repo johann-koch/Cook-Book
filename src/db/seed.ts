@@ -1,149 +1,54 @@
 import { db, type Recipe } from './db';
 
-type SeedRecipe = Omit<Recipe, 'id' | 'cookbookId' | 'createdAt'>;
+/**
+ * 1: "Starter" cookbook with three recipes.
+ * 2: six themed cookbooks; the three starter recipes move into them and get trainer data.
+ */
+export const SEED_VERSION = 2;
+const LEGACY_BOOK = 'Starter';
 
-export const SEED_RECIPES: SeedRecipe[] = [
-  {
-    title: 'Overnight Oats mit Beeren',
-    description: 'Cremiges Frühstück, am Vorabend in 5 Minuten vorbereitet.',
-    category: 'breakfast',
-    servings: 2,
-    prepMinutes: 5,
-    cookMinutes: 0,
-    difficulty: 1,
-    tags: ['vegetarisch', 'vorbereiten', 'schnell'],
-    ingredients: [
-      { name: 'Haferflocken (zart)', amount: 100, unit: 'g' },
-      { name: 'Milch oder Haferdrink', amount: 200, unit: 'ml' },
-      { name: 'Naturjoghurt', amount: 150, unit: 'g' },
-      { name: 'Honig oder Ahornsirup', amount: 1, unit: 'tbsp' },
-      { name: 'Chiasamen', amount: 1, unit: 'tbsp', note: 'optional' },
-      { name: 'Salz', amount: 1, unit: 'pinch' },
-      { name: 'Beeren (frisch oder TK)', amount: 150, unit: 'g' },
-    ],
-    steps: [
-      {
-        text: 'Haferflocken, Milch, Joghurt, Honig, Chiasamen und Salz in einer Schüssel gründlich verrühren.',
-        tip: 'Die Prise Salz schmeckt man nicht heraus, sie macht das Ganze aber runder.',
-      },
-      { text: 'Die Mischung auf zwei Gläser mit Deckel verteilen.' },
-      {
-        text: 'Gläser verschließen und über Nacht, mindestens aber 4 Stunden, in den Kühlschrank stellen.',
-        minutes: 240,
-        tip: 'Die Flocken saugen die Flüssigkeit auf und werden weich. Ist es dir morgens zu fest, einen Schuss Milch unterrühren.',
-      },
-      {
-        text: 'Morgens die Beeren darauf verteilen und sofort essen.',
-        tip: 'TK-Beeren am Vorabend direkt obenauf geben: Über Nacht tauen sie auf und färben die Oats.',
-      },
-    ],
-  },
-  {
-    title: 'Kürbissuppe mit Ingwer',
-    description: 'Samtige Hokkaido-Suppe, der Kürbis muss nicht geschält werden.',
-    category: 'soup',
-    servings: 4,
-    prepMinutes: 15,
-    cookMinutes: 25,
-    difficulty: 2,
-    tags: ['vegetarisch', 'herbst'],
-    ingredients: [
-      { name: 'Hokkaido-Kürbis', amount: 1000, unit: 'g', note: 'ca. 1 kleiner Kürbis' },
-      { name: 'Zwiebel', amount: 1, unit: 'pc' },
-      { name: 'Knoblauchzehe', amount: 1, unit: 'pc' },
-      { name: 'Ingwer', amount: 20, unit: 'g' },
-      { name: 'Olivenöl', amount: 2, unit: 'tbsp' },
-      { name: 'Gemüsebrühe', amount: 800, unit: 'ml' },
-      { name: 'Kokosmilch', amount: 200, unit: 'ml' },
-      { name: 'Salz' },
-      { name: 'Pfeffer' },
-      { name: 'Kürbiskerne', amount: 2, unit: 'tbsp', group: 'Zum Servieren' },
-    ],
-    steps: [
-      {
-        text: 'Kürbis waschen, halbieren und die Kerne mit einem Löffel herauskratzen. Das Fruchtfleisch mit Schale in ca. 3 cm große Würfel schneiden.',
-        tip: 'Hokkaido-Schale wird beim Kochen weich. Bei anderen Sorten (z. B. Butternut) die Schale vorher abschälen.',
-      },
-      { text: 'Zwiebel und Knoblauch schälen und fein würfeln. Ingwer schälen und fein reiben.', tip: 'Ingwer lässt sich am einfachsten mit der Kante eines Teelöffels schälen.' },
-      {
-        text: 'Öl in einem großen Topf bei mittlerer Hitze erhitzen. Zwiebel darin 3 Minuten glasig dünsten, dann Knoblauch und Ingwer 1 Minute mitdünsten.',
-        minutes: 4,
-        tip: 'Glasig heißt: durchscheinend, aber noch nicht braun. Knoblauch verbrennt schnell und wird dann bitter.',
-      },
-      { text: 'Kürbiswürfel zugeben und 2 Minuten unter Rühren anschwitzen.', minutes: 2 },
-      {
-        text: 'Brühe angießen, aufkochen und zugedeckt bei kleiner Hitze 20 Minuten köcheln, bis der Kürbis ganz weich ist.',
-        minutes: 20,
-        tip: 'Test: Ein Würfel lässt sich mit einer Gabel mühelos zerdrücken.',
-      },
-      {
-        text: 'Kokosmilch zugeben und alles mit dem Stabmixer fein pürieren.',
-        tip: 'Topf dafür vom Herd nehmen und den Mixer erst einschalten, wenn er eingetaucht ist, sonst spritzt es. Profis passieren die Suppe zusätzlich durch ein feines Sieb.',
-      },
-      {
-        text: 'Mit Salz und Pfeffer abschmecken. Kürbiskerne in einer trockenen Pfanne 2 Minuten rösten und über die Suppe streuen.',
-        minutes: 2,
-        tip: 'Zu dick? Etwas Brühe nachgießen. Ein Spritzer Zitronensaft hebt den Geschmack.',
-      },
-    ],
-  },
-  {
-    title: 'Spaghetti Carbonara',
-    description: 'Das Original aus Rom: ohne Sahne, nur Ei, Käse und Guanciale.',
-    category: 'main',
-    servings: 2,
-    prepMinutes: 10,
-    cookMinutes: 15,
-    difficulty: 3,
-    tags: ['italienisch', 'pasta', 'klassiker'],
-    ingredients: [
-      { name: 'Spaghetti', amount: 200, unit: 'g' },
-      { name: 'Guanciale', amount: 100, unit: 'g', note: 'ersatzweise Pancetta' },
-      { name: 'Eigelb', amount: 3, unit: 'pc' },
-      { name: 'Ei', amount: 1, unit: 'pc' },
-      { name: 'Pecorino Romano, fein gerieben', amount: 50, unit: 'g' },
-      { name: 'Schwarzer Pfeffer, frisch gemahlen' },
-      { name: 'Salz', note: 'für das Nudelwasser' },
-    ],
-    steps: [
-      {
-        text: 'Reichlich Wasser aufkochen und salzen. Guanciale in 1 cm breite Streifen schneiden.',
-        tip: 'Pro 100 g Nudeln 1 l Wasser und 10 g Salz. Das Wasser soll schmecken wie leichte Brühe.',
-      },
-      {
-        text: 'Eigelbe, Ei, den Pecorino und reichlich Pfeffer in einer Schüssel zu einer dicken Creme verrühren.',
-      },
-      {
-        text: 'Guanciale in einer kalten, großen Pfanne ohne Öl bei mittlerer Hitze 8 Minuten auslassen, bis es knusprig ist. Pfanne vom Herd nehmen.',
-        minutes: 8,
-        tip: 'In der kalten Pfanne starten: So schmilzt das Fett langsam aus, bevor das Fleisch bräunt.',
-      },
-      { text: 'Spaghetti nach Packungsangabe minus 1 Minute kochen.', minutes: 9 },
-      {
-        text: 'Eine Tasse Nudelwasser abschöpfen. Spaghetti mit einer Zange direkt in die Pfanne zum Guanciale geben und gut schwenken.',
-        tip: 'Das stärkehaltige Nudelwasser ist der Schlüssel für eine cremige Soße, nicht wegschütten.',
-      },
-      {
-        text: '2 EL Nudelwasser in die Eiercreme rühren. Dann die Creme über die Nudeln geben und alles 1 Minute kräftig schwenken, bis eine glänzende Soße entsteht.',
-        minutes: 1,
-        tip: 'Die Pfanne darf nicht mehr auf der heißen Platte stehen, sonst stockt das Ei zu Rührei. Ideal sind ca. 65 °C: Die Soße bindet, ohne zu gerinnen. Zu dick: Nudelwasser nachgeben.',
-      },
-      { text: 'Sofort auf vorgewärmte Teller verteilen, mit Pecorino und Pfeffer bestreuen.' },
-    ],
-  },
-];
+async function installedVersion(): Promise<number> {
+  const stored = (await db.meta.get('seedVersion'))?.value;
+  if (typeof stored === 'number') return stored;
+  // Before versioning: an empty database was never seeded, anything else had the starter book.
+  return (await db.cookbooks.count()) + (await db.recipes.count()) === 0 ? 0 : 1;
+}
 
-/** Fills an empty database with a starter cookbook. Safe to call on every start. */
+/** Adds the bundled cookbooks once, and the newer ones to databases seeded by an older version. Safe to call on every start. */
 export async function seedIfEmpty(): Promise<void> {
-  await db.transaction('rw', db.cookbooks, db.recipes, async () => {
-    if ((await db.cookbooks.count()) > 0 || (await db.recipes.count()) > 0) return;
+  if ((await installedVersion()) >= SEED_VERSION) return;
+  const { SEED_BOOKS } = await import('./seed/data');
+
+  await db.transaction('rw', db.cookbooks, db.recipes, db.meta, async () => {
+    const version = await installedVersion();
+    if (version >= SEED_VERSION) return;
     const now = Date.now();
-    const cookbookId = await db.cookbooks.add({
-      title: 'Starter',
-      description: 'Drei Testrezepte zum Ausprobieren.',
-      color: '#c8553d',
-      createdAt: now,
-    });
-    await db.recipes.bulkAdd(SEED_RECIPES.map((r, i) => ({ ...r, cookbookId, createdAt: now + i }) as Recipe));
+    let order = 0;
+    const legacy = version === 1 ? await db.cookbooks.where('title').equals(LEGACY_BOOK).first() : undefined;
+
+    for (const book of SEED_BOOKS) {
+      const existing = version === 0 ? undefined : await db.cookbooks.where('title').equals(book.title).first();
+      const cookbookId =
+        existing?.id ?? (await db.cookbooks.add({ title: book.title, description: book.description, color: book.color, createdAt: now + order++ }));
+
+      for (const recipe of book.recipes) {
+        const same = version === 0 ? [] : await db.recipes.filter((r) => r.title === recipe.title).toArray();
+        const fromStarter = legacy && same.find((r) => r.cookbookId === legacy.id);
+        if (fromStarter) {
+          // Keep the user's id (plans point to it) and edits; only move it and add what is new.
+          const unchanged = fromStarter.steps.length === recipe.steps.length && fromStarter.steps.every((s, i) => s.text === recipe.steps[i]!.text);
+          await db.recipes.update(fromStarter.id!, {
+            cookbookId,
+            trainer: fromStarter.trainer ?? recipe.trainer,
+            ...(unchanged ? { steps: recipe.steps.map((s, i) => ({ ...s, ...fromStarter.steps[i] })) } : {}),
+          });
+        } else if (same.length === 0) {
+          await db.recipes.add({ ...recipe, cookbookId, createdAt: now + order++ } as Recipe);
+        }
+      }
+    }
+
+    if (legacy && (await db.recipes.where('cookbookId').equals(legacy.id!).count()) === 0) await db.cookbooks.delete(legacy.id!);
+    await db.meta.put({ key: 'seedVersion', value: SEED_VERSION });
   });
 }

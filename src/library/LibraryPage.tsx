@@ -5,7 +5,7 @@ import { Empty, Page, RecipeRow } from '../ui/ui';
 import { NewPlanButton, PlanCard, usePlanCounts } from '../plans/PlansPage';
 
 export function LibraryPage() {
-  const cookbooks = useLiveQuery(() => db.cookbooks.orderBy('createdAt').toArray(), []);
+  const cookbooks = useLiveQuery(async () => (await db.cookbooks.toArray()).sort((a, b) => a.title.localeCompare(b.title, 'de')), []);
   const counts = useLiveQuery(async () => {
     const map = new Map<number, number>();
     await db.recipes.each((r) => r.cookbookId !== undefined && map.set(r.cookbookId, (map.get(r.cookbookId) ?? 0) + 1));

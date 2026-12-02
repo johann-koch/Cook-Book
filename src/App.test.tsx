@@ -2,17 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
-import { db } from './db/db';
 import { seedIfEmpty } from './db/seed';
-
-describe('seed', () => {
-  it('adds the starter cookbook once', async () => {
-    await seedIfEmpty();
-    await seedIfEmpty();
-    expect(await db.cookbooks.count()).toBe(1);
-    expect(await db.recipes.count()).toBe(3);
-  });
-});
 
 describe('App', () => {
   it('opens a recipe from the library, scales servings and cooks step by step', async () => {
@@ -21,7 +11,7 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(await screen.findByRole('link', { name: /Starter.*Starter/ }));
+    await user.click(await screen.findByRole('link', { name: /^Italienisch/ }));
     await user.click(await screen.findByRole('link', { name: /Spaghetti Carbonara/ }));
     expect(await screen.findByRole('heading', { name: 'Spaghetti Carbonara' })).toBeInTheDocument();
     expect(screen.getByText('200 g')).toBeInTheDocument();

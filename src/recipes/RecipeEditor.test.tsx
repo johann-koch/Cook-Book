@@ -49,7 +49,7 @@ describe('RecipeEditor', () => {
     render(<App />);
     await user.click(await screen.findByRole('button', { name: 'Löschen' }));
     await user.click(screen.getByRole('button', { name: 'Wirklich löschen' }));
-    expect(await screen.findByRole('heading', { name: 'Starter' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Gemüseküche' })).toBeInTheDocument();
     expect(await db.recipes.get(soup.id)).toBeUndefined();
   });
 });

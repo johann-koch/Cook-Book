@@ -1,13 +1,18 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { db } from '../db/db';
+import { CATEGORIES, CATEGORY_LABEL, db } from '../db/db';
 import { BackButton, Empty, Page, RecipeRow } from '../ui/ui';
 
 export function CookbookPage() {
   const id = Number(useParams().id);
   const book = useLiveQuery(() => db.cookbooks.get(id), [id]);
-  const recipes = useLiveQuery(() => db.recipes.where('cookbookId').equals(id).sortBy('title'), [id]);
+  const recipes = useLiveQuery(() => db.recipes.where('cookbookId').equals(id).toArray(), [id]);
+  // Chapters in menu order (breakfast ... drink), recipes alphabetical within.
+  const chapters = CATEGORIES.map((category) => ({
+    category,
+    recipes: (recipes ?? []).filter((r) => r.category === category).sort((a, b) => a.title.localeCompare(b.title, 'de')),
+  })).filter((c) => c.recipes.length > 0);
 
   if (book === undefined && recipes !== undefined) {
     return (
@@ -46,7 +51,18 @@ export function CookbookPage() {
         </header>
       )}
       {recipes?.length === 0 && <Empty>Dieses Kochbuch ist noch leer.</Empty>}
-      <ul className="grid gap-1 lg:grid-cols-2">{recipes?.map((r) => <RecipeRow key={r.id} recipe={r} />)}</ul>
+      {chapters.map(({ category, recipes: list }) => (
+        <section key={category} aria-labelledby={`ch-${category}`} className="mb-6">
+          <h2 id={`ch-${category}`} className="mb-1 text-sm font-semibold tracking-wide text-muted uppercase">
+            {CATEGORY_LABEL[category]}
+          </h2>
+          <ul className="grid gap-1 lg:grid-cols-2">
+            {list.map((r) => (
+              <RecipeRow key={r.id} recipe={r} />
+            ))}
+          </ul>
+        </section>
+      ))}
     </Page>
   );
 }

@@ -75,13 +75,15 @@ for (const vp of VIEWPORTS) {
     );
 
   // Main flow: library -> cookbook -> recipe -> cook mode.
-  await page.waitForFunction(() => document.body.innerText.includes('Starter'));
+  await page.waitForFunction(() => document.body.innerText.includes('Gemüseküche'));
   await noOverflow('library');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-library.png` });
 
-  await page.locator('a[href="#/kochbuch/1"]').click();
+  await page.locator('a ::-p-text(Gemüseküche)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Kürbissuppe'));
-  await page.locator('a[href="#/rezept/2"]').click();
+  await noOverflow('cookbook');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook.png` });
+  await page.locator('a ::-p-text(Kürbissuppe)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Zubereitung'));
   await noOverflow('recipe');
   const small = await smallTargets();
@@ -113,7 +115,10 @@ for (const vp of VIEWPORTS) {
   await page.keyboard.press('Escape');
 
   // Cooking trainer: briefing -> training -> debrief -> save.
-  await page.goto(`${base}#/rezept/3/trainer`, { waitUntil: 'networkidle0' });
+  await page.goto(base, { waitUntil: 'networkidle0' });
+  await page.locator('a ::-p-text(Italienisch)').click();
+  await page.locator('a ::-p-text(Spaghetti Carbonara)').click();
+  await page.locator('a ::-p-text(Kochtrainer)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Training starten'));
   await noOverflow('trainer briefing');
   const smallBrief = await smallTargets();

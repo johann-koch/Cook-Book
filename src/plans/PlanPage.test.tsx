@@ -60,6 +60,7 @@ describe('PlanPage', () => {
 
   it('fills a plan automatically and reports missing categories', async () => {
     await seedIfEmpty();
+    await db.recipes.where('category').equals('salad').delete();
     const id = await createPlan();
     window.location.hash = `#/plan/${id}`;
     const user = userEvent.setup();
