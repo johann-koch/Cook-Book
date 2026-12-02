@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
-import { ChefHat, Clock, Gauge, Lightbulb, Minus, Plus } from 'lucide-react';
+import { ChefHat, Clock, Gauge, Lightbulb, Minus, Pencil, Plus } from 'lucide-react';
 import { DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
 import { formatMinutes, formatQuantity, groupIngredients } from './format';
@@ -28,7 +28,16 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
 
   return (
     <Page wide>
-      <BackButton fallback="/rezepte" />
+      <div className="flex items-center justify-between gap-2">
+        <BackButton fallback="/rezepte" />
+        <Link
+          to={`/rezept/${recipe.id}/bearbeiten`}
+          className="flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-muted hover:bg-surface hover:text-text"
+        >
+          <Pencil size={16} aria-hidden />
+          Bearbeiten
+        </Link>
+      </div>
       <header className="mt-2 mb-6">
         <p className="text-sm font-medium" style={{ color: categoryColor(recipe.category) }}>
           {recipe.category}
@@ -49,6 +58,7 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
             <Gauge size={18} aria-hidden className="text-muted" />
             {DIFFICULTY_LABEL[recipe.difficulty]}
           </li>
+          {recipe.source && <li className="text-muted">Quelle: {recipe.source}</li>}
         </ul>
         <Link
           to={`/rezept/${recipe.id}/kochen?portionen=${servings}`}

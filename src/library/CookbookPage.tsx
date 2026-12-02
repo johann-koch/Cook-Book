@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 import { db } from '../db/db';
 import { BackButton, Empty, Page, RecipeRow } from '../ui/ui';
 
@@ -34,6 +35,13 @@ export function CookbookPage() {
             <p className="mt-1 text-sm text-muted">
               {[book.author, `${recipes?.length ?? 0} Rezepte`].filter(Boolean).join(' · ')}
             </p>
+            <Link
+              to={`/neu?kochbuch=${book.id}`}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border"
+            >
+              <Plus size={18} aria-hidden />
+              Rezept hinzufügen
+            </Link>
           </div>
         </header>
       )}

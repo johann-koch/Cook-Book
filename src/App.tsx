@@ -2,7 +2,9 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './app/AppShell';
 import { CookbookPage } from './library/CookbookPage';
 import { LibraryPage } from './library/LibraryPage';
+import { ImportPage } from './import/ImportPage';
 import { CookMode } from './recipes/CookMode';
+import { RecipeEditorPage } from './recipes/RecipeEditor';
 import { RecipePage } from './recipes/RecipePage';
 import { RecipesPage } from './recipes/RecipesPage';
 import { Page } from './ui/ui';
@@ -17,6 +19,9 @@ export function App() {
           <Route path="rezepte" element={<RecipesPage />} />
           <Route path="kochbuch/:id" element={<CookbookPage />} />
           <Route path="rezept/:id" element={<RecipePage />} />
+          <Route path="rezept/:id/bearbeiten" element={<RecipeEditorPage />} />
+          <Route path="rezept/neu" element={<RecipeEditorPage />} />
+          <Route path="neu" element={<ImportPage />} />
           <Route path="*" element={<Page>Seite nicht gefunden.</Page>} />
         </Route>
       </Routes>

@@ -5,6 +5,9 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer-core';
+import { readFileSync } from 'node:fs';
+
+const AI_ANSWER = readFileSync('src/import/fixtures/ai-answer-gulasch.txt', 'utf-8');
 
 const CHROME = [
   process.env.CHROME_PATH,
@@ -51,7 +54,12 @@ for (const vp of VIEWPORTS) {
   await page.waitForSelector('main');
 
   const noOverflow = async (label) => {
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(() =>
+      Math.max(
+        document.documentElement.scrollWidth - window.innerWidth,
+        ...[...document.querySelectorAll('main, form, section, ul, ol')].map((el) => el.scrollWidth - el.clientWidth),
+      ),
+    );
     check(`no horizontal overflow (${label})`, overflow <= 0, `${overflow}px`);
   };
   const smallTargets = () =>
@@ -86,6 +94,27 @@ for (const vp of VIEWPORTS) {
   check('cook mode works', true);
   await noOverflow('cook');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cook.png` });
+  // Import: paste an AI answer, check the preview, save, then open the editor.
+  await page.goto(`${base}#/neu`, { waitUntil: 'networkidle0' });
+  await page.waitForSelector('textarea');
+  await page.evaluate((text) => {
+    const el = document.querySelector('textarea');
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(el, text);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, AI_ANSWER);
+  await page.waitForFunction(() => document.body.innerText.includes('10 Zutaten'));
+  await noOverflow('import');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-import.png`, fullPage: false });
+  await page.locator('button ::-p-text(Rezept speichern)').click();
+  await page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Rindergulasch');
+  check('import saves recipe', true);
+  await page.locator('a ::-p-text(Bearbeiten)').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Zutat hinzufügen'));
+  await noOverflow('editor');
+  const smallEditor = await smallTargets();
+  check('editor touch targets >= 44px', smallEditor.length === 0, smallEditor.join(', '));
+  await page.evaluate(() => [...document.querySelectorAll('h2')].find((h) => h.textContent === 'Zutaten')?.scrollIntoView());
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor.png` });
   await page.goto(base, { waitUntil: 'networkidle0' });
 
   // Offline: wait for the service worker to take control, then reload without network.

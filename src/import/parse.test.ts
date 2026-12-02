@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'vitest';
+import { IMPORT_PROMPT } from './prompt';
+import gulasch from './fixtures/ai-answer-gulasch.txt?raw';
+import { extractJson, parseImport, parseIngredientLine, parseNumber } from './parse';
+
+const minimal = { titel: 'Toast', kategorie: 'Snack', portionen: 1, schwierigkeit: 1, zutaten: [{ name: 'Brot', menge: 1, einheit: 'Scheibe' }], schritte: [{ text: 'Toasten.' }] };
+
+describe('parseNumber', () => {
+  it.each([
+    [2, 2],
+    ['0,5', 0.5],
+    ['0.5', 0.5],
+    ['1/2', 0.5],
+    ['1 1/2', 1.5],
+    ['½', 0.5],
+    ['1½', 1.5],
+    ['2-3', 2],
+    ['ca. 200', 200],
+    ['etwas', undefined],
+    [null, undefined],
+  ])('%s -> %s', (input, expected) => expect(parseNumber(input)).toBe(expected));
+});
+
+describe('parseIngredientLine', () => {
+  it('splits amount, unit, name and note', () => {
+    expect(parseIngredientLine('200 g Mehl, gesiebt')).toMatchObject({ amount: 200, unit: 'g', name: 'Mehl', note: 'gesiebt' });
+    expect(parseIngredientLine('1 Esslöffel Öl')).toMatchObject({ amount: 1, unit: 'EL', name: 'Öl' });
+    expect(parseIngredientLine('3 Eier')).toMatchObject({ amount: 3, unit: undefined, name: 'Eier' });
+    expect(parseIngredientLine('Salz')).toMatchObject({ name: 'Salz', amount: undefined });
+  });
+});
+
+describe('extractJson', () => {
+  it('strips code fences and surrounding text', () => {
+    expect(extractJson('Hier ist das Rezept:\n```json\n{"a":1}\n```\nGuten Appetit!')).toBe('{"a":1}');
+  });
+  it('removes trailing commas', () => {
+    expect(JSON.parse(extractJson('{"a":[1,2,],}')!)).toEqual({ a: [1, 2] });
+  });
+});
+
+describe('parseImport', () => {
+  it('parses the example from the prompt', () => {
+    const example = IMPORT_PROMPT.slice(IMPORT_PROMPT.indexOf('{"titel"'), IMPORT_PROMPT.indexOf('REZEPTTEXT'));
+    const r = parseImport(example);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+    expect(r.recipes[0]).toMatchObject({ title: 'Rührei', category: 'Frühstück', servings: 2, difficulty: 1 });
+    expect(r.recipes[0]!.steps[1]).toMatchObject({ minutes: 3, tip: expect.stringContaining('Restwärme') });
+    expect(r.recipes[0]!.ingredients[2]).toEqual({ name: 'Salz' });
+  });
+
+  it('accepts arrays and {rezepte: [...]}', () => {
+    expect(parseImport(JSON.stringify([minimal, minimal])).recipes).toHaveLength(2);
+    expect(parseImport(JSON.stringify({ rezepte: [minimal] })).recipes).toHaveLength(1);
+  });
+
+  it('keeps German quotes inside texts', () => {
+    const r = parseImport(JSON.stringify({ ...minimal, schritte: [{ text: 'Eine „Mehlschwitze“ herstellen.' }] }));
+    expect(r.recipes[0]!.steps[0]!.text).toBe('Eine „Mehlschwitze“ herstellen.');
+  });
+
+  it('accepts typographic quotes as JSON quotes', () => {
+    const r = parseImport(JSON.stringify(minimal).replace(/"/g, '”'));
+    expect(r.recipes).toHaveLength(1);
+  });
+
+  it('accepts English keys, plain strings, text values and normalizes units', () => {
+    const r = parseImport(
+      JSON.stringify({
+        title: 'Pancakes',
+        category: 'breakfast',
+        servings: '4',
+        difficulty: 'easy',
+        tags: 'süß, Schnell',
+        ingredients: ['200 g Mehl', { name: 'Milch', amount: '0,3', unit: 'Liter' }],
+        steps: ['Verrühren.', 'Ausbacken.'],
+      }),
+    );
+    expect(r.errors).toEqual([]);
+    expect(r.recipes[0]).toMatchObject({ category: 'Frühstück', servings: 4, difficulty: 1, tags: ['süß', 'schnell'] });
+    expect(r.recipes[0]!.ingredients[1]).toEqual({ name: 'Milch', amount: 0.3, unit: 'l' });
+    expect(r.recipes[0]!.steps).toEqual([{ text: 'Verrühren.' }, { text: 'Ausbacken.' }]);
+  });
+
+  it('fills defaults with warnings', () => {
+    const r = parseImport(JSON.stringify({ titel: 'X', kategorie: 'Fisch', schritte: ['a'] }));
+    expect(r.recipes[0]).toMatchObject({ category: 'Hauptgericht', servings: 4, difficulty: 2, prepMinutes: 0 });
+    expect(r.warnings).toHaveLength(4);
+  });
+
+  it('reports unusable recipes but keeps the good ones', () => {
+    const r = parseImport(JSON.stringify([minimal, { titel: 'Ohne Schritte' }, 'quatsch']));
+    expect(r.recipes).toHaveLength(1);
+    expect(r.errors).toEqual(['„Ohne Schritte“: Schritte fehlen.', 'Rezept 3: Kein Rezept-Objekt gefunden.']);
+  });
+
+  it('explains broken or missing JSON', () => {
+    expect(parseImport('Leider kann ich das nicht.').errors[0]).toMatch(/Kein Rezept/);
+    expect(parseImport('{"titel": "abgeschnitten", "schritte": [').errors[0]).toMatch(/unvollständig/);
+  });
+});
+
+describe('real AI answer', () => {
+  it('parses a full answer produced from the prompt without warnings', () => {
+    const r = parseImport(gulasch);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+    expect(r.recipes[0]).toMatchObject({ title: 'Rindergulasch', servings: 4, cookMinutes: 150, source: 'Testkochbuch, S. 112' });
+    expect(r.recipes[0]!.ingredients).toHaveLength(10);
+    expect(r.recipes[0]!.ingredients[6]).toEqual({ name: 'Rinderbrühe', amount: 0.5, unit: 'l' });
+    expect(r.recipes[0]!.steps.filter((s) => s.tip)).toHaveLength(4);
+  });
+});
