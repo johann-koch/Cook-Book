@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, Check, ClipboardPaste, Copy, PencilLine, XCircle } from 'lucide-react';
-import { db } from '../db/db';
+import { CATEGORY_LABEL, db } from '../db/db';
 import { addRecipes } from '../db/actions';
 import { Ingredients } from '../recipes/RecipePage';
 import { formatMinutes } from '../recipes/format';
@@ -195,7 +195,7 @@ function Preview({ recipe }: { recipe: RecipeData }) {
         <summary className="flex min-h-14 cursor-pointer list-none flex-col justify-center px-4 py-2">
           <span className="font-semibold">{recipe.title}</span>
           <span className="text-sm text-muted">
-            {recipe.category} · {recipe.servings} Portionen · {formatMinutes(recipe.prepMinutes + recipe.cookMinutes)} ·{' '}
+            {CATEGORY_LABEL[recipe.category]} · {recipe.servings} Portionen · {formatMinutes(recipe.prepMinutes + recipe.cookMinutes)} ·{' '}
             {recipe.ingredients.length} Zutaten · {recipe.steps.length} Schritte
           </span>
         </summary>

@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { CalendarPlus, ChefHat, Clock, Gauge, Lightbulb, Minus, Pencil, Plus } from 'lucide-react';
 import { AddToPlan } from '../plans/AddToPlan';
-import { DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
+import { CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
 import { formatMinutes, formatQuantity, groupIngredients } from './format';
 
@@ -43,7 +43,7 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
       </div>
       <header className="mt-2 mb-6">
         <p className="text-sm font-medium" style={{ color: categoryColor(recipe.category) }}>
-          {recipe.category}
+          {CATEGORY_LABEL[recipe.category]}
         </p>
         <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{recipe.title}</h1>
         {recipe.description && <p className="mt-2 max-w-2xl text-muted">{recipe.description}</p>}

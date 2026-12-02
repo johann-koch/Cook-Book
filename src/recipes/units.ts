@@ -1,64 +1,42 @@
-/** Canonical spellings so equal units merge in the shopping list. */
-const UNIT_ALIASES: Record<string, string> = {
-  g: 'g',
-  gr: 'g',
-  gramm: 'g',
-  kg: 'kg',
-  kilo: 'kg',
-  kilogramm: 'kg',
-  mg: 'mg',
-  ml: 'ml',
-  milliliter: 'ml',
-  cl: 'cl',
-  dl: 'dl',
-  l: 'l',
-  liter: 'l',
-  el: 'EL',
-  'el.': 'EL',
-  esslöffel: 'EL',
-  essl: 'EL',
-  tbsp: 'EL',
-  tl: 'TL',
-  'tl.': 'TL',
-  teelöffel: 'TL',
-  teel: 'TL',
-  tsp: 'TL',
-  stk: 'Stk',
-  'stk.': 'Stk',
-  stück: 'Stk',
-  stueck: 'Stk',
-  st: 'Stk',
-  'st.': 'Stk',
-  prise: 'Prise',
-  prisen: 'Prise',
-  msp: 'Msp',
-  'msp.': 'Msp',
-  messerspitze: 'Msp',
-  bund: 'Bund',
-  dose: 'Dose',
-  dosen: 'Dose',
-  pck: 'Pck',
-  'pck.': 'Pck',
-  päckchen: 'Pck',
-  packung: 'Pck',
-  becher: 'Becher',
-  tasse: 'Tasse',
-  tassen: 'Tasse',
-  scheibe: 'Scheibe',
-  scheiben: 'Scheibe',
-  zweig: 'Zweig',
-  zweige: 'Zweig',
-  handvoll: 'Handvoll',
-  zehe: 'Zehe',
-  zehen: 'Zehe',
-  blatt: 'Blatt',
-  blätter: 'Blatt',
+import { LABELS, UNITS, type UnitCode } from '../i18n/labels';
+
+/** Extra spellings on top of every language's labels. */
+const EXTRA_ALIASES: Record<string, UnitCode> = {
+  gr: 'g', gramm: 'g', gram: 'g', grams: 'g',
+  kilo: 'kg', kilogramm: 'kg', kilogram: 'kg',
+  milliliter: 'ml', millilitre: 'ml',
+  liter: 'l', litre: 'l', liters: 'l',
+  'el.': 'tbsp', esslöffel: 'tbsp', essl: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp', tbs: 'tbsp',
+  'tl.': 'tsp', teelöffel: 'tsp', teel: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp',
+  'stk.': 'pc', stück: 'pc', stueck: 'pc', st: 'pc', 'st.': 'pc', piece: 'pc', pieces: 'pc', pcs: 'pc',
+  prisen: 'pinch', pinches: 'pinch',
+  'msp.': 'knifetip', messerspitze: 'knifetip',
+  dosen: 'can', tin: 'can', cans: 'can',
+  'pck.': 'pack', päckchen: 'pack', packung: 'pack', packet: 'pack', package: 'pack',
+  tassen: 'cup', cups: 'cup',
+  scheiben: 'slice', slices: 'slice',
+  zweige: 'sprig', sprigs: 'sprig',
+  zehen: 'clove', cloves: 'clove',
+  blätter: 'leaf', leaves: 'leaf',
+  bunde: 'bunch', bunches: 'bunch',
+  handvoll: 'handful',
 };
 
+const ALIASES: Record<string, UnitCode> = (() => {
+  const map: Record<string, UnitCode> = { ...EXTRA_ALIASES };
+  for (const code of UNITS) map[code] = code;
+  for (const labels of Object.values(LABELS)) for (const code of UNITS) map[labels.units[code].toLowerCase()] = code;
+  return map;
+})();
+
+/** Unit code for known units in any language, otherwise the trimmed text; undefined when empty. */
 export function normalizeUnit(unit: string | undefined): string | undefined {
   const u = unit?.trim();
   if (!u) return undefined;
-  return UNIT_ALIASES[u.toLocaleLowerCase('de-DE')] ?? u;
+  return ALIASES[u.toLocaleLowerCase('de-DE')] ?? u;
 }
 
-export const KNOWN_UNITS = ['g', 'kg', 'ml', 'l', 'EL', 'TL', 'Stk', 'Prise', 'Msp', 'Bund', 'Dose', 'Pck', 'Becher', 'Tasse', 'Scheibe', 'Zweig', 'Zehe', 'Blatt', 'Handvoll'];
+export const isUnitCode = (u: string | undefined): u is UnitCode => !!u && (UNITS as readonly string[]).includes(u);
+
+/** Counted units get fractions when scaled, weights and volumes get round numbers. */
+export const COUNT_UNITS = new Set<string>(['pc', 'tbsp', 'tsp', 'pinch', 'knifetip', 'bunch', 'can', 'pack', 'cup', 'tub', 'slice', 'sprig', 'clove', 'leaf', 'handful']);

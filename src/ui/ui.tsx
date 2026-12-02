@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
-import { DIFFICULTY_LABEL, totalMinutes, type Category, type Recipe } from '../db/db';
+import { CATEGORY_LABEL, DIFFICULTY_LABEL, totalMinutes, type Category, type Recipe } from '../db/db';
 import { formatMinutes } from '../recipes/format';
 
 /** Page frame: fluid padding that grows with the screen, capped reading width. */
@@ -26,23 +26,23 @@ export function BackButton({ fallback = '/' }: { fallback?: string }) {
 }
 
 const CATEGORY_COLOR: Record<Category, string> = {
-  Frühstück: '#e9b44c',
-  Vorspeise: '#7fb069',
-  Suppe: '#e07a3f',
-  Salat: '#5fa36a',
-  Hauptgericht: '#c8553d',
-  Beilage: '#a98b5d',
-  Dessert: '#c97b9b',
-  Backen: '#b8865b',
-  Snack: '#6c9ab8',
-  Getränk: '#4f9fa3',
+  breakfast: '#e9b44c',
+  starter: '#7fb069',
+  soup: '#e07a3f',
+  salad: '#5fa36a',
+  main: '#c8553d',
+  side: '#a98b5d',
+  dessert: '#c97b9b',
+  baking: '#b8865b',
+  snack: '#6c9ab8',
+  drink: '#4f9fa3',
 };
 export const categoryColor = (c: Category) => CATEGORY_COLOR[c] ?? '#888';
 
 export function RecipeMeta({ recipe }: { recipe: Recipe }) {
   return (
     <span className="text-sm text-muted">
-      {recipe.category} · {formatMinutes(totalMinutes(recipe))} · {DIFFICULTY_LABEL[recipe.difficulty]}
+      {CATEGORY_LABEL[recipe.category]} · {formatMinutes(totalMinutes(recipe))} · {DIFFICULTY_LABEL[recipe.difficulty]}
     </span>
   );
 }

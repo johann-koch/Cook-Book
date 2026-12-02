@@ -2,12 +2,12 @@ import { useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowUp, Plus, Trash2 } from 'lucide-react';
-import { CATEGORIES, DIFFICULTY_LABEL, db, type Category, type Difficulty, type Recipe } from '../db/db';
+import { CATEGORIES, CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Category, type Difficulty, type Recipe } from '../db/db';
 import { addRecipes, deleteRecipe } from '../db/actions';
 import { CookbookPicker, fieldClass, isChoiceValid, resolveCookbook, type CookbookChoice } from '../ui/CookbookPicker';
 import { BackButton, Empty, Page } from '../ui/ui';
 import { emptyDraft, emptyIngredient, emptyStep, fromDraft, toDraft, type Draft } from './draft';
-import { KNOWN_UNITS } from './units';
+import { UNITS, unitLabel } from '../i18n/labels';
 
 /** Same look as fieldClass, but the width is set per field. */
 const rowField = `${fieldClass.replace('w-full ', '')} bg-bg px-3`;
@@ -103,7 +103,9 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
             <Field label="Kategorie">
               <select value={draft.category} onChange={(e) => set({ category: e.target.value as Category })} className={fieldClass}>
                 {CATEGORIES.map((c) => (
-                  <option key={c}>{c}</option>
+                  <option key={c} value={c}>
+                    {CATEGORY_LABEL[c]}
+                  </option>
                 ))}
               </select>
             </Field>
@@ -149,8 +151,8 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
 
         <Section title="Zutaten">
           <datalist id="units">
-            {KNOWN_UNITS.map((u) => (
-              <option key={u} value={u} />
+            {UNITS.map((u) => (
+              <option key={u} value={unitLabel(u)} />
             ))}
           </datalist>
           <ul className="flex flex-col gap-3">

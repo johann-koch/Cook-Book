@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { IMPORT_PROMPT } from './prompt';
+import { PROMPTS } from './prompt';
+import { CATEGORIES } from '../i18n/labels';
 import gulasch from './fixtures/ai-answer-gulasch.txt?raw';
 import { extractJson, parseImport, parseIngredientLine, parseNumber } from './parse';
 
@@ -24,7 +25,7 @@ describe('parseNumber', () => {
 describe('parseIngredientLine', () => {
   it('splits amount, unit, name and note', () => {
     expect(parseIngredientLine('200 g Mehl, gesiebt')).toMatchObject({ amount: 200, unit: 'g', name: 'Mehl', note: 'gesiebt' });
-    expect(parseIngredientLine('1 Esslöffel Öl')).toMatchObject({ amount: 1, unit: 'EL', name: 'Öl' });
+    expect(parseIngredientLine('1 Esslöffel Öl')).toMatchObject({ amount: 1, unit: 'tbsp', name: 'Öl' });
     expect(parseIngredientLine('3 Eier')).toMatchObject({ amount: 3, unit: undefined, name: 'Eier' });
     expect(parseIngredientLine('Salz')).toMatchObject({ name: 'Salz', amount: undefined });
   });
@@ -40,14 +41,23 @@ describe('extractJson', () => {
 });
 
 describe('parseImport', () => {
-  it('parses the example from the prompt', () => {
-    const example = IMPORT_PROMPT.slice(IMPORT_PROMPT.indexOf('{"titel"'), IMPORT_PROMPT.indexOf('REZEPTTEXT'));
-    const r = parseImport(example);
+  it.each(Object.entries(PROMPTS))('parses the example of the %s prompt including trainer data', (_, prompt) => {
+    const r = parseImport(prompt.slice(prompt.indexOf('{"title"')));
     expect(r.errors).toEqual([]);
     expect(r.warnings).toEqual([]);
-    expect(r.recipes[0]).toMatchObject({ title: 'Rührei', category: 'Frühstück', servings: 2, difficulty: 1 });
-    expect(r.recipes[0]!.steps[1]).toMatchObject({ minutes: 3, tip: expect.stringContaining('Restwärme') });
-    expect(r.recipes[0]!.ingredients[2]).toEqual({ name: 'Salz' });
+    const recipe = r.recipes[0]!;
+    expect(recipe).toMatchObject({ category: 'breakfast', servings: 2, difficulty: 1, prepMinutes: 2, cookMinutes: 3 });
+    expect(recipe.ingredients[0]).toEqual({ amount: 4, unit: 'pc', name: expect.any(String) });
+    expect(recipe.ingredients[1]!.unit).toBe('tbsp');
+    expect(recipe.steps[1]).toMatchObject({ minutes: 3, tip: expect.any(String), technique: expect.any(String), mistake: expect.any(String), check: expect.any(String) });
+    expect(recipe.steps[0]!.speed).toBeTruthy();
+    expect(recipe.trainer).toMatchObject({ targetMinutes: 5, skills: [expect.any(String)], miseEnPlace: expect.any(Array), workflow: expect.any(Array), progression: expect.any(Array) });
+  });
+
+  it('each prompt is written in its language and lists all categories', () => {
+    expect(PROMPTS.de).toContain('Antworte NUR mit dem JSON');
+    expect(PROMPTS.en).toContain('Reply ONLY with the JSON');
+    for (const p of Object.values(PROMPTS)) for (const c of CATEGORIES) expect(p).toContain(c);
   });
 
   it('accepts arrays and {rezepte: [...]}', () => {
@@ -78,14 +88,14 @@ describe('parseImport', () => {
       }),
     );
     expect(r.errors).toEqual([]);
-    expect(r.recipes[0]).toMatchObject({ category: 'Frühstück', servings: 4, difficulty: 1, tags: ['süß', 'schnell'] });
+    expect(r.recipes[0]).toMatchObject({ category: 'breakfast', servings: 4, difficulty: 1, tags: ['süß', 'schnell'] });
     expect(r.recipes[0]!.ingredients[1]).toEqual({ name: 'Milch', amount: 0.3, unit: 'l' });
     expect(r.recipes[0]!.steps).toEqual([{ text: 'Verrühren.' }, { text: 'Ausbacken.' }]);
   });
 
   it('fills defaults with warnings', () => {
     const r = parseImport(JSON.stringify({ titel: 'X', kategorie: 'Fisch', schritte: ['a'] }));
-    expect(r.recipes[0]).toMatchObject({ category: 'Hauptgericht', servings: 4, difficulty: 2, prepMinutes: 0 });
+    expect(r.recipes[0]).toMatchObject({ category: 'main', servings: 4, difficulty: 2, prepMinutes: 0 });
     expect(r.warnings).toHaveLength(4);
   });
 

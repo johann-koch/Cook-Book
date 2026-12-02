@@ -6,7 +6,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: 'Overnight Oats mit Beeren',
     description: 'Cremiges Frühstück, am Vorabend in 5 Minuten vorbereitet.',
-    category: 'Frühstück',
+    category: 'breakfast',
     servings: 2,
     prepMinutes: 5,
     cookMinutes: 0,
@@ -16,9 +16,9 @@ export const SEED_RECIPES: SeedRecipe[] = [
       { name: 'Haferflocken (zart)', amount: 100, unit: 'g' },
       { name: 'Milch oder Haferdrink', amount: 200, unit: 'ml' },
       { name: 'Naturjoghurt', amount: 150, unit: 'g' },
-      { name: 'Honig oder Ahornsirup', amount: 1, unit: 'EL' },
-      { name: 'Chiasamen', amount: 1, unit: 'EL', note: 'optional' },
-      { name: 'Salz', amount: 1, unit: 'Prise' },
+      { name: 'Honig oder Ahornsirup', amount: 1, unit: 'tbsp' },
+      { name: 'Chiasamen', amount: 1, unit: 'tbsp', note: 'optional' },
+      { name: 'Salz', amount: 1, unit: 'pinch' },
       { name: 'Beeren (frisch oder TK)', amount: 150, unit: 'g' },
     ],
     steps: [
@@ -41,7 +41,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: 'Kürbissuppe mit Ingwer',
     description: 'Samtige Hokkaido-Suppe, der Kürbis muss nicht geschält werden.',
-    category: 'Suppe',
+    category: 'soup',
     servings: 4,
     prepMinutes: 15,
     cookMinutes: 25,
@@ -49,15 +49,15 @@ export const SEED_RECIPES: SeedRecipe[] = [
     tags: ['vegetarisch', 'herbst'],
     ingredients: [
       { name: 'Hokkaido-Kürbis', amount: 1000, unit: 'g', note: 'ca. 1 kleiner Kürbis' },
-      { name: 'Zwiebel', amount: 1, unit: 'Stk' },
-      { name: 'Knoblauchzehe', amount: 1, unit: 'Stk' },
+      { name: 'Zwiebel', amount: 1, unit: 'pc' },
+      { name: 'Knoblauchzehe', amount: 1, unit: 'pc' },
       { name: 'Ingwer', amount: 20, unit: 'g' },
-      { name: 'Olivenöl', amount: 2, unit: 'EL' },
+      { name: 'Olivenöl', amount: 2, unit: 'tbsp' },
       { name: 'Gemüsebrühe', amount: 800, unit: 'ml' },
       { name: 'Kokosmilch', amount: 200, unit: 'ml' },
       { name: 'Salz' },
       { name: 'Pfeffer' },
-      { name: 'Kürbiskerne', amount: 2, unit: 'EL', group: 'Zum Servieren' },
+      { name: 'Kürbiskerne', amount: 2, unit: 'tbsp', group: 'Zum Servieren' },
     ],
     steps: [
       {
@@ -90,7 +90,7 @@ export const SEED_RECIPES: SeedRecipe[] = [
   {
     title: 'Spaghetti Carbonara',
     description: 'Das Original aus Rom: ohne Sahne, nur Ei, Käse und Guanciale.',
-    category: 'Hauptgericht',
+    category: 'main',
     servings: 2,
     prepMinutes: 10,
     cookMinutes: 15,
@@ -99,8 +99,8 @@ export const SEED_RECIPES: SeedRecipe[] = [
     ingredients: [
       { name: 'Spaghetti', amount: 200, unit: 'g' },
       { name: 'Guanciale', amount: 100, unit: 'g', note: 'ersatzweise Pancetta' },
-      { name: 'Eigelb', amount: 3, unit: 'Stk' },
-      { name: 'Ei', amount: 1, unit: 'Stk' },
+      { name: 'Eigelb', amount: 3, unit: 'pc' },
+      { name: 'Ei', amount: 1, unit: 'pc' },
       { name: 'Pecorino Romano, fein gerieben', amount: 50, unit: 'g' },
       { name: 'Schwarzer Pfeffer, frisch gemahlen' },
       { name: 'Salz', note: 'für das Nudelwasser' },

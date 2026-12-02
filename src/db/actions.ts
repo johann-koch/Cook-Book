@@ -1,5 +1,6 @@
 import type { RecipeData } from '../import/parse';
 import { db } from './db';
+import { lang } from '../i18n/i18n';
 
 const COVER_COLORS = ['#c8553d', '#e9b44c', '#5fa36a', '#6c9ab8', '#c97b9b', '#b8865b', '#4f9fa3', '#9b7bc9'];
 
@@ -11,7 +12,7 @@ export async function createCookbook(title: string): Promise<number> {
 export async function addRecipes(recipes: RecipeData[], cookbookId?: number): Promise<number[]> {
   const now = Date.now();
   return db.recipes.bulkAdd(
-    recipes.map((r, i) => ({ ...r, cookbookId, createdAt: now + i })),
+    recipes.map((r, i) => ({ language: lang, ...r, cookbookId, createdAt: now + i })),
     { allKeys: true },
   ) as Promise<number[]>;
 }

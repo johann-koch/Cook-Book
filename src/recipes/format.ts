@@ -1,4 +1,6 @@
 import type { Ingredient } from '../db/db';
+import { unitLabel } from '../i18n/labels';
+import { COUNT_UNITS } from './units';
 
 const FRACTIONS: [number, string][] = [
   [0.25, '¼'],
@@ -8,14 +10,11 @@ const FRACTIONS: [number, string][] = [
   [0.75, '¾'],
 ];
 
-/** Units counted in pieces or spoons get fractions; weights and volumes get round numbers. */
-const COUNT_UNITS = new Set(['', 'stk', 'stück', 'el', 'tl', 'prise', 'bund', 'zehe', 'dose', 'pck', 'päckchen', 'scheibe', 'tasse', 'becher', 'zweig', 'handvoll', 'msp']);
-
 const decimal = (n: number) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
 export function formatAmount(amount: number, unit = ''): string {
   if (amount <= 0 || !Number.isFinite(amount)) return '';
-  if (COUNT_UNITS.has(unit.trim().toLowerCase())) {
+  if (!unit || COUNT_UNITS.has(unit)) {
     const whole = Math.floor(amount);
     const rest = amount - whole;
     if (rest < 0.1) return String(whole || decimal(amount));
@@ -30,9 +29,9 @@ export function formatAmount(amount: number, unit = ''): string {
 
 /** "200 g", "½ TL", "" when no amount is given. */
 export function formatQuantity(ing: Pick<Ingredient, 'amount' | 'unit'>, factor = 1): string {
-  if (ing.amount === undefined) return ing.unit ?? '';
+  if (ing.amount === undefined) return unitLabel(ing.unit);
   const amount = formatAmount(ing.amount * factor, ing.unit);
-  return [amount, ing.unit].filter(Boolean).join(' ');
+  return [amount, unitLabel(ing.unit)].filter(Boolean).join(' ');
 }
 
 export function formatMinutes(minutes: number): string {

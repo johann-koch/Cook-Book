@@ -130,7 +130,7 @@ function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEnt
       {adding && (
         <RecipePicker
           title={`${DAY_LONG[adding.day]}, ${MEAL_LABEL[adding.meal]}`}
-          suggest={adding.meal === 'fruehstueck' ? 'Frühstück' : undefined}
+          suggest={adding.meal === 'fruehstueck' ? 'breakfast' : undefined}
           onClose={() => setAdding(null)}
           onPick={(r) => {
             void addEntry(plan.id, adding.day, adding.meal, r.id, plan.servings);

@@ -1,5 +1,6 @@
-import { CATEGORIES, type Category, type Difficulty, type Ingredient, type Recipe, type Step } from '../db/db';
-import { KNOWN_UNITS, normalizeUnit } from '../recipes/units';
+import { CATEGORY_LABEL, type Category, type Difficulty, type Ingredient, type Recipe, type Step, type Trainer } from '../db/db';
+import { categoryFromText } from '../recipes/categories';
+import { isUnitCode, normalizeUnit } from '../recipes/units';
 
 export type RecipeData = Omit<Recipe, 'id' | 'cookbookId' | 'createdAt'>;
 
@@ -48,39 +49,7 @@ export function parseNumber(v: unknown): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
-const CATEGORY_ALIASES: Record<string, Category> = {
-  hauptspeise: 'Hauptgericht',
-  hauptgang: 'Hauptgericht',
-  'main course': 'Hauptgericht',
-  main: 'Hauptgericht',
-  nachspeise: 'Dessert',
-  nachtisch: 'Dessert',
-  süßspeise: 'Dessert',
-  kuchen: 'Backen',
-  gebäck: 'Backen',
-  brot: 'Backen',
-  torte: 'Backen',
-  eintopf: 'Suppe',
-  vorspeisen: 'Vorspeise',
-  starter: 'Vorspeise',
-  breakfast: 'Frühstück',
-  soup: 'Suppe',
-  suppen: 'Suppe',
-  salad: 'Salat',
-  salate: 'Salat',
-  beilagen: 'Beilage',
-  side: 'Beilage',
-  getränke: 'Getränk',
-  drink: 'Getränk',
-  snacks: 'Snack',
-  fingerfood: 'Snack',
-};
-
-export function parseCategory(v: unknown): Category | undefined {
-  const s = str(v)?.toLocaleLowerCase('de-DE');
-  if (!s) return undefined;
-  return CATEGORIES.find((c) => c.toLocaleLowerCase('de-DE') === s) ?? CATEGORY_ALIASES[s];
-}
+export const parseCategory = (v: unknown): Category | undefined => categoryFromText(str(v));
 
 export function parseDifficulty(v: unknown): Difficulty | undefined {
   const n = parseNumber(v);
@@ -104,7 +73,7 @@ export function parseIngredientLine(line: string): Ingredient | undefined {
     amount = parseNumber(m[1]);
     const u = normalizeUnit(m[2]);
     // Only a known unit counts; otherwise the word belongs to the name ("2 Eier").
-    if (u && KNOWN_UNITS.includes(u)) unit = u;
+    if (isUnitCode(u)) unit = u;
     rest = unit ? m[3]! : `${m[2] ? `${m[2]} ` : ''}${m[3]!}`;
   }
   const [name, ...note] = rest.split(',');
@@ -134,10 +103,19 @@ function parseStep(v: unknown): Step | undefined {
   const text = str(pick(v, 'text', 'schritt', 'anweisung', 'beschreibung', 'step', 'instruction'));
   if (!text) return undefined;
   const step: Step = { text };
-  const minutes = parseNumber(pick(v, 'minuten', 'dauer', 'zeit', 'minutes', 'duration'));
+  const minutes = parseNumber(pick(v, 'minutes', 'minuten', 'timer', 'dauer', 'zeit', 'duration'));
   if (minutes) step.minutes = Math.round(minutes);
-  const tip = str(pick(v, 'tipp', 'tip', 'hinweis'));
-  if (tip) step.tip = tip;
+  const optional: [keyof Step, string[]][] = [
+    ['tip', ['tip', 'tipp', 'hinweis']],
+    ['technique', ['technique', 'technik']],
+    ['mistake', ['mistake', 'fehler', 'typischer_fehler']],
+    ['speed', ['speed', 'faster', 'schneller', 'tempo']],
+    ['check', ['check', 'kontrolle', 'erkennen', 'fertig_wenn']],
+  ];
+  for (const [field, keys] of optional) {
+    const value = str(pick(v, ...keys));
+    if (value) (step as unknown as Record<string, string>)[field] = value;
+  }
   return step;
 }
 
@@ -145,6 +123,22 @@ function list(v: unknown): unknown[] {
   if (Array.isArray(v)) return v;
   if (typeof v === 'string') return v.split(/\n+/);
   return [];
+}
+
+const textList = (v: unknown): string[] => list(v).map(str).filter((t): t is string => !!t);
+
+function parseTrainer(v: unknown): Trainer | undefined {
+  if (!isObj(v)) return undefined;
+  const trainer: Trainer = {
+    skills: textList(pick(v, 'skills', 'techniken', 'fähigkeiten')),
+    miseEnPlace: textList(pick(v, 'mise_en_place', 'miseenplace', 'vorbereitung')),
+    workflow: textList(pick(v, 'workflow', 'ablauf', 'parallel')),
+    progression: textList(pick(v, 'progression', 'next_level', 'nächstes_mal', 'naechstes_mal')),
+  };
+  const target = parseNumber(pick(v, 'target_minutes', 'zielzeit_min', 'zielzeit'));
+  if (target) trainer.targetMinutes = Math.round(target);
+  const empty = !trainer.targetMinutes && Object.values(trainer).every((x) => Array.isArray(x) && x.length === 0);
+  return empty ? undefined : trainer;
 }
 
 /** Validates one recipe object. Pushes messages, returns undefined when unusable. */
@@ -168,8 +162,8 @@ export function parseRecipe(o: unknown, label: string, errors: string[], warning
   const rawCategory = pick(o, 'kategorie', 'category');
   let category = parseCategory(rawCategory);
   if (!category) {
-    category = 'Hauptgericht';
-    warnings.push(`${name}: Kategorie ${str(rawCategory) ? `„${str(rawCategory)}“ unbekannt` : 'fehlt'}, „Hauptgericht“ gesetzt.`);
+    category = 'main';
+    warnings.push(`${name}: Kategorie ${str(rawCategory) ? `„${str(rawCategory)}“ unbekannt` : 'fehlt'}, „${CATEGORY_LABEL.main}“ gesetzt.`);
   }
   let servings = parseNumber(pick(o, 'portionen', 'servings', 'personen'));
   if (!servings || servings < 1) {
@@ -201,6 +195,8 @@ export function parseRecipe(o: unknown, label: string, errors: string[], warning
   if (description) recipe.description = description;
   const source = str(pick(o, 'quelle', 'source'));
   if (source) recipe.source = source;
+  const trainer = parseTrainer(pick(o, 'trainer', 'kochtrainer', 'coach'));
+  if (trainer) recipe.trainer = trainer;
   return recipe;
 }
 

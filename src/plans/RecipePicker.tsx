@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Search } from 'lucide-react';
-import { CATEGORIES, db, type Category, type Recipe } from '../db/db';
+import { CATEGORIES, CATEGORY_LABEL, db, type Category, type Recipe } from '../db/db';
 import { filterRecipes } from '../recipes/search';
 import { Sheet } from '../ui/Sheet';
 import { RecipeMeta, categoryColor } from '../ui/ui';
@@ -48,7 +48,7 @@ export function RecipePicker({
             onClick={() => setCategory(c)}
             className={`min-h-11 rounded-full px-4 text-sm font-medium ${c === category ? 'bg-accent text-accent-contrast' : 'bg-surface-2 hover:bg-border'}`}
           >
-            {c ?? 'Alle'}
+            {c ? CATEGORY_LABEL[c] : 'Alle'}
           </button>
         ))}
       </div>

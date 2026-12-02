@@ -1,7 +1,7 @@
 import { MEALS, totalMinutes, type Category, type Difficulty, type Meal, type PlanEntry, type Recipe, type WeekPlan } from '../db/db';
 
 export interface GenerateOptions {
-  /** Courses per meal, e.g. abend: ['Suppe', 'Hauptgericht', 'Salat']. */
+  /** Courses per meal, e.g. abend: ['soup', 'main', 'salad']. */
   courses: Record<Meal, Category[]>;
   /** Total time limit in minutes; 0 = no limit. */
   maxMinutes: number;
@@ -11,7 +11,7 @@ export interface GenerateOptions {
 }
 
 export const DEFAULT_OPTIONS: GenerateOptions = {
-  courses: { fruehstueck: ['Frühstück'], mittag: ['Hauptgericht'], abend: ['Hauptgericht'] },
+  courses: { fruehstueck: ['breakfast'], mittag: ['main'], abend: ['main'] },
   maxMinutes: 0,
   maxDifficulty: 3,
   mode: 'empty',

@@ -1,6 +1,7 @@
 import type { Category, Difficulty, Recipe } from '../db/db';
 import { parseNumber, type RecipeData } from '../import/parse';
 import { normalizeUnit } from './units';
+import { unitLabel } from '../i18n/labels';
 
 /** Form state: numbers kept as text so "0,5" can be typed freely. */
 export interface Draft {
@@ -24,7 +25,7 @@ export function emptyDraft(): Draft {
   return {
     title: '',
     description: '',
-    category: 'Hauptgericht',
+    category: 'main',
     servings: '4',
     prepMinutes: '',
     cookMinutes: '',
@@ -51,7 +52,7 @@ export function toDraft(r: Recipe): Draft {
     source: r.source ?? '',
     ingredients: r.ingredients.map((i) => ({
       amount: numText(i.amount),
-      unit: i.unit ?? '',
+      unit: unitLabel(i.unit),
       name: i.name,
       note: i.note ?? '',
       group: i.group ?? '',

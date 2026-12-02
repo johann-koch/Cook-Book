@@ -1,26 +1,15 @@
 import Dexie, { type EntityTable } from 'dexie';
 
-export const CATEGORIES = [
-  'Frühstück',
-  'Vorspeise',
-  'Suppe',
-  'Salat',
-  'Hauptgericht',
-  'Beilage',
-  'Dessert',
-  'Backen',
-  'Snack',
-  'Getränk',
-] as const;
-export type Category = (typeof CATEGORIES)[number];
+import { CATEGORIES, MEALS, type Category, type Meal } from '../i18n/labels';
+import type { Lang } from '../i18n/i18n';
+import { categoryFromText } from '../recipes/categories';
+import { normalizeUnit } from '../recipes/units';
 
-export const MEALS = ['fruehstueck', 'mittag', 'abend'] as const;
-export type Meal = (typeof MEALS)[number];
-export const MEAL_LABEL: Record<Meal, string> = { fruehstueck: 'Frühstück', mittag: 'Mittag', abend: 'Abend' };
+export { CATEGORIES, MEALS, type Category, type Meal };
+export { CATEGORY_LABEL, DAY_LONG, DAY_SHORT, DIFFICULTY_LABEL, MEAL_LABEL } from '../i18n/labels';
 
-/** 1 = Anfänger, 2 = Fortgeschritten, 3 = Profi */
+/** 1 = beginner, 2 = intermediate, 3 = advanced */
 export type Difficulty = 1 | 2 | 3;
-export const DIFFICULTY_LABEL: Record<Difficulty, string> = { 1: 'Einfach', 2: 'Mittel', 3: 'Anspruchsvoll' };
 
 export interface Ingredient {
   name: string;
@@ -36,6 +25,28 @@ export interface Step {
   minutes?: number;
   /** Extra hint, shown collapsible: background for beginners, finesse for pros. */
   tip?: string;
+  /** Trainer mode: how the technique works in detail. */
+  technique?: string;
+  /** Trainer mode: the typical mistake and how to avoid it. */
+  mistake?: string;
+  /** Trainer mode: how to do this step faster. */
+  speed?: string;
+  /** Trainer mode: sensory cue that the step is done right. */
+  check?: string;
+}
+
+/** Recipe-level coaching for trainer mode. */
+export interface Trainer {
+  /** Realistic time for a practised cook. */
+  targetMinutes?: number;
+  /** Techniques this recipe trains, e.g. "Emulsion". */
+  skills: string[];
+  /** Everything to prepare before the heat goes on. */
+  miseEnPlace: string[];
+  /** Order and parallel work that saves time. */
+  workflow: string[];
+  /** How to level up next time. */
+  progression: string[];
 }
 
 export interface Cookbook {
@@ -61,6 +72,9 @@ export interface Recipe {
   ingredients: Ingredient[];
   steps: Step[];
   source?: string;
+  trainer?: Trainer;
+  /** Language the recipe text is written in. */
+  language?: Lang;
   createdAt: number;
 }
 
@@ -76,8 +90,6 @@ export interface WeekPlan {
   createdAt: number;
 }
 
-export const DAY_SHORT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] as const;
-export const DAY_LONG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'] as const;
 
 export interface PlanEntry {
   id: number;
@@ -88,6 +100,26 @@ export interface PlanEntry {
   recipeId: number;
   servings: number;
   order: number;
+}
+
+/** One run through trainer mode. */
+export interface CookSession {
+  id: number;
+  recipeId: number;
+  startedAt: number;
+  totalSeconds: number;
+  /** Seconds spent per step, same order as the recipe's steps. */
+  stepSeconds: number[];
+  /** 1–5, how well it turned out. */
+  rating?: number;
+  /** "Next time better": shown in the next briefing. */
+  note?: string;
+}
+
+/** Small key-value store, e.g. which seed data was added. */
+export interface Meta {
+  key: string;
+  value: unknown;
 }
 
 export interface ShoppingItem {
@@ -105,6 +137,8 @@ export const db = new Dexie('cookbook-db') as Dexie & {
   plans: EntityTable<WeekPlan, 'id'>;
   planEntries: EntityTable<PlanEntry, 'id'>;
   shopping: EntityTable<ShoppingItem, 'id'>;
+  sessions: EntityTable<CookSession, 'id'>;
+  meta: EntityTable<Meta, 'key'>;
 };
 
 // Bump the version and add .upgrade() for every schema change.
@@ -115,5 +149,25 @@ db.version(1).stores({
   planEntries: '++id, planId, recipeId, [planId+day+meal]',
   shopping: '++id, planId, [planId+key]',
 });
+
+// v2: language-neutral category ids and unit codes; trainer sessions; meta store.
+db.version(2)
+  .stores({
+    sessions: '++id, recipeId, startedAt',
+    meta: 'key',
+  })
+  .upgrade(async (tx) => {
+    await tx
+      .table('recipes')
+      .toCollection()
+      .modify((r: Recipe) => {
+        r.category = categoryFromText(r.category) ?? 'main';
+        for (const ing of r.ingredients) {
+          const unit = normalizeUnit(ing.unit);
+          if (unit) ing.unit = unit;
+          else delete ing.unit;
+        }
+      });
+  });
 
 export const totalMinutes = (r: Pick<Recipe, 'prepMinutes' | 'cookMinutes'>) => r.prepMinutes + r.cookMinutes;

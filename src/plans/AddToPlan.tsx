@@ -13,7 +13,7 @@ export function AddToPlan({ recipe, servings, onClose }: { recipe: Recipe; servi
   const plans = useLiveQuery(() => db.plans.orderBy('createdAt').reverse().toArray(), []);
   const [planId, setPlanId] = useState<number | null>(null);
   const [day, setDay] = useState((new Date().getDay() + 6) % 7);
-  const [meal, setMeal] = useState<Meal>(recipe.category === 'Frühstück' ? 'fruehstueck' : 'abend');
+  const [meal, setMeal] = useState<Meal>(recipe.category === 'breakfast' ? 'fruehstueck' : 'abend');
   const [done, setDone] = useState(false);
 
   const plan = plans?.find((p) => p.id === planId) ?? plans?.[0];

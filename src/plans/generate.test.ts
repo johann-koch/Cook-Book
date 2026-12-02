@@ -19,9 +19,9 @@ const recipe = (category: Category, extra: Partial<Recipe> = {}): Recipe => ({
 });
 
 const plan = { id: 9, days: 7, meals: ['fruehstueck', 'mittag', 'abend'] as const, servings: 3 };
-const mains = Array.from({ length: 10 }, () => recipe('Hauptgericht'));
-const breakfasts = Array.from({ length: 3 }, () => recipe('Frühstück'));
-const soups = [recipe('Suppe'), recipe('Suppe', { cookMinutes: 120 })];
+const mains = Array.from({ length: 10 }, () => recipe('main'));
+const breakfasts = Array.from({ length: 3 }, () => recipe('breakfast'));
+const soups = [recipe('soup'), recipe('soup', { cookMinutes: 120 })];
 const all = [...mains, ...breakfasts, ...soups];
 
 describe('generatePlan', () => {
@@ -42,19 +42,19 @@ describe('generatePlan', () => {
   });
 
   it('supports several courses per meal in order and never twice in one meal', () => {
-    const opts = { ...DEFAULT_OPTIONS, courses: { ...DEFAULT_OPTIONS.courses, abend: ['Suppe', 'Hauptgericht', 'Hauptgericht'] as Category[] } };
+    const opts = { ...DEFAULT_OPTIONS, courses: { ...DEFAULT_OPTIONS.courses, abend: ['soup', 'main', 'main'] as Category[] } };
     const r = generatePlan({ ...plan, days: 1, meals: ['abend'] }, all, [], opts);
     expect(r.entries.map((e) => e.order)).toEqual([0, 1, 2]);
-    expect(all.find((x) => x.id === r.entries[0]!.recipeId)!.category).toBe('Suppe');
+    expect(all.find((x) => x.id === r.entries[0]!.recipeId)!.category).toBe('soup');
     expect(r.entries[1]!.recipeId).not.toBe(r.entries[2]!.recipeId);
   });
 
   it('respects time and difficulty limits and reports missing categories', () => {
-    const hard = recipe('Salat', { difficulty: 3 });
-    const opts = { ...DEFAULT_OPTIONS, maxMinutes: 30, maxDifficulty: 2 as const, courses: { fruehstueck: [], mittag: ['Suppe', 'Salat'] as Category[], abend: [] } };
+    const hard = recipe('salad', { difficulty: 3 });
+    const opts = { ...DEFAULT_OPTIONS, maxMinutes: 30, maxDifficulty: 2 as const, courses: { fruehstueck: [], mittag: ['soup', 'salad'] as Category[], abend: [] } };
     const r = generatePlan({ ...plan, days: 3, meals: ['mittag'] }, [...all, hard], [], opts);
     expect(r.entries.every((e) => e.recipeId === soups[0]!.id)).toBe(true);
-    expect(r.missing).toEqual(['Salat']);
+    expect(r.missing).toEqual(['salad']);
   });
 
   it('fills only empty meals in empty mode, replaces in all mode', () => {

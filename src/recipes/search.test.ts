@@ -16,7 +16,7 @@ describe('filterRecipes', () => {
     expect(titles(filterRecipes(recipes, 'vegetarisch schnell'))).toEqual(['Overnight Oats mit Beeren']);
   });
   it('filters by category', () => {
-    expect(titles(filterRecipes(recipes, '', 'Suppe'))).toEqual(['Kürbissuppe mit Ingwer']);
-    expect(filterRecipes(recipes, 'pasta', 'Suppe')).toHaveLength(0);
+    expect(titles(filterRecipes(recipes, '', 'soup'))).toEqual(['Kürbissuppe mit Ingwer']);
+    expect(filterRecipes(recipes, 'pasta', 'soup')).toHaveLength(0);
   });
 });

@@ -3,11 +3,11 @@ import { formatAmount, formatMinutes, formatQuantity, groupIngredients } from '.
 
 describe('formatAmount', () => {
   it('uses fractions for count units', () => {
-    expect(formatAmount(0.5, 'TL')).toBe('½');
-    expect(formatAmount(1.5, 'EL')).toBe('1 ½');
-    expect(formatAmount(0.75, 'Stk')).toBe('¾');
-    expect(formatAmount(2, 'Stk')).toBe('2');
-    expect(formatAmount(1.97, 'Stk')).toBe('2');
+    expect(formatAmount(0.5, 'tsp')).toBe('½');
+    expect(formatAmount(1.5, 'tbsp')).toBe('1 ½');
+    expect(formatAmount(0.75, 'pc')).toBe('¾');
+    expect(formatAmount(2, 'pc')).toBe('2');
+    expect(formatAmount(1.97, 'pc')).toBe('2');
   });
   it('rounds weights and volumes', () => {
     expect(formatAmount(333.33, 'g')).toBe('335');
@@ -19,7 +19,7 @@ describe('formatAmount', () => {
 describe('formatQuantity', () => {
   it('scales by factor', () => {
     expect(formatQuantity({ amount: 200, unit: 'g' }, 2)).toBe('400 g');
-    expect(formatQuantity({ amount: 1, unit: 'TL' }, 0.5)).toBe('½ TL');
+    expect(formatQuantity({ amount: 1, unit: 'tsp' }, 0.5)).toBe('½ TL');
   });
   it('handles missing amount', () => {
     expect(formatQuantity({})).toBe('');

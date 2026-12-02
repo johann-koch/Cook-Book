@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import { CATEGORIES, MEALS, MEAL_LABEL, db, type Category, type Difficulty, type Meal, type PlanEntry, type WeekPlan } from '../db/db';
+import { CATEGORIES, CATEGORY_LABEL, MEALS, MEAL_LABEL, db, type Category, type Difficulty, type Meal, type PlanEntry, type WeekPlan } from '../db/db';
 import { Sheet } from '../ui/Sheet';
+import { categoryFromText } from '../recipes/categories';
 import { applyGenerated } from './actions';
 import { DEFAULT_OPTIONS, generatePlan, type GenerateOptions } from './generate';
 
@@ -10,7 +11,10 @@ const STORAGE_KEY = 'generate-options';
 function loadOptions(): GenerateOptions {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<GenerateOptions> | null;
-    return { ...DEFAULT_OPTIONS, ...saved, courses: { ...DEFAULT_OPTIONS.courses, ...saved?.courses } };
+    const courses = { ...DEFAULT_OPTIONS.courses, ...saved?.courses };
+    // Older versions stored German labels; map them to ids and drop unknown ones.
+    for (const meal of MEALS) courses[meal] = courses[meal].map((c) => categoryFromText(c)).filter((c) => c !== undefined);
+    return { ...DEFAULT_OPTIONS, ...saved, courses };
   } catch {
     return DEFAULT_OPTIONS;
   }
@@ -74,7 +78,7 @@ export function GenerateDialog({ plan, entries, onClose }: { plan: WeekPlan; ent
       >
         <p className="mb-2">{result.added} Rezepte eingetragen.</p>
         <p className="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-100">
-          Für {result.missing.map((c) => `„${c}“`).join(', ')} gibt es keine passenden Rezepte. Diese Gänge sind leer geblieben.
+          Für {result.missing.map((c) => `„${CATEGORY_LABEL[c]}“`).join(', ')} gibt es keine passenden Rezepte. Diese Gänge sind leer geblieben.
         </p>
       </Sheet>
     );
@@ -116,11 +120,11 @@ export function GenerateDialog({ plan, entries, onClose }: { plan: WeekPlan; ent
                     <button
                       key={`${c}-${i}`}
                       type="button"
-                      aria-label={`${c} bei ${MEAL_LABEL[meal]} entfernen`}
+                      aria-label={`${CATEGORY_LABEL[c]} bei ${MEAL_LABEL[meal]} entfernen`}
                       onClick={() => setCourses(meal, courses.filter((_, j) => j !== i))}
                       className="flex min-h-11 items-center gap-1.5 rounded-full bg-surface-2 pr-3 pl-4 text-sm font-medium hover:bg-border"
                     >
-                      {c}
+                      {CATEGORY_LABEL[c]}
                       <X size={16} aria-hidden className="text-muted" />
                     </button>
                   ))}
@@ -133,7 +137,7 @@ export function GenerateDialog({ plan, entries, onClose }: { plan: WeekPlan; ent
                     <option value="">+ Gang</option>
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
-                        {c}
+                        {CATEGORY_LABEL[c]}
                       </option>
                     ))}
                   </select>

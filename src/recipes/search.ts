@@ -1,4 +1,4 @@
-import type { Category, Recipe } from '../db/db';
+import { CATEGORY_LABEL, type Category, type Recipe } from '../db/db';
 
 const norm = (s: string) => s.toLocaleLowerCase('de-DE').normalize('NFKD').replace(/[̀-ͯ]/g, '');
 
@@ -8,7 +8,7 @@ export function filterRecipes(recipes: Recipe[], query: string, category?: Categ
   return recipes.filter((r) => {
     if (category && r.category !== category) return false;
     if (!words.length) return true;
-    const hay = norm([r.title, r.description ?? '', r.category, ...r.tags, ...r.ingredients.map((i) => i.name)].join(' '));
+    const hay = norm([r.title, r.description ?? '', CATEGORY_LABEL[r.category] ?? '', ...r.tags, ...r.ingredients.map((i) => i.name)].join(' '));
     return words.every((w) => hay.includes(w));
   });
 }

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
-import { CATEGORIES, db, type Category } from '../db/db';
+import { CATEGORIES, CATEGORY_LABEL, db, type Category } from '../db/db';
 import { Empty, Page, RecipeRow } from '../ui/ui';
 import { filterRecipes } from './search';
 
@@ -62,7 +62,7 @@ export function RecipesPage() {
                 active ? 'bg-accent text-accent-contrast' : 'bg-surface-2 text-text hover:bg-border'
               }`}
             >
-              {c ?? 'Alle'}
+              {c ? CATEGORY_LABEL[c] : 'Alle'}
             </button>
           );
         })}
