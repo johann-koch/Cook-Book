@@ -10,25 +10,28 @@ import { RecipeEditorPage } from './recipes/RecipeEditor';
 import { RecipePage } from './recipes/RecipePage';
 import { RecipesPage } from './recipes/RecipesPage';
 import { Page } from './ui/ui';
+import { TimerProvider } from './timers/TimerContext';
 
 export function App() {
   return (
     <HashRouter>
-      <Routes>
-        <Route path="/rezept/:id/kochen" element={<CookMode />} />
-        <Route element={<AppShell />}>
-          <Route index element={<LibraryPage />} />
-          <Route path="rezepte" element={<RecipesPage />} />
-          <Route path="kochbuch/:id" element={<CookbookPage />} />
-          <Route path="rezept/:id" element={<RecipePage />} />
-          <Route path="rezept/:id/bearbeiten" element={<RecipeEditorPage />} />
-          <Route path="rezept/neu" element={<RecipeEditorPage />} />
-          <Route path="neu" element={<ImportPage />} />
-          <Route path="plaene" element={<PlansPage />} />
-          <Route path="plan/:id" element={<PlanPage />} />
-          <Route path="*" element={<Page>Seite nicht gefunden.</Page>} />
-        </Route>
-      </Routes>
+      <TimerProvider>
+        <Routes>
+          <Route path="/rezept/:id/kochen" element={<CookMode />} />
+          <Route element={<AppShell />}>
+            <Route index element={<LibraryPage />} />
+            <Route path="rezepte" element={<RecipesPage />} />
+            <Route path="kochbuch/:id" element={<CookbookPage />} />
+            <Route path="rezept/:id" element={<RecipePage />} />
+            <Route path="rezept/:id/bearbeiten" element={<RecipeEditorPage />} />
+            <Route path="rezept/neu" element={<RecipeEditorPage />} />
+            <Route path="neu" element={<ImportPage />} />
+            <Route path="plaene" element={<PlansPage />} />
+            <Route path="plan/:id" element={<PlanPage />} />
+            <Route path="*" element={<Page>Seite nicht gefunden.</Page>} />
+          </Route>
+        </Routes>
+      </TimerProvider>
     </HashRouter>
   );
 }

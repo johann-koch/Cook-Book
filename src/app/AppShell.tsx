@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { BookOpen, CalendarDays, PlusCircle, Search, type LucideIcon } from 'lucide-react';
 import { UpdatePrompt } from '../pwa/UpdatePrompt';
+import { TimerBar } from '../timers/TimerBar';
 
 interface NavItem {
   to: string;
@@ -39,12 +40,15 @@ export function AppShell() {
         ))}
       </nav>
 
-      <main
-        className="min-h-0 flex-1 overflow-y-auto"
-        style={{ paddingTop: 'env(safe-area-inset-top)', paddingRight: 'env(safe-area-inset-right)' }}
-      >
-        <Outlet />
-      </main>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <main
+          className="min-h-0 flex-1 overflow-y-auto"
+          style={{ paddingTop: 'env(safe-area-inset-top)', paddingRight: 'env(safe-area-inset-right)' }}
+        >
+          <Outlet />
+        </main>
+        <TimerBar className="shrink-0 border-t border-border bg-bg" />
+      </div>
 
       <nav
         aria-label="Hauptnavigation"

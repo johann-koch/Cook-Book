@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ListChecks, Pause, Play, RotateCcw, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ListChecks, X } from 'lucide-react';
 import { db, type Recipe } from '../db/db';
 import { Ingredients, Tip } from './RecipePage';
+import { StepTimer } from '../timers/StepTimer';
+import { TimerBar } from '../timers/TimerBar';
 
 /** Keeps the screen on while cooking, where supported. */
 function useWakeLock() {
@@ -24,17 +26,19 @@ function useWakeLock() {
 
 export function CookMode() {
   const id = Number(useParams().id);
+  const [params] = useSearchParams();
   const recipe = useLiveQuery(async () => (await db.recipes.get(id)) ?? null, [id]);
   if (recipe === undefined) return null;
   if (recipe === null || recipe.steps.length === 0) return <p className="p-6">Rezept nicht gefunden.</p>;
-  return <CookView recipe={recipe} />;
+  // Re-mount when a timer jumps to a step, so the view starts there.
+  return <CookView key={`${recipe.id}-${params.get('schritt') ?? ''}`} recipe={recipe} />;
 }
 
 function CookView({ recipe }: { recipe: Recipe }) {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const servings = Number(params.get('portionen')) || recipe.servings;
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => Math.min(recipe.steps.length - 1, Math.max(0, Number(params.get('schritt') ?? 1) - 1)));
   const [showIngredients, setShowIngredients] = useState(false);
   const step = recipe.steps[index]!;
   const last = recipe.steps.length - 1;
@@ -105,12 +109,15 @@ function CookView({ recipe }: { recipe: Recipe }) {
           <div className="mx-auto my-auto w-full max-w-3xl">
             <p className="mb-3 text-sm font-semibold tracking-widest text-accent uppercase">Schritt {index + 1}</p>
             <p className="text-2xl leading-snug sm:text-3xl lg:text-4xl">{step.text}</p>
-            {step.minutes ? <StepTimer key={index} minutes={step.minutes} /> : null}
+            {step.minutes ? (
+              <StepTimer key={index} recipeId={recipe.id} recipeTitle={recipe.title} step={index} stepText={step.text} minutes={step.minutes} />
+            ) : null}
             {step.tip && <Tip key={`tip-${index}`} text={step.tip} />}
           </div>
         </section>
       </div>
 
+      <TimerBar className="shrink-0 border-t border-border" />
       <nav className="grid grid-cols-2 gap-3 p-3 sm:p-4" aria-label="Schritte">
         <button
           type="button"
@@ -138,69 +145,4 @@ function CookView({ recipe }: { recipe: Recipe }) {
       </nav>
     </div>
   );
-}
-
-function StepTimer({ minutes }: { minutes: number }) {
-  const total = minutes * 60;
-  const [left, setLeft] = useState(total);
-  const [running, setRunning] = useState(false);
-
-  useEffect(() => {
-    if (!running) return;
-    const t = window.setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000);
-    return () => window.clearInterval(t);
-  }, [running]);
-
-  useEffect(() => {
-    if (left === 0 && running) {
-      setRunning(false);
-      navigator.vibrate?.([300, 150, 300]);
-      beep();
-    }
-  }, [left, running]);
-
-  const h = Math.floor(left / 3600);
-  const m = Math.floor((left % 3600) / 60);
-  const s = left % 60;
-  const label = `${h ? `${h}:` : ''}${String(m).padStart(h ? 2 : 1, '0')}:${String(s).padStart(2, '0')}`;
-
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-3">
-      <span className={`text-4xl font-semibold tabular-nums ${left === 0 ? 'text-accent' : ''}`} role="timer">
-        {left === 0 ? 'Zeit ist um' : label}
-      </span>
-      <button
-        type="button"
-        onClick={() => (left === 0 ? (setLeft(total), setRunning(true)) : setRunning((r) => !r))}
-        className="flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium"
-      >
-        {running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
-        {running ? 'Pause' : left === total ? 'Timer starten' : left === 0 ? 'Neu starten' : 'Weiter'}
-      </button>
-      {left !== total && left !== 0 && (
-        <button
-          type="button"
-          aria-label="Timer zurücksetzen"
-          onClick={() => (setRunning(false), setLeft(total))}
-          className="grid size-11 place-items-center rounded-full bg-surface-2"
-        >
-          <RotateCcw size={18} aria-hidden />
-        </button>
-      )}
-    </div>
-  );
-}
-
-function beep() {
-  try {
-    const ctx = new AudioContext();
-    const osc = ctx.createOscillator();
-    osc.frequency.value = 880;
-    osc.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.6);
-    osc.onended = () => void ctx.close();
-  } catch {
-    // Audio not available; vibration (if any) has to do.
-  }
 }

@@ -94,8 +94,23 @@ for (const vp of VIEWPORTS) {
   await page.locator('button ::-p-text(Weiter)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Schritt 3 von 7'));
   check('cook mode works', true);
+  // Two timers in parallel: start one, go on, start the next.
+  await page.locator('button ::-p-text(Timer starten)').click();
+  await page.locator('button ::-p-text(Weiter)').click();
+  await page.locator('button ::-p-text(Timer starten)').click();
+  await page.waitForFunction(() => document.querySelectorAll('[aria-label=Timer] button').length === 2);
+  check('two timers run in parallel', true);
+  await page.waitForFunction(() => !document.querySelector('[aria-label=Timer] button')?.textContent?.includes('4:00'), { timeout: 5000 });
+  check('timer counts down', true);
   await noOverflow('cook');
+  const smallCook = await smallTargets();
+  check('cook touch targets >= 44px', smallCook.length === 0, smallCook.join(', '));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cook.png` });
+  await page.locator('[aria-label=Timer] button').click();
+  await page.waitForSelector('[role=dialog]');
+  await noOverflow('timer');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-timer.png` });
+  await page.keyboard.press('Escape');
 
   await page.goto(base, { waitUntil: 'networkidle0' });
   // Week plan: create from the library, fill automatically, look at it and at the dialog.
