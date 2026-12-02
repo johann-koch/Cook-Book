@@ -135,7 +135,7 @@ function parseTrainer(v: unknown): Trainer | undefined {
     workflow: textList(pick(v, 'workflow', 'ablauf', 'parallel')),
     progression: textList(pick(v, 'progression', 'next_level', 'nächstes_mal', 'naechstes_mal')),
   };
-  const target = parseNumber(pick(v, 'target_minutes', 'zielzeit_min', 'zielzeit'));
+  const target = parseNumber(pick(v, 'target_minutes', 'targetminutes', 'zielzeit_min', 'zielzeit'));
   if (target) trainer.targetMinutes = Math.round(target);
   const empty = !trainer.targetMinutes && Object.values(trainer).every((x) => Array.isArray(x) && x.length === 0);
   return empty ? undefined : trainer;
