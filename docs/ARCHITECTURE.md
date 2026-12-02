@@ -7,7 +7,8 @@
 - Zwischenschritt fertig: i18n-Vorbereitung (DB v2), Küchentimer (mehrere parallel), Kochtrainer, 6 Kochbücher mit 27 Rezepten.
 - Danach: Timer im Hintergrund (Bildschirm bleibt an, Systemmitteilung), Kochtage frei wählbar (DB v3).
 - Phase 4 fertig: Einkaufsliste je Wochenplan (`/plan/:id/einkauf`, Navigation "Einkauf").
-- Nächste Phasen: 5 Backup/Export + Veröffentlichung, 6 Ideen aus `docs/IDEEN.md`, 7 Englisch.
+- Teilen und Sichern fertig: Rezept, Kochbuch, Wochenplan, Einkaufsliste als Datei teilen; Datei importieren (`/datei`); Sicherung erstellen/einspielen (`/daten`).
+- Nächste Phasen: 5 Rest (Kochbuch umbenennen/löschen, Feinschliff, Veröffentlichung), 6 Ideen aus `docs/IDEEN.md`, 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
 ## Ordner
@@ -15,6 +16,7 @@
 - `src/i18n/` – Sprache (`i18n.ts`: localStorage `lang` → Systemsprache → Englisch; freigeschaltet nur `ENABLED_LANGUAGES`), Beschriftungen für Kategorien/Einheiten/Tage (`labels.ts`)
 - `src/timers/` – Küchentimer: Logik (`timers.ts`, über `endsAt`-Zeitstempel, localStorage `kitchen-timers`), `TimerProvider` auf App-Ebene, Leiste + Steuer-Popup (`TimerBar.tsx`), Ton (`alarm.ts`)
 - `src/shopping/` – Einkaufsliste: reine Logik (`list.ts`: skalieren, Namen normalisieren, g/kg und ml/l umrechnen, Vorrat erkennen, Text zum Teilen), Haken/eigene Posten (`actions.ts`), Ansicht und Einstieg aus der Navigation
+- `src/share/` – Austauschdateien: Format, Export, Prüfen beim Lesen, Import ohne Doppelte (`package.ts`), lesbare HTML-Datei mit eingebetteten Daten (`html.ts`), Teilen-Menü oder Download (`send.ts`, `ShareButton.tsx`), Seiten Datei importieren und Daten & Sicherung
 - `src/trainer/` – Kochtrainer: Zeitmessung pro Schritt (`stats.ts`, reine Funktionen), Ansicht Vorbereitung/Training/Auswertung (`TrainerMode.tsx`)
 - `src/import/` – KI-Prompt (`prompt.ts`), toleranter Parser (`parse.ts`), Import-Seite; Testantwort einer KI in `fixtures/`
 - `src/app/AppShell.tsx` – Layout: Tab-Leiste unten (< md), Seitenleiste (≥ md, ab lg mit Text)
@@ -50,6 +52,8 @@
 - Timer laufen unabhängig vom Schritt weiter; fertige Timer klingeln alle 15 s, bis man sie beendet. Solange ein Timer läuft oder klingelt, bleibt der Bildschirm an (Wake Lock). Endet ein Timer, während die App verdeckt ist, kommt eine Systemmitteilung (Erlaubnis wird beim ersten Timerstart erfragt; `public/sw-notify.js` holt die App beim Antippen nach vorn). Gesperrte oder pausierte Web-Apps können grundsätzlich keinen Ton ausgeben.
 - Kochtrainer misst die Zeit je Schritt über Zeitstempel (Pause zählt nicht). "Meiste Zeit" zieht die angegebene Wartezeit des Schritts ab und erscheint erst ab 30 s Mehrzeit.
 - Kochbuch-Ansicht: Kapitel in Menüreihenfolge (`CATEGORIES`), darin alphabetisch. Bibliothek: Kochbücher alphabetisch.
+- Teilen: Dateien sind `.html` (lesbar ohne App, Daten im `<script id="kochbuch-data">`), weil Messenger und die Web-Share-API `.json` oft ablehnen. Ids werden zu `ref`s; Rezepte durchlaufen beim Import den KI-Parser (fremde Dateien sind nicht vertrauenswürdig). Gleiche Rezepte (Titel + Schritte) werden nicht doppelt angelegt, Kochbücher mit gleichem Titel zusammengeführt. Format ändern: `format` erhöhen und alte Dateien weiter lesen (Test mit `src/import/fixtures/share-recipe.html`).
+- Sicherung "Alles ersetzen" setzt `seedVersion`, damit die Startkochbücher nicht zurückkommen.
 - Englisch: am Ende UI-Texte auslagern, `'en'` in `ENABLED_LANGUAGES`, Startrezepte als `seed/en.json`.
 - Icons: `public/icon.svg` ändern, dann `npm run generate-pwa-assets`.
 

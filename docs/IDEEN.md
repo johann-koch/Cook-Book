@@ -11,3 +11,4 @@
 - Eigene Cover für Kochbücher und Wochenpläne (Foto statt Farbverlauf).
 - Timer im Hintergrund verbessern: Bildschirm anlassen, solange ein Timer läuft (auch außerhalb des Kochmodus); Systembenachrichtigung beim Ablauf, wo der Browser es erlaubt; deutlicher Hinweis, dass bei Tastensperre/anderer App kein Ton garantiert ist.
 - Einkaufsliste nach Supermarkt-Abteilungen sortieren (Obst & Gemüse, Kühlregal, Vorrat ...).
+- Android: App als Teilen-Ziel registrieren (Web Share Target), damit "Teilen an Kochbuch" aus WhatsApp direkt importiert, ohne Umweg über Dateien. iOS unterstützt das für Web-Apps nicht.
