@@ -25,7 +25,7 @@
 - `src/tags/` – Stichworte: Vorgaben je Sprache und Schreibweise (`presets.ts`, ohne DB, für Prompt und Parser), datenbankweite Liste (`tags.ts`: Vorgaben + gemerkte + in Rezepten benutzte), Auswahl im Editor (`TagPicker.tsx`)
 - `src/nutrition/` – Nährwerte pro Portion: Plausibilitätsprüfung und Anzeige-Liste (`nutrition.ts`), Karte im Rezept, Felder im Editor
 - `src/settings/` – Einstellungen (localStorage `settings`, ungültige Werte fallen auf Standard zurück, `useSettings`), Farbschema/Akzent/Schriftgröße als `data-theme`, `data-mode`, `data-accent` und font-size an `<html>` (Farben in `index.css`), Einstellungsseite
-- `src/start/` – Startseite: aktueller Wochenplan (zuletzt geöffneter Plan, sonst der neueste; `src/plans/current.ts`) mit heute zuerst und "Kochen"-Knopf, Favoriten, angepinnte Kochbücher
+- `src/start/` – Startseite: aktueller Wochenplan (zuletzt geöffneter Plan, sonst der neueste; `src/plans/current.ts`) mit heute zuerst und "Kochen"-Knopf, angepinnte Kochbücher (Favoriten nur als eigenes Kochbuch in der Bibliothek)
 - `src/trainer/` – Kochtrainer: Zeitmessung pro Schritt (`stats.ts`, reine Funktionen), Ansicht Vorbereitung/Training/Auswertung (`TrainerMode.tsx`)
 - `src/import/` – KI-Prompt (`prompt.ts`), toleranter Parser (`parse.ts`), Import-Seite; Testantwort einer KI in `fixtures/`
 - `src/app/AppShell.tsx` – Layout: Tab-Leiste unten (< md), Seitenleiste (≥ md, ab lg mit Text)
