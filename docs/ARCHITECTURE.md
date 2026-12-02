@@ -8,7 +8,8 @@
 - Danach: Timer im Hintergrund (Bildschirm bleibt an, Systemmitteilung), Kochtage frei wählbar (DB v3).
 - Phase 4 fertig: Einkaufsliste je Wochenplan (`/plan/:id/einkauf`, Navigation "Einkauf").
 - Teilen und Sichern fertig: Rezept, Kochbuch, Wochenplan, Einkaufsliste als Datei teilen; Datei importieren (`/datei`); Sicherung erstellen/einspielen (`/daten`).
-- Nächste Phasen: 5 Rest (Kochbuch umbenennen/löschen, Feinschliff, Veröffentlichung), 6 Ideen aus `docs/IDEEN.md`, 7 Englisch.
+- Phase 5 fertig bis auf die Veröffentlichung: Kochbuch bearbeiten/löschen, Installationshinweis (`src/pwa/InstallHint.tsx`), Test unter Unterpfad `/Cook-Book/`.
+- Nächste Phasen: 5 Veröffentlichung (nach Freigabe), 6 Ideen aus `docs/IDEEN.md`, 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
 ## Ordner
@@ -55,6 +56,8 @@
 - Teilen: Dateien sind `.html` (lesbar ohne App, Daten im `<script id="kochbuch-data">`), weil Messenger und die Web-Share-API `.json` oft ablehnen. Ids werden zu `ref`s; Rezepte durchlaufen beim Import den KI-Parser (fremde Dateien sind nicht vertrauenswürdig). Gleiche Rezepte (Titel + Schritte) werden nicht doppelt angelegt, Kochbücher mit gleichem Titel zusammengeführt. Format ändern: `format` erhöhen und alte Dateien weiter lesen (Test mit `src/import/fixtures/share-recipe.html`).
 - Sicherung "Alles ersetzen" setzt `seedVersion`, damit die Startkochbücher nicht zurückkommen.
 - Englisch: am Ende UI-Texte auslagern, `'en'` in `ENABLED_LANGUAGES`, Startrezepte als `seed/en.json`.
+- Installation: `beforeinstallprompt` wird in `src/pwa/install.ts` früh abgefangen (Knopf "Installieren"); iPhone/iPad bekommen die Schritte "Teilen → Zum Home-Bildschirm". Hinweis in der Bibliothek ausblendbar, auf "Daten & Sicherung" immer sichtbar, solange nicht installiert.
+- Unterpfad lokal testen: `MSYS_NO_PATHCONV=1 BASE_PATH=/Cook-Book/ npm run test:e2e` (Git Bash verbiegt sonst den Pfad).
 - Icons: `public/icon.svg` ändern, dann `npm run generate-pwa-assets`.
 
 ## Phasen

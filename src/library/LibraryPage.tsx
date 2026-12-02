@@ -1,3 +1,4 @@
+import { InstallHint } from '../pwa/InstallHint';
 import { HardDrive } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
@@ -19,6 +20,7 @@ export function LibraryPage() {
   return (
     <Page>
       <h1 className="mb-6 text-3xl font-bold tracking-tight">Bibliothek</h1>
+      <InstallHint />
 
       <section aria-labelledby="h-books" className="mb-10">
         <h2 id="h-books" className="mb-3 text-xl font-semibold">

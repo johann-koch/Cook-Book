@@ -1,3 +1,4 @@
+import { InstallHint } from '../pwa/InstallHint';
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
@@ -29,6 +30,7 @@ export function DataPage() {
     <Page>
       <BackButton />
       <h1 className="mt-2 mb-6 text-3xl font-bold tracking-tight">Daten & Sicherung</h1>
+      <InstallHint always />
 
       <section className="mb-6 rounded-2xl bg-surface p-5">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
