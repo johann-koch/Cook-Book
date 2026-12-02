@@ -17,6 +17,7 @@ const COACH_LABEL: Record<CoachField, string> = {
 import { UNITS, unitLabel } from '../i18n/labels';
 import { rememberTags } from '../tags/tags';
 import { TagPicker } from '../tags/TagPicker';
+import { NutritionFields } from '../nutrition/NutritionFields';
 
 /** Same look as fieldClass, but the width is set per field. */
 const rowField = `${fieldClass.replace('w-full ', '')} bg-bg px-3`;
@@ -275,6 +276,10 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
             ))}
           </ol>
           <AddButton onClick={() => set({ steps: [...draft.steps, emptyStep()] })}>Schritt hinzufügen</AddButton>
+        </Section>
+
+        <Section title="Nährwerte pro Portion">
+          <NutritionFields value={draft.nutrition} onChange={(patch) => setDraft((d) => ({ ...d, nutrition: { ...d.nutrition, ...patch } }))} />
         </Section>
 
         <Section title="Kochtrainer">

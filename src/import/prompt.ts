@@ -20,6 +20,7 @@ const EXAMPLE_DE = {
   cook_minutes: 3,
   difficulty: 1,
   tags: ['vegetarisch', 'schnell'],
+  nutrition: { kcal: 226, protein: 14.3, carbs: 0.8, fat: 18.4, note: 'Eier 220 g: 341 kcal; Butter 15 g: 111 kcal; Summe 452 kcal geteilt durch 2 Portionen' },
   ingredients: [
     { amount: 4, unit: 'Stk', name: 'Eier' },
     { amount: 1, unit: 'EL', name: 'Butter' },
@@ -52,6 +53,7 @@ const EXAMPLE_EN = {
   title: 'Scrambled eggs',
   description: 'Creamy scrambled eggs in 5 minutes.',
   tags: ['vegetarian', 'quick'],
+  nutrition: { kcal: 226, protein: 14.3, carbs: 0.8, fat: 18.4, note: 'eggs 220 g: 341 kcal; butter 15 g: 111 kcal; total 452 kcal divided by 2 servings' },
   ingredients: [
     { amount: 4, unit: 'pc', name: 'eggs' },
     { amount: 1, unit: 'tbsp', name: 'butter' },
@@ -109,6 +111,7 @@ FELDER
   - mistake: optional, für den Kochtrainer: der häufigste Fehler in diesem Schritt und wie man ihn vermeidet.
   - speed: optional, für den Kochtrainer: wie man diesen Schritt schneller erledigt.
   - check: optional, für den Kochtrainer: woran man mit Augen, Nase, Ohren oder Fingern erkennt, dass es passt.
+- nutrition: Nährwerte für EINE Portion: kcal, protein, carbs, fat (Gramm, Kohlenhydrate ohne Ballaststoffe), optional fiber, sugar, salt (Gramm), dazu note: kurzer Rechenweg (wichtigste Zutaten mit Menge und kcal, Summe, geteilt durch Portionen).
 - trainer: Objekt für den Kochtrainer:
   - target_minutes: realistische Gesamtzeit für einen geübten Koch (Zahl).
   - skills: 1 bis 3 Techniken, die man mit diesem Rezept trainiert.
@@ -122,6 +125,7 @@ REGELN
 - Teile die Zubereitung in kurze, klare Schritte: ein Arbeitsgang pro Schritt, im Imperativ ('Zwiebel schälen und fein würfeln.'). Nenne Hitze, Zeit und woran man erkennt, dass es fertig ist, soweit das Original das hergibt.
 - tip, technique, mistake, speed und check: nur dort, wo sie wirklich helfen, nicht bei jedem Schritt. Kurz und konkret, kein Allgemeinwissen.
 - Fehlen Zeiten oder Portionen im Original, schätze sie sinnvoll.
+- Nährwerte gründlich berechnen: Für jede Zutat die tatsächliche Menge im Rezept mit üblichen Nährwerten je 100 g verrechnen (Stückzahlen in Gramm umrechnen, z. B. 1 Ei = 55 g, 1 EL Öl = 12 g), alles addieren und durch servings teilen. Frittierfett und Panade nur mit dem Teil, der im Essen bleibt. Kontrolle: kcal ≈ 4 × protein + 4 × carbs + 9 × fat. Nennt das Original Nährwerte, übernimm sie pro Portion.
 
 BEISPIEL (nur zur Form)
 ${JSON.stringify(EXAMPLE_DE)}
@@ -159,6 +163,7 @@ FIELDS
   - mistake: optional, for the trainer: the most common mistake in this step and how to avoid it.
   - speed: optional, for the trainer: how to get this step done faster.
   - check: optional, for the trainer: how you can tell by sight, smell, sound or touch that it is right.
+- nutrition: values for ONE serving: kcal, protein, carbs, fat (grams, carbs without fiber), optional fiber, sugar, salt (grams), plus note: a short calculation path (main ingredients with amount and kcal, total, divided by servings).
 - trainer: object for the cooking trainer:
   - target_minutes: realistic total time for a practised cook (number).
   - skills: 1 to 3 techniques this recipe trains.
@@ -172,6 +177,7 @@ RULES
 - Split the method into short, clear steps: one action per step, in the imperative ('Peel and finely dice the onion.'). State heat, time and how to tell it is done, as far as the original allows.
 - tip, technique, mistake, speed and check: only where they really help, not on every step. Short and specific, no general knowledge.
 - If times or servings are missing in the original, estimate them sensibly.
+- Calculate nutrition thoroughly: for each ingredient, take the actual amount in the recipe with common values per 100 g (convert pieces to grams, e.g. 1 egg = 55 g, 1 tbsp oil = 12 g), add everything up and divide by servings. For deep-frying fat and breading count only the part that stays in the food. Check: kcal ≈ 4 × protein + 4 × carbs + 9 × fat. If the original gives nutrition values, use them per serving.
 
 EXAMPLE (format only)
 ${JSON.stringify(EXAMPLE_EN)}

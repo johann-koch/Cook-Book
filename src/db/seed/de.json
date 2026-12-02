@@ -14,7 +14,8 @@
           "prep_minutes": 5,
           "cook_minutes": 0,
           "difficulty": 1,
-          "tags": ["vegetarisch", "vorbereiten", "schnell"],
+          "tags": ["vegetarisch", "vorbereiten", "schnell", "meal prep"],
+          "nutrition": { "kcal": 380, "protein": 14, "carbs": 51, "fat": 12, "note": "Summe aller Zutatenmengen (gesamt 759 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 100, "unit": "g", "name": "Haferflocken (zart)" },
             { "amount": 200, "unit": "ml", "name": "Milch oder Haferdrink" },
@@ -58,7 +59,8 @@
           "prep_minutes": 2,
           "cook_minutes": 5,
           "difficulty": 1,
-          "tags": ["vegetarisch", "schnell", "eier"],
+          "tags": ["vegetarisch", "schnell", "eier", "glutenfrei", "low calorie"],
+          "nutrition": { "kcal": 246, "protein": 15, "carbs": 1, "fat": 20, "note": "Summe aller Zutatenmengen (gesamt 492 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 4, "unit": "Stk", "name": "Eier" },
             { "amount": 15, "unit": "g", "name": "Butter" },
@@ -108,6 +110,7 @@
           "cook_minutes": 15,
           "difficulty": 1,
           "tags": ["vegetarisch", "süß", "wochenende"],
+          "nutrition": { "kcal": 442, "protein": 13, "carbs": 63, "fat": 15, "note": "Summe aller Zutatenmengen (gesamt 1769 kcal) geteilt durch 4 Portionen. Mit 40 g Ahornsirup und 100 g Beeren zum Servieren." },
           "ingredients": [
             { "amount": 250, "unit": "g", "name": "Weizenmehl (Type 405)" },
             { "amount": 2, "unit": "TL", "name": "Backpulver" },
@@ -158,7 +161,8 @@
           "prep_minutes": 10,
           "cook_minutes": 20,
           "difficulty": 2,
-          "tags": ["vegetarisch", "eier", "orientalisch"],
+          "tags": ["vegetarisch", "eier", "orientalisch", "onepot", "glutenfrei"],
+          "nutrition": { "kcal": 440, "protein": 22, "carbs": 17, "fat": 30, "note": "Summe aller Zutatenmengen (gesamt 881 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
             { "amount": 1, "unit": "Stk", "name": "rote Paprika" },
@@ -222,6 +226,7 @@
           "cook_minutes": 15,
           "difficulty": 3,
           "tags": ["italienisch", "pasta", "klassiker"],
+          "nutrition": { "kcal": 909, "protein": 30, "carbs": 71, "fat": 54, "note": "Summe aller Zutatenmengen (gesamt 1818 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 200, "unit": "g", "name": "Spaghetti" },
             { "amount": 100, "unit": "g", "name": "Guanciale", "note": "ersatzweise Pancetta" },
@@ -283,7 +288,8 @@
           "prep_minutes": 15,
           "cook_minutes": 30,
           "difficulty": 2,
-          "tags": ["italienisch", "vegetarisch", "pilze"],
+          "tags": ["italienisch", "vegetarisch", "pilze", "onepot"],
+          "nutrition": { "kcal": 537, "protein": 14, "carbs": 62, "fat": 23, "note": "Summe aller Zutatenmengen (gesamt 2149 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 300, "unit": "g", "name": "Risottoreis (Carnaroli oder Arborio)" },
             { "amount": 400, "unit": "g", "name": "Champignons oder gemischte Pilze" },
@@ -351,7 +357,8 @@
           "prep_minutes": 20,
           "cook_minutes": 30,
           "difficulty": 1,
-          "tags": ["italienisch", "vegetarisch", "gemüse"],
+          "tags": ["italienisch", "vegetarisch", "gemüse", "onepot", "meal prep", "low calorie"],
+          "nutrition": { "kcal": 304, "protein": 12, "carbs": 33, "fat": 12, "note": "Summe aller Zutatenmengen (gesamt 1215 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
             { "amount": 2, "unit": "Stk", "name": "Karotten" },
@@ -408,7 +415,8 @@
           "prep_minutes": 15,
           "cook_minutes": 5,
           "difficulty": 1,
-          "tags": ["italienisch", "vegetarisch", "vegan", "schnell"],
+          "tags": ["italienisch", "vegetarisch", "vegan", "schnell", "laktosefrei"],
+          "nutrition": { "kcal": 261, "protein": 7, "carbs": 33, "fat": 11, "note": "Summe aller Zutatenmengen (gesamt 1044 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 8, "unit": "Scheibe", "name": "Ciabatta oder Landbrot" },
             { "amount": 4, "unit": "Stk", "name": "reife Tomaten" },
@@ -453,7 +461,8 @@
           "prep_minutes": 20,
           "cook_minutes": 10,
           "difficulty": 1,
-          "tags": ["italienisch", "vegetarisch", "vegan", "sommer", "resteverwertung"],
+          "tags": ["italienisch", "vegetarisch", "vegan", "sommer", "resteverwertung", "laktosefrei", "low calorie"],
+          "nutrition": { "kcal": 342, "protein": 8, "carbs": 37, "fat": 18, "note": "Summe aller Zutatenmengen (gesamt 1367 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 250, "unit": "g", "name": "Ciabatta vom Vortag" },
             { "amount": 500, "unit": "g", "name": "Tomaten, gemischt" },
@@ -503,6 +512,7 @@
           "cook_minutes": 0,
           "difficulty": 2,
           "tags": ["italienisch", "süß", "vorbereiten"],
+          "nutrition": { "kcal": 640, "protein": 12, "carbs": 46, "fat": 45, "note": "Summe aller Zutatenmengen (gesamt 3839 kcal) geteilt durch 6 Portionen." },
           "ingredients": [
             { "amount": 4, "unit": "Stk", "name": "sehr frische Eier" },
             { "amount": 80, "unit": "g", "name": "Zucker" },
@@ -564,7 +574,8 @@
           "prep_minutes": 10,
           "cook_minutes": 10,
           "difficulty": 1,
-          "tags": ["asiatisch", "wok", "schnell", "resteverwertung"],
+          "tags": ["asiatisch", "wok", "schnell", "resteverwertung", "laktosefrei"],
+          "nutrition": { "kcal": 695, "protein": 22, "carbs": 80, "fat": 31, "note": "Summe aller Zutatenmengen (gesamt 1390 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 500, "unit": "g", "name": "gekochter Reis vom Vortag", "note": "ca. 200 g roh" },
             { "amount": 3, "unit": "Stk", "name": "Eier" },
@@ -619,7 +630,8 @@
           "prep_minutes": 15,
           "cook_minutes": 20,
           "difficulty": 2,
-          "tags": ["asiatisch", "thai", "curry", "scharf"],
+          "tags": ["asiatisch", "thai", "curry", "scharf", "laktosefrei"],
+          "nutrition": { "kcal": 668, "protein": 38, "carbs": 68, "fat": 27, "note": "Summe aller Zutatenmengen (gesamt 2671 kcal) geteilt durch 4 Portionen. Mit Jasminreis." },
           "ingredients": [
             { "amount": 500, "unit": "g", "name": "Hähnchenbrust oder -schenkel" },
             { "amount": 2, "unit": "EL", "name": "rote Currypaste" },
@@ -682,7 +694,8 @@
           "prep_minutes": 15,
           "cook_minutes": 20,
           "difficulty": 2,
-          "tags": ["asiatisch", "thai", "suppe"],
+          "tags": ["asiatisch", "thai", "suppe", "onepot", "laktosefrei"],
+          "nutrition": { "kcal": 502, "protein": 23, "carbs": 9, "fat": 43, "note": "Summe aller Zutatenmengen (gesamt 2010 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 2, "unit": "Stk", "name": "Stangen Zitronengras" },
             { "amount": 40, "unit": "g", "name": "Galgant oder Ingwer" },
@@ -738,7 +751,8 @@
           "prep_minutes": 10,
           "cook_minutes": 0,
           "difficulty": 1,
-          "tags": ["asiatisch", "vegan", "schnell", "beilage"],
+          "tags": ["asiatisch", "vegan", "schnell", "beilage", "laktosefrei", "low calorie"],
+          "nutrition": { "kcal": 117, "protein": 3, "carbs": 7, "fat": 8, "note": "Summe aller Zutatenmengen (gesamt 233 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 1, "unit": "Stk", "name": "Salatgurke" },
             { "amount": 1, "unit": "TL", "name": "Salz" },
@@ -783,7 +797,8 @@
           "prep_minutes": 5,
           "cook_minutes": 12,
           "difficulty": 2,
-          "tags": ["asiatisch", "japanisch", "fisch", "schnell"],
+          "tags": ["asiatisch", "japanisch", "fisch", "schnell", "laktosefrei", "high protein"],
+          "nutrition": { "kcal": 378, "protein": 27, "carbs": 18, "fat": 20, "note": "Summe aller Zutatenmengen (gesamt 756 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 2, "unit": "Stk", "name": "Lachsfilets mit Haut", "note": "je ca. 150 g" },
             { "amount": 3, "unit": "EL", "name": "Sojasoße" },
@@ -834,7 +849,8 @@
           "prep_minutes": 5,
           "cook_minutes": 0,
           "difficulty": 1,
-          "tags": ["indisch", "vegetarisch", "schnell", "süß"],
+          "tags": ["indisch", "vegetarisch", "schnell", "süß", "glutenfrei"],
+          "nutrition": { "kcal": 229, "protein": 7, "carbs": 36, "fat": 7, "note": "Summe aller Zutatenmengen (gesamt 457 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 1, "unit": "Stk", "name": "reife Mango", "note": "oder 250 g Mangopüree" },
             { "amount": 250, "unit": "g", "name": "Naturjoghurt" },
@@ -879,7 +895,8 @@
           "prep_minutes": 15,
           "cook_minutes": 10,
           "difficulty": 2,
-          "tags": ["österreichisch", "klassiker", "fleisch"],
+          "tags": ["österreichisch", "klassiker", "fleisch", "high protein"],
+          "nutrition": { "kcal": 473, "protein": 41, "carbs": 24, "fat": 23, "note": "Summe aller Zutatenmengen (gesamt 946 kcal) geteilt durch 2 Portionen. Panade und Bratfett nur mit dem Teil, der am Fleisch bleibt (ca. 30 g Fett)." },
           "ingredients": [
             { "amount": 2, "unit": "Stk", "name": "Kalbsschnitzel", "note": "je ca. 150 g, alternativ Schwein" },
             { "amount": 50, "unit": "g", "name": "Mehl" },
@@ -933,7 +950,8 @@
           "prep_minutes": 20,
           "cook_minutes": 25,
           "difficulty": 1,
-          "tags": ["deutsch", "vegetarisch", "beilage", "klassiker"],
+          "tags": ["deutsch", "vegetarisch", "beilage", "klassiker", "laktosefrei", "low calorie"],
+          "nutrition": { "kcal": 301, "protein": 6, "carbs": 40, "fat": 12, "note": "Summe aller Zutatenmengen (gesamt 1202 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 1, "unit": "kg", "name": "festkochende Kartoffeln" },
             { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
@@ -990,7 +1008,8 @@
           "prep_minutes": 15,
           "cook_minutes": 40,
           "difficulty": 1,
-          "tags": ["deutsch", "eintopf", "winter", "klassiker"],
+          "tags": ["deutsch", "eintopf", "winter", "klassiker", "onepot", "meal prep"],
+          "nutrition": { "kcal": 542, "protein": 29, "carbs": 43, "fat": 25, "note": "Summe aller Zutatenmengen (gesamt 2169 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 250, "unit": "g", "name": "Tellerlinsen" },
             { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
@@ -1050,6 +1069,7 @@
           "cook_minutes": 15,
           "difficulty": 2,
           "tags": ["österreichisch", "süß", "vegetarisch", "klassiker"],
+          "nutrition": { "kcal": 651, "protein": 21, "carbs": 83, "fat": 26, "note": "Summe aller Zutatenmengen (gesamt 1302 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 3, "unit": "Stk", "name": "Eier" },
             { "amount": 120, "unit": "g", "name": "Mehl" },
@@ -1112,7 +1132,8 @@
           "prep_minutes": 15,
           "cook_minutes": 25,
           "difficulty": 2,
-          "tags": ["vegetarisch", "herbst"],
+          "tags": ["vegetarisch", "herbst", "onepot", "laktosefrei", "low calorie"],
+          "nutrition": { "kcal": 287, "protein": 6, "carbs": 23, "fat": 20, "note": "Summe aller Zutatenmengen (gesamt 1146 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 1000, "unit": "g", "name": "Hokkaido-Kürbis", "note": "ca. 1 kleiner Kürbis" },
             { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
@@ -1177,7 +1198,8 @@
           "prep_minutes": 15,
           "cook_minutes": 35,
           "difficulty": 1,
-          "tags": ["vegetarisch", "ofen", "einfach"],
+          "tags": ["vegetarisch", "ofen", "einfach", "glutenfrei"],
+          "nutrition": { "kcal": 406, "protein": 13, "carbs": 33, "fat": 23, "note": "Summe aller Zutatenmengen (gesamt 1625 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 600, "unit": "g", "name": "kleine Kartoffeln" },
             { "amount": 2, "unit": "Stk", "name": "Paprika, bunt" },
@@ -1228,7 +1250,8 @@
           "prep_minutes": 10,
           "cook_minutes": 25,
           "difficulty": 1,
-          "tags": ["indisch", "vegan", "curry", "günstig"],
+          "tags": ["indisch", "vegan", "curry", "günstig", "onepot", "meal prep", "glutenfrei", "laktosefrei"],
+          "nutrition": { "kcal": 505, "protein": 19, "carbs": 41, "fat": 29, "note": "Summe aller Zutatenmengen (gesamt 2022 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 250, "unit": "g", "name": "rote Linsen" },
             { "amount": 1, "unit": "Stk", "name": "Zwiebel" },
@@ -1285,7 +1308,8 @@
           "prep_minutes": 15,
           "cook_minutes": 0,
           "difficulty": 1,
-          "tags": ["griechisch", "vegetarisch", "sommer", "schnell"],
+          "tags": ["griechisch", "vegetarisch", "sommer", "schnell", "glutenfrei"],
+          "nutrition": { "kcal": 602, "protein": 18, "carbs": 14, "fat": 51, "note": "Summe aller Zutatenmengen (gesamt 1204 kcal) geteilt durch 2 Portionen." },
           "ingredients": [
             { "amount": 3, "unit": "Stk", "name": "reife Tomaten" },
             { "amount": 0.5, "unit": "Stk", "name": "Salatgurke" },
@@ -1330,7 +1354,8 @@
           "prep_minutes": 10,
           "cook_minutes": 0,
           "difficulty": 1,
-          "tags": ["orientalisch", "vegan", "dip", "schnell"],
+          "tags": ["orientalisch", "vegan", "dip", "schnell", "glutenfrei", "laktosefrei"],
+          "nutrition": { "kcal": 198, "protein": 7, "carbs": 10, "fat": 14, "note": "Summe aller Zutatenmengen (gesamt 793 kcal) geteilt durch 4 Portionen." },
           "ingredients": [
             { "amount": 1, "unit": "Dose", "name": "Kichererbsen", "note": "400 g, Wasser auffangen" },
             { "amount": 3, "unit": "EL", "name": "Tahin" },
@@ -1390,6 +1415,7 @@
           "cook_minutes": 55,
           "difficulty": 1,
           "tags": ["backen", "vegetarisch", "resteverwertung", "süß"],
+          "nutrition": { "kcal": 202, "protein": 3, "carbs": 27, "fat": 9, "note": "Summe aller Zutatenmengen (gesamt 2425 kcal) geteilt durch 12 Portionen. Mit Walnüssen." },
           "ingredients": [
             { "amount": 3, "unit": "Stk", "name": "sehr reife Bananen" },
             { "amount": 80, "unit": "g", "name": "Butter, geschmolzen" },
@@ -1444,6 +1470,7 @@
           "cook_minutes": 25,
           "difficulty": 2,
           "tags": ["backen", "schokolade", "süß"],
+          "nutrition": { "kcal": 227, "protein": 3, "carbs": 21, "fat": 14, "note": "Summe aller Zutatenmengen (gesamt 3636 kcal) geteilt durch 16 Portionen." },
           "ingredients": [
             { "amount": 200, "unit": "g", "name": "Zartbitterschokolade (60 bis 70 %)" },
             { "amount": 150, "unit": "g", "name": "Butter" },

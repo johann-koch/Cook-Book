@@ -3,8 +3,11 @@ import { db, type Recipe } from './db';
 /**
  * 1: "Starter" cookbook with three recipes.
  * 2: six themed cookbooks; the three starter recipes move into them and get trainer data.
+ * 3: nutrition per serving and the preset tags (onepot, high protein ...).
  */
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
+/** Tags first shipped with version 3; only these are added to existing recipes, so removed tags stay removed. */
+const V3_TAGS = ['onepot', 'meal prep', 'glutenfrei', 'laktosefrei', 'high protein', 'low calorie'];
 const LEGACY_BOOK = 'Starter';
 
 async function installedVersion(): Promise<number> {
@@ -44,6 +47,15 @@ export async function seedIfEmpty(): Promise<void> {
           });
         } else if (same.length === 0) {
           await db.recipes.add({ ...recipe, cookbookId, createdAt: now + order++ } as Recipe);
+        }
+        if (version > 0 && version < 3) {
+          // Existing copies: add nutrition if they have none, and the new tags; the user's edits stay.
+          for (const r of same) {
+            await db.recipes.update(r.id, {
+              tags: [...new Set([...r.tags, ...recipe.tags.filter((t) => V3_TAGS.includes(t))])],
+              ...(!r.nutrition && recipe.nutrition ? { nutrition: recipe.nutrition } : {}),
+            });
+          }
         }
       }
     }

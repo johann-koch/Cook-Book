@@ -26,21 +26,21 @@ describe('tag helpers', () => {
 describe('database-wide tags', () => {
   it('knows presets and seed tags, and keeps an own tag after its last recipe is gone', async () => {
     await seedIfEmpty();
-    expect(await allTags()).toEqual(expect.arrayContaining(['high protein', 'italienisch']));
-    expect(await usedTags()).not.toContain('high protein');
+    expect(await allTags()).toEqual(expect.arrayContaining(['auflauf', 'italienisch']));
+    expect(await usedTags()).not.toContain('auflauf');
 
     const oats = await byTitle('Overnight Oats mit Beeren');
     window.location.hash = `#/rezept/${oats.id}/bearbeiten`;
     const user = userEvent.setup();
     render(<App />);
     const group = within(await screen.findByRole('group', { name: /Stichworte/ }));
-    await user.click(await group.findByRole('button', { name: 'high protein' }));
+    await user.click(await group.findByRole('button', { name: 'auflauf' }));
     await user.click(group.getByRole('button', { name: 'vegetarisch' }));
     await user.type(screen.getByLabelText('Neues Stichwort'), 'Büro Frühstück{Enter}');
     await user.click(screen.getByRole('button', { name: 'Speichern' }));
     expect(await screen.findByRole('heading', { name: 'Overnight Oats mit Beeren' })).toBeInTheDocument();
     const saved = (await db.recipes.get(oats.id))!;
-    expect(saved.tags).toEqual(expect.arrayContaining(['high protein', 'büro frühstück']));
+    expect(saved.tags).toEqual(expect.arrayContaining(['auflauf', 'büro frühstück']));
     expect(saved.tags).not.toContain('vegetarisch');
 
     await deleteRecipe(oats.id);
@@ -72,7 +72,7 @@ describe('tag filter', () => {
     expect(filter.getByRole('button', { name: 'orientalisch' })).toHaveAttribute('aria-pressed', 'true');
     expect(await screen.findByText('Hummus')).toBeInTheDocument();
     expect(screen.queryByText('Spaghetti Carbonara')).not.toBeInTheDocument();
-    await user.click(filter.getByRole('button', { name: 'vegan' }));
+    await user.click(await filter.findByRole('button', { name: 'vegan' }));
     await user.click(filter.getByRole('button', { name: 'orientalisch' }));
     expect(await screen.findByText('Rote-Linsen-Dal')).toBeInTheDocument();
   });

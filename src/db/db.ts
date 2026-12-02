@@ -49,6 +49,19 @@ export interface Trainer {
   progression: string[];
 }
 
+/** Estimated values for ONE serving; grams except kcal and salt (g). */
+export interface Nutrition {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber?: number;
+  sugar?: number;
+  salt?: number;
+  /** Short calculation path, so the values can be checked. */
+  note?: string;
+}
+
 export interface Cookbook {
   id: number;
   title: string;
@@ -73,6 +86,8 @@ export interface Recipe {
   steps: Step[];
   source?: string;
   trainer?: Trainer;
+  /** Per serving, estimated. */
+  nutrition?: Nutrition;
   /** Language the recipe text is written in. */
   language?: Lang;
   createdAt: number;

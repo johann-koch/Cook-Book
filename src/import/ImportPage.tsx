@@ -11,6 +11,7 @@ import { CookbookPicker, isChoiceValid, resolveCookbook, type CookbookChoice } f
 import { Page } from '../ui/ui';
 import { parseImport, type RecipeData } from './parse';
 import { IMPORT_PROMPT } from './prompt';
+import { NutritionCard } from '../nutrition/NutritionCard';
 
 export function ImportPage() {
   const navigate = useNavigate();
@@ -25,6 +26,10 @@ export function ImportPage() {
   const effectiveChoice: CookbookChoice = choice ?? { value: firstBookId ?? 'none', newTitle: '' };
 
   const result = useMemo(() => (text.trim() ? parseImport(text) : null), [text]);
+  // Nutrition is an estimate by the AI: saving needs a look at it first. Bound to the text, so new input asks again.
+  const [checkedFor, setCheckedFor] = useState<string | null>(null);
+  const needsCheck = !!result?.recipes.some((r) => r.nutrition);
+  const nutritionChecked = !needsCheck || checkedFor === text;
   const resultRef = useRef<HTMLDivElement>(null);
   const hasResult = !!result;
   useEffect(() => {
@@ -38,7 +43,7 @@ export function ImportPage() {
   }, [copied]);
 
   const save = async () => {
-    if (!result?.recipes.length || !isChoiceValid(effectiveChoice)) return;
+    if (!result?.recipes.length || !isChoiceValid(effectiveChoice) || !nutritionChecked) return;
     setSaving(true);
     try {
       const cookbookId = await resolveCookbook(effectiveChoice);
@@ -134,7 +139,7 @@ export function ImportPage() {
             ))}
             {result.warnings.length > 0 && (
               <Message kind="warning">
-                <span className="font-medium">Automatisch ergänzt, später im Rezept änderbar:</span>
+                <span className="font-medium">Bitte ansehen, später im Rezept änderbar:</span>
                 <ul className="mt-1 list-disc pl-5">
                   {result.warnings.map((w) => (
                     <li key={w}>{w}</li>
@@ -149,11 +154,24 @@ export function ImportPage() {
                     <Preview key={i} recipe={r} />
                   ))}
                 </ul>
+                {needsCheck && (
+                  <label className="mb-4 flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-bg p-3 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={checkedFor === text}
+                      onChange={(e) => setCheckedFor(e.target.checked ? text : null)}
+                      className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]"
+                    />
+                    <span>
+                      <span className="font-medium">Nährwerte geprüft.</span> Die Werte pro Portion sind von der KI geschätzt. Sie stehen in der Vorschau oben (Rezept antippen) und lassen sich später im Rezept ändern.
+                    </span>
+                  </label>
+                )}
                 <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto]">
                   <CookbookPicker choice={effectiveChoice} onChange={setChoice} />
                   <button
                     type="button"
-                    disabled={saving || !isChoiceValid(effectiveChoice)}
+                    disabled={saving || !isChoiceValid(effectiveChoice) || !nutritionChecked}
                     onClick={() => void save()}
                     className="min-h-12 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:brightness-110 disabled:opacity-40"
                   >
@@ -202,11 +220,15 @@ function Preview({ recipe }: { recipe: RecipeData }) {
           <span className="font-semibold">{recipe.title}</span>
           <span className="text-sm text-muted">
             {CATEGORY_LABEL[recipe.category]} · {recipe.servings} Portionen · {formatMinutes(recipe.prepMinutes + recipe.cookMinutes)} ·{' '}
-            {recipe.ingredients.length} Zutaten · {recipe.steps.length} Schritte
+            {recipe.ingredients.length} Zutaten · {recipe.steps.length} Schritte ·{' '}
+            {recipe.nutrition ? `${recipe.nutrition.kcal} kcal pro Portion` : 'ohne Nährwerte'}
           </span>
         </summary>
         <div className="grid gap-6 border-t border-border p-4 md:grid-cols-[minmax(14rem,18rem)_1fr]">
-          <Ingredients recipe={{ ...recipe, id: 0, createdAt: 0 }} factor={1} />
+          <div>
+            <Ingredients recipe={{ ...recipe, id: 0, createdAt: 0 }} factor={1} />
+            {recipe.nutrition && <NutritionCard nutrition={recipe.nutrition} servings={recipe.servings} />}
+          </div>
           <ol className="flex list-decimal flex-col gap-2 pl-5">
             {recipe.steps.map((s, i) => (
               <li key={i}>

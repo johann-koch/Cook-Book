@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { CalendarPlus, ChefHat, Clock, Dumbbell, Gauge, Lightbulb, Minus, Pencil, Plus, Trophy } from 'lucide-react';
 import { formatClock } from '../timers/timers';
+import { NutritionCard } from '../nutrition/NutritionCard';
 import { AddToPlan } from '../plans/AddToPlan';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
@@ -123,6 +124,7 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
             <ServingsStepper value={servings} onChange={setServings} />
           </div>
           <Ingredients recipe={recipe} factor={factor} />
+          {recipe.nutrition && <NutritionCard nutrition={recipe.nutrition} servings={servings} />}
         </aside>
 
         <section aria-labelledby="h-steps">

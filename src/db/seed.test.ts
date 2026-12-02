@@ -10,6 +10,11 @@ describe('seed data', () => {
     expect(SEED_RECIPES.filter((r) => !r.trainer?.targetMinutes)).toEqual([]);
     expect(new Set(SEED_RECIPES.map((r) => r.title)).size).toBe(SEED_RECIPES.length);
   });
+
+  it('has nutrition per serving for every recipe', () => {
+    expect(SEED_RECIPES.filter((r) => !r.nutrition)).toEqual([]);
+    expect(SEED_RECIPES.find((r) => r.title === 'Teriyaki-Lachs')!.tags).toContain('high protein');
+  });
 });
 
 describe('seedIfEmpty', () => {
@@ -49,6 +54,24 @@ describe('seedIfEmpty', () => {
     expect((await db.recipes.get(soupId))!.steps).toEqual([{ text: 'Eigener Ablauf' }]);
     expect(await db.recipes.where('title').equals('Hummus').count()).toBe(1);
     expect(await db.cookbooks.where('title').equals('Starter').count()).toBe(0);
+    expect(await db.recipes.count()).toBe(SEED_RECIPES.length);
+  });
+
+  it('upgrades a version 2 database: adds nutrition and the new tags, keeps own values and removed tags', async () => {
+    await seedIfEmpty();
+    const dal = (await db.recipes.where('title').equals('Rote-Linsen-Dal').first())!;
+    const hummus = (await db.recipes.where('title').equals('Hummus').first())!;
+    const strip = (tags: string[]) => tags.filter((t) => !['onepot', 'meal prep', 'glutenfrei', 'laktosefrei', 'high protein', 'low calorie'].includes(t));
+    await db.recipes.update(dal.id, { nutrition: undefined, tags: strip(dal.tags).filter((t) => t !== 'vegan') });
+    await db.recipes.update(hummus.id, { nutrition: { kcal: 1, protein: 0, carbs: 0, fat: 0, note: 'Meins' }, tags: strip(hummus.tags) });
+    await db.meta.put({ key: 'seedVersion', value: 2 });
+
+    await seedIfEmpty();
+    const newDal = (await db.recipes.get(dal.id))!;
+    expect(newDal.nutrition).toEqual(dal.nutrition);
+    expect(newDal.tags).toEqual(expect.arrayContaining(['onepot', 'meal prep', 'glutenfrei']));
+    expect(newDal.tags).not.toContain('vegan');
+    expect((await db.recipes.get(hummus.id))!.nutrition?.note).toBe('Meins');
     expect(await db.recipes.count()).toBe(SEED_RECIPES.length);
   });
 });

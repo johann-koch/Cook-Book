@@ -10,13 +10,8 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 ## Tags
 - (C) Tag-Filter im Generator ("nur high protein", "keine Aufläufe").
 - (C) Tags umbenennen/zusammenführen auf der Einstellungsseite (z. B. "lowcarb" und "low carb").
-- (C) Startrezepte um Vorgabe-Tags ergänzen (onepot, high protein ...), zusammen mit den Nährwerten.
 
 ## Nährwerte
-- (N) Nährwerte für alle Rezepte, auch für die Startrezepte: kcal, Eiweiß, Kohlenhydrate, Fett (optional Ballaststoffe, Zucker, Salz).
-- (N) Anzeige immer **pro Portion**, passend zur gewählten Portionszahl (Gesamtmenge wird skaliert, pro Portion bleibt gleich).
-- (N) Prompt: KI berechnet pro Zutat aus der tatsächlichen Menge und teilt durch die Portionen; Rechenweg kurz mitliefern, damit er geprüft werden kann. Werte als "geschätzt" kennzeichnen.
-- (N) Beim Import Nährwerte anzeigen und bestätigen lassen (Plausibilitätsprüfung: kcal ≈ 4·Eiweiß + 4·KH + 9·Fett; Warnung bei starker Abweichung oder unrealistischen Werten pro Portion).
 - (C) Im Wochenplan Tagessumme pro Person; Generator-Option "max. kcal pro Tag" oder "high protein bevorzugen".
 
 ## Einstellungen (eigene Seite)
@@ -55,5 +50,6 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 - Android: App als Teilen-Ziel registrieren (Web Share Target), damit "Teilen an Kochbuch" aus WhatsApp direkt importiert. iOS unterstützt das für Web-Apps nicht.
 
 ## Erledigt
+- Nährwerte pro Portion: in allen Startrezepten (aus Zutatenmengen berechnet), in der Prompt mit Rechenweg, Plausibilitätsprüfung, Bestätigung beim Import, Editor-Felder. Startrezepte haben jetzt auch die Vorgabe-Tags.
 - Tags: Vorgaben plus eigene, gelten datenbankweit (auch aus Importen), Auswahl-Chips im Editor, Filter in der Rezeptliste, Vorgaben in der Prompt.
 - Timer im Hintergrund: Bildschirm bleibt an, Systemmitteilung, Hinweis zu Tastensperre.

@@ -1,7 +1,8 @@
-import { CATEGORY_LABEL, type Category, type Difficulty, type Ingredient, type Recipe, type Step, type Trainer } from '../db/db';
+import { CATEGORY_LABEL, type Category, type Nutrition, type Difficulty, type Ingredient, type Recipe, type Step, type Trainer } from '../db/db';
 import { categoryFromText } from '../recipes/categories';
 import { isUnitCode, normalizeUnit } from '../recipes/units';
 import { normalizeTags } from '../tags/presets';
+import { checkNutrition } from '../nutrition/nutrition';
 
 export type RecipeData = Omit<Recipe, 'id' | 'cookbookId' | 'createdAt'>;
 
@@ -142,6 +143,36 @@ function parseTrainer(v: unknown): Trainer | undefined {
   return empty ? undefined : trainer;
 }
 
+const NUTRIENT_KEYS: Record<Exclude<keyof Nutrition, 'note'>, string[]> = {
+  kcal: ['kcal', 'calories', 'kalorien', 'energie', 'energy', 'energie_kcal'],
+  protein: ['protein', 'eiweiss', 'eiweiß', 'protein_g', 'eiweiss_g'],
+  carbs: ['carbs', 'kohlenhydrate', 'carbohydrates', 'kh', 'carbs_g', 'kohlenhydrate_g'],
+  fat: ['fat', 'fett', 'fat_g', 'fett_g'],
+  fiber: ['fiber', 'fibre', 'ballaststoffe', 'fiber_g'],
+  sugar: ['sugar', 'zucker', 'sugar_g'],
+  salt: ['salt', 'salz', 'salt_g'],
+};
+
+/** Values per serving. Incomplete or implausible values are reported; incomplete ones are dropped. */
+function parseNutrition(v: unknown, name: string, warnings: string[]): Nutrition | undefined {
+  if (!isObj(v)) return undefined;
+  const values: Partial<Record<keyof typeof NUTRIENT_KEYS, number>> = {};
+  for (const [key, aliases] of Object.entries(NUTRIENT_KEYS) as [keyof typeof NUTRIENT_KEYS, string[]][]) {
+    const n = parseNumber(pick(v, ...aliases));
+    if (n !== undefined && n >= 0) values[key] = Math.round(n * 10) / 10;
+  }
+  const { kcal, protein, carbs, fat, ...optional } = values;
+  if (kcal === undefined || protein === undefined || carbs === undefined || fat === undefined) {
+    warnings.push(`${name}: Nährwerte unvollständig (kcal, Eiweiß, Kohlenhydrate und Fett nötig), nicht übernommen.`);
+    return undefined;
+  }
+  const nutrition: Nutrition = { kcal: Math.round(kcal), protein, carbs, fat, ...optional };
+  const note = str(pick(v, 'note', 'rechenweg', 'calculation', 'basis', 'hinweis'));
+  if (note) nutrition.note = note;
+  for (const problem of checkNutrition(nutrition)) warnings.push(`${name}: Nährwerte prüfen. ${problem}`);
+  return nutrition;
+}
+
 /** Validates one recipe object. Pushes messages, returns undefined when unusable. */
 export function parseRecipe(o: unknown, label: string, errors: string[], warnings: string[]): RecipeData | undefined {
   if (!isObj(o)) {
@@ -198,6 +229,8 @@ export function parseRecipe(o: unknown, label: string, errors: string[], warning
   if (source) recipe.source = source;
   const trainer = parseTrainer(pick(o, 'trainer', 'kochtrainer', 'coach'));
   if (trainer) recipe.trainer = trainer;
+  const nutrition = parseNutrition(pick(o, 'nutrition', 'naehrwerte', 'nährwerte', 'nutrition_per_serving'), name, warnings);
+  if (nutrition) recipe.nutrition = nutrition;
   return recipe;
 }
 

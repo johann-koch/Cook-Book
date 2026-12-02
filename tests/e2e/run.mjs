@@ -97,6 +97,9 @@ for (const vp of VIEWPORTS) {
   const small = await smallTargets();
   check('touch targets >= 44px', small.length === 0, small.join(', '));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe.png` });
+  check('recipe shows nutrition', await page.evaluate(() => document.body.innerText.includes('Nährwerte pro Portion')));
+  await page.evaluate(() => document.getElementById('h-nutrition')?.scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe-nutrition.png` });
 
   await page.locator('a ::-p-text(Kochmodus starten)').click();
   await page.waitForFunction(() => document.body.innerText.includes('Schritt 1 von 7'));
@@ -227,6 +230,8 @@ for (const vp of VIEWPORTS) {
   await noOverflow('editor');
   const smallEditor = await smallTargets();
   check('editor touch targets >= 44px', smallEditor.length === 0, smallEditor.join(', '));
+  await page.evaluate(() => [...document.querySelectorAll('h2')].find((h) => h.textContent === 'Nährwerte pro Portion')?.scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor-nutrition.png` });
   await page.evaluate(() => document.getElementById('tags-label')?.scrollIntoView({ block: 'center' }));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor-tags.png` });
   await page.evaluate(() => [...document.querySelectorAll('h2')].find((h) => h.textContent === 'Zutaten')?.scrollIntoView());

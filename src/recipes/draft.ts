@@ -1,4 +1,5 @@
-import type { Category, Difficulty, Recipe, Step, Trainer } from '../db/db';
+import type { Category, Difficulty, Nutrition, Recipe, Step, Trainer } from '../db/db';
+import { NUTRIENTS, type NutrientKey } from '../nutrition/nutrition';
 import { parseNumber, type RecipeData } from '../import/parse';
 import { normalizeUnit } from './units';
 import { unitLabel } from '../i18n/labels';
@@ -18,6 +19,8 @@ export interface Draft {
   ingredients: { amount: string; unit: string; name: string; note: string; group: string }[];
   steps: DraftStep[];
   trainer: { targetMinutes: string; skills: string; miseEnPlace: string; workflow: string; progression: string };
+  /** Per serving; all empty = no values. */
+  nutrition: Record<NutrientKey | 'note', string>;
 }
 
 export type CoachField = 'technique' | 'mistake' | 'speed' | 'check';
@@ -27,6 +30,7 @@ export type DraftStep = { text: string; minutes: string; tip: string } & Record<
 export const emptyIngredient = () => ({ amount: '', unit: '', name: '', note: '', group: '' });
 export const emptyStep = (): DraftStep => ({ text: '', minutes: '', tip: '', technique: '', mistake: '', speed: '', check: '' });
 const emptyTrainer = () => ({ targetMinutes: '', skills: '', miseEnPlace: '', workflow: '', progression: '' });
+const emptyNutrition = (): Draft['nutrition'] => ({ kcal: '', protein: '', carbs: '', fat: '', fiber: '', sugar: '', salt: '', note: '' });
 
 export function emptyDraft(): Draft {
   return {
@@ -42,6 +46,7 @@ export function emptyDraft(): Draft {
     ingredients: [emptyIngredient()],
     steps: [emptyStep()],
     trainer: emptyTrainer(),
+    nutrition: emptyNutrition(),
   };
 }
 
@@ -84,6 +89,9 @@ export function toDraft(r: Recipe): Draft {
           progression: r.trainer.progression.join('\n'),
         }
       : emptyTrainer(),
+    nutrition: r.nutrition
+      ? { ...emptyNutrition(), ...Object.fromEntries(NUTRIENTS.map(({ key }) => [key, numText(r.nutrition![key])])), note: r.nutrition.note ?? '' }
+      : emptyNutrition(),
   };
 }
 
@@ -103,6 +111,7 @@ export function fromDraft(d: Draft): { recipe?: RecipeData; problems: string[] }
   if (!steps.length) problems.push('Mindestens ein Schritt fehlt.');
   const servings = parseNumber(d.servings);
   if (!servings || servings < 1) problems.push('Portionen müssen mindestens 1 sein.');
+  const nutrition = nutritionFromDraft(d.nutrition, problems);
   if (problems.length) return { problems };
 
   const ingredients = d.ingredients
@@ -140,6 +149,27 @@ export function fromDraft(d: Draft): { recipe?: RecipeData; problems: string[] }
   };
   const target = parseNumber(d.trainer.targetMinutes);
   if (target) trainer.targetMinutes = Math.round(target);
+  if (nutrition) recipe.nutrition = nutrition;
   if (target || trainer.skills.length || trainer.miseEnPlace.length || trainer.workflow.length || trainer.progression.length) recipe.trainer = trainer;
   return { recipe, problems };
+}
+
+function nutritionFromDraft(n: Draft['nutrition'], problems: string[]): Nutrition | undefined {
+  if (NUTRIENTS.every(({ key }) => !n[key].trim()) && !n.note.trim()) return undefined;
+  const value = (key: NutrientKey) => {
+    const v = parseNumber(n[key]);
+    return v === undefined || v < 0 ? undefined : Math.round(v * 10) / 10;
+  };
+  const [kcal, protein, carbs, fat] = (['kcal', 'protein', 'carbs', 'fat'] as const).map(value);
+  if (kcal === undefined || protein === undefined || carbs === undefined || fat === undefined) {
+    problems.push('Nährwerte: Kalorien, Eiweiß, Kohlenhydrate und Fett angeben oder alle leeren.');
+    return undefined;
+  }
+  const nutrition: Nutrition = { kcal: Math.round(kcal), protein, carbs, fat };
+  for (const key of ['fiber', 'sugar', 'salt'] as const) {
+    const v = value(key);
+    if (v !== undefined) nutrition[key] = v;
+  }
+  if (n.note.trim()) nutrition.note = n.note.trim();
+  return nutrition;
 }
