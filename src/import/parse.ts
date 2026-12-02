@@ -3,6 +3,7 @@ import { categoryFromText } from '../recipes/categories';
 import { isUnitCode, normalizeUnit } from '../recipes/units';
 import { normalizeTags } from '../tags/presets';
 import { checkNutrition } from '../nutrition/nutrition';
+import { normalizeIngredients } from '../ingredients/ingredients';
 
 export type RecipeData = Omit<Recipe, 'id' | 'cookbookIds' | 'createdAt' | 'photo'>;
 
@@ -181,7 +182,7 @@ export function parseRecipe(o: unknown, label: string, errors: string[], warning
   }
   const title = str(pick(o, 'titel', 'title', 'name'));
   const name = title ? `„${title}“` : label;
-  const ingredients = list(pick(o, 'zutaten', 'ingredients')).map(parseIngredient).filter((i) => i !== undefined);
+  const ingredients = normalizeIngredients(list(pick(o, 'zutaten', 'ingredients')).map(parseIngredient).filter((i) => i !== undefined));
   const steps = list(pick(o, 'schritte', 'zubereitung', 'steps', 'instructions')).map(parseStep).filter((s) => s !== undefined);
 
   const missing = [!title && 'Titel', steps.length === 0 && 'Schritte'].filter(Boolean);

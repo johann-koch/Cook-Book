@@ -26,3 +26,38 @@ describe('database upgrade from v1', () => {
     expect((await db.plans.toArray())[0]!.days).toEqual([0, 1, 2]);
   });
 });
+
+describe('database upgrade to v6', () => {
+  it('writes every ingredient as one product in the catalog spelling', async () => {
+    db.close();
+    await Dexie.delete('cookbook-db');
+    const old = new Dexie('cookbook-db');
+    old.version(5).stores({
+      cookbooks: '++id, title, createdAt',
+      recipes: '++id, *cookbookIds, category, title, *tags, createdAt',
+      plans: '++id, name, createdAt',
+      planEntries: '++id, planId, recipeId, [planId+day+meal]',
+      shopping: '++id, planId, [planId+key]',
+      photos: 'recipeId',
+    });
+    await old.table('recipes').add({
+      title: 'Alt',
+      category: 'main',
+      tags: [],
+      cookbookIds: [],
+      ingredients: [{ name: 'Eier, zimmerwarm', amount: 2, unit: 'pc' }, { name: 'Milch/Schlagsahne', amount: 1, unit: 'tbsp' }, { name: 'Salz und Pfeffer' }],
+      steps: [{ text: 'x' }],
+      createdAt: 1,
+    });
+    old.close();
+
+    await db.open();
+    const r = (await db.recipes.toArray())[0]!;
+    expect(r.ingredients).toEqual([
+      { name: 'Ei', amount: 2, unit: 'pc', note: 'zimmerwarm' },
+      { name: 'Milch', amount: 1, unit: 'tbsp', note: 'oder Schlagsahne' },
+      { name: 'Salz' },
+      { name: 'Pfeffer' },
+    ]);
+  });
+});

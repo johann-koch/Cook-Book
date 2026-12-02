@@ -26,8 +26,8 @@ describe('ShoppingPage', () => {
     const shop = within((await screen.findByRole('heading', { name: /Einkaufen/ })).closest('section')!);
     // Carbonara for 4 instead of 2.
     expect(shop.getByRole('checkbox', { name: /400 g Spaghetti/ })).toBeInTheDocument();
-    // 2 eggs (pancakes, 4 servings as written) + 2 x 1 egg (carbonara doubled).
-    expect(shop.getByRole('checkbox', { name: /^4 Stk Ei,/ })).toHaveTextContent('Fluffige Pancakes, Spaghetti Carbonara');
+    // Carbonara doubled: 2 x (3 yolks + 1 egg); pancakes as written: 2 eggs. Yolks are bought as eggs.
+    expect(shop.getByRole('checkbox', { name: /^10 Eier,/ })).toHaveTextContent('Fluffige Pancakes, Spaghetti Carbonara');
     const staples = within(screen.getByRole('heading', { name: /Vorrat prüfen/ }).closest('section')!);
     expect(staples.getByRole('checkbox', { name: /Salz/ })).toBeInTheDocument();
 

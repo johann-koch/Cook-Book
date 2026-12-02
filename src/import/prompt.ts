@@ -1,6 +1,7 @@
 import { lang as appLang, type Lang } from '../i18n/i18n';
 import { CATEGORIES, LABELS, UNITS } from '../i18n/labels';
 import { TAG_PRESETS } from '../tags/presets';
+import { PRODUCTS } from '../ingredients/ingredients';
 
 /*
  * One prompt per language. All prompts ask for the same JSON shape with English keys,
@@ -22,7 +23,7 @@ const EXAMPLE_DE = {
   tags: ['vegetarisch', 'schnell'],
   nutrition: { kcal: 226, protein: 14.3, carbs: 0.8, fat: 18.4, note: 'Eier 220 g: 341 kcal; Butter 15 g: 111 kcal; Summe 452 kcal geteilt durch 2 Portionen' },
   ingredients: [
-    { amount: 4, unit: 'Stk', name: 'Eier' },
+    { amount: 4, unit: 'Stk', name: 'Ei' },
     { amount: 1, unit: 'EL', name: 'Butter' },
     { name: 'Salz' },
     { name: 'Schnittlauch', note: 'in Röllchen' },
@@ -81,7 +82,10 @@ const EXAMPLE_EN = {
   },
 };
 
-const de = `Du wandelst Rezepte in ein festes JSON-Format für eine Kochbuch-App um. Die App hat einen Kochmodus für Anfänger und einen Kochtrainer, der Fortgeschrittene besser und schneller macht.
+/** Catalog names, for when there is no database (tests, first start). */
+const CATALOG_NAMES = PRODUCTS.filter((p) => !p.skip).map((p) => p.name);
+
+const de = (names: readonly string[]) => `Du wandelst Rezepte in ein festes JSON-Format für eine Kochbuch-App um. Die App hat einen Kochmodus für Anfänger und einen Kochtrainer, der Fortgeschrittene besser und schneller macht.
 
 AUFGABE
 Lies das Rezept (oder die Rezepte) am Ende dieser Nachricht und gib es als JSON zurück.
@@ -102,7 +106,7 @@ FELDER
 - difficulty: 1 = einfach, 2 = mittel, 3 = anspruchsvoll.
 - tags: 2 bis 6 kurze Stichworte in Kleinbuchstaben. Nimm zuerst alle passenden aus dieser Liste (genau so geschrieben): ${TAG_PRESETS.de.join(', ')}. Ergänze bei Bedarf eigene, z. B. Küche (italienisch) oder Hauptzutat (pilze).
 - source: Buchtitel und Seite, falls im Text genannt, sonst weglassen.
-- ingredients: Liste. Jede Zutat: amount (Zahl mit Punkt als Dezimaltrenner, z. B. 0.5; weglassen bei 'nach Geschmack'), unit (eine von: ${unitList('de')}; weglassen wenn keine), name (nur die Zutat, z. B. 'Zwiebel'), note (optional, z. B. 'fein gewürfelt'), group (optional, nur wenn das Rezept Zutaten in Abschnitte teilt, z. B. 'Für die Soße').
+- ingredients: Liste. Jede Zutat: amount (Zahl mit Punkt als Dezimaltrenner, z. B. 0.5; weglassen bei 'nach Geschmack'), unit (eine von: ${unitList('de')}; weglassen wenn keine), name (genau eine Zutat, siehe ZUTATEN), note (optional, z. B. 'fein gewürfelt'), group (optional, nur wenn das Rezept Zutaten in Abschnitte teilt, z. B. 'Für die Soße').
 - steps: Liste in der richtigen Reihenfolge. Jeder Schritt:
   - text: die Anweisung.
   - minutes: optional, nur wenn man in diesem Schritt eine Zeit abwarten muss (Kochen, Backen, Ruhen). Die App macht daraus einen Timer.
@@ -118,6 +122,17 @@ FELDER
   - mise_en_place: Liste, was man vorbereitet, bevor der Herd an ist.
   - workflow: Liste mit Hinweisen zu Reihenfolge und paralleler Arbeit, die Zeit sparen.
   - progression: Liste, wie man sich beim nächsten Mal steigern kann.
+
+ZUTATEN (wichtig, daraus entsteht die Einkaufsliste)
+- name ist genau EINE Zutat in ihrer Grundform, wie auf einem Einkaufszettel. Alles andere kommt in note: Zubereitung ('fein gewürfelt'), Zustand ('zimmerwarm', 'vom Vortag'), Sorte ('mehligkochend', 'Type 405'), 'optional'.
+- Keine Alternativen im name: aus 'Milch oder Sahne' oder 'Milch/Sahne' wird name 'Milch', note 'oder Schlagsahne'.
+- Nie zwei Zutaten in einem Eintrag: 'Salz und Pfeffer' sind zwei Einträge.
+- name in der Einzahl ('Zwiebel', 'Karotte'), auch bei mehreren Stück; die App setzt die Mehrzahl selbst.
+- Eier immer mit unit 'Stk': ganze Eier 'Ei', nur Dotter 'Eigelb', nur Eiklar 'Eiweiß'. Die App rechnet daraus die Eier für den Einkauf.
+- Konserven mit unit 'Dose' und dem Namen aus der Liste ('gehackte Tomaten', 'Kichererbsen'); frische Tomaten in g oder Stk als 'Tomate'.
+- Jede Zutat nur einmal pro Rezept, außer sie steht in verschiedenen Gruppen.
+- Diese Namen kennt die App schon. Passt eine Zutat zu einem davon, verwende ihn genau so geschrieben. Nur wenn keiner passt, nimm einen neuen, kurzen Namen:
+${names.join(', ')}
 
 REGELN
 - Rechne Cups, Unzen und Fahrenheit in g, ml und °C um. Ist das Original in einer anderen Sprache, übersetze es ins Deutsche.
@@ -154,7 +169,7 @@ FIELDS
 - difficulty: 1 = easy, 2 = medium, 3 = advanced.
 - tags: 2 to 6 short lowercase keywords. First take every fitting one from this list (spelled exactly like this): ${TAG_PRESETS.en.join(', ')}. Add your own if useful, e.g. cuisine (italian) or main ingredient (mushrooms).
 - source: book title and page if mentioned in the text, otherwise omit.
-- ingredients: list. Each ingredient: amount (number with a decimal point, e.g. 0.5; omit for 'to taste'), unit (one of: ${unitList('en')}; omit if none), name (just the ingredient, e.g. 'onion'), note (optional, e.g. 'finely diced'), group (optional, only if the recipe splits ingredients into sections, e.g. 'For the sauce').
+- ingredients: list. Each ingredient: amount (number with a decimal point, e.g. 0.5; omit for 'to taste'), unit (one of: ${unitList('en')}; omit if none), name (exactly one ingredient in its basic form, singular, e.g. 'onion'; alternatives and descriptions go into note, 'salt and pepper' are two entries), note (optional, e.g. 'finely diced' or 'or cream'), group (optional, only if the recipe splits ingredients into sections, e.g. 'For the sauce').
 - steps: list in the correct order. Each step:
   - text: the instruction.
   - minutes: optional, only if this step involves waiting for a time (cooking, baking, resting). The app turns it into a timer.
@@ -185,7 +200,12 @@ ${JSON.stringify(EXAMPLE_EN)}
 RECIPE TEXT
 `;
 
-export const PROMPTS: Record<Lang, string> = { de, en };
+/** The prompt for a language; `names` are the ingredient names the app already uses (German only, see knownIngredientNames). */
+export function buildPrompt(language: Lang, names: readonly string[] = CATALOG_NAMES): string {
+  return language === 'de' ? de(names) : en;
+}
 
-/** The prompt shown in the app: only the one in the app language. */
-export const IMPORT_PROMPT = PROMPTS[appLang];
+export const PROMPTS: Record<Lang, string> = { de: buildPrompt('de'), en: buildPrompt('en') };
+
+/** The prompt shown in the app, in the app language, with the given ingredient names. */
+export const importPrompt = (names?: readonly string[]) => buildPrompt(appLang, names);

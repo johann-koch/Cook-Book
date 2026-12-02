@@ -10,13 +10,16 @@ import { canReadClipboard, copyText } from '../ui/clipboard';
 import { CookbookPicker, isChoiceValid, resolveCookbook, type CookbookChoice } from '../ui/CookbookPicker';
 import { Page } from '../ui/ui';
 import { parseImport, type RecipeData } from './parse';
-import { IMPORT_PROMPT } from './prompt';
+import { importPrompt } from './prompt';
+import { knownIngredientNames } from '../ingredients/known';
 import { NutritionCard } from '../nutrition/NutritionCard';
 
 export function ImportPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null);
+  const names = useLiveQuery(knownIngredientNames, []);
+  const prompt = useMemo(() => importPrompt(names), [names]);
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
   const firstBookId = useLiveQuery(async () => (await db.cookbooks.orderBy('createdAt').first())?.id ?? 'new', []);
@@ -83,7 +86,7 @@ export function ImportPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={async () => setCopied((await copyText(IMPORT_PROMPT)) ? 'ok' : 'fail')}
+              onClick={async () => setCopied((await copyText(prompt)) ? 'ok' : 'fail')}
               className="flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:brightness-110"
             >
               {copied === 'ok' ? <Check size={20} aria-hidden /> : <Copy size={20} aria-hidden />}
@@ -94,7 +97,7 @@ export function ImportPage() {
           <details className="mt-3" open={copied === 'fail'}>
             <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent">Prompt ansehen</summary>
             <pre className="max-h-72 overflow-auto rounded-xl bg-bg p-3 text-xs leading-relaxed break-words whitespace-pre-wrap select-all">
-              {IMPORT_PROMPT}
+              {prompt}
             </pre>
           </details>
         </StepCard>

@@ -10,7 +10,8 @@ import { fieldClass } from '../ui/CookbookPicker';
 import { copyText } from '../ui/clipboard';
 import { BackButton, Empty, Page } from '../ui/ui';
 import { addManualItem, removeManualItem, resetChecks, setChecked } from './actions';
-import { buildShoppingList, shoppingText } from './list';
+import { aisleOf, buildShoppingList, shoppingText } from './list';
+import { AISLES, AISLE_ORDER, type Aisle } from '../ingredients/ingredients';
 
 interface Row {
   id: string;
@@ -21,6 +22,7 @@ interface Row {
   checked: boolean;
   manual: boolean;
   staple?: boolean;
+  aisle: Aisle;
   /** Database id of a manual item, for deleting it. */
   itemId?: number;
 }
@@ -46,11 +48,12 @@ export function ShoppingPage() {
       checked: checked.has(l.key),
       manual: false,
       staple: l.staple,
+      aisle: l.aisle,
     }));
     const manual: Row[] = items
       .filter((i) => i.manual)
-      .map((i) => ({ id: `m:${i.id}`, key: i.key, name: i.key, quantity: '', detail: 'Eigener Eintrag', checked: i.checked, manual: true, itemId: i.id }));
-    const all = [...generated, ...manual].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+      .map((i) => ({ id: `m:${i.id}`, key: i.key, name: i.key, quantity: '', detail: 'Eigener Eintrag', checked: i.checked, manual: true, itemId: i.id, aisle: aisleOf(i.key) }));
+    const all = [...generated, ...manual].sort((a, b) => AISLE_ORDER.indexOf(a.aisle) - AISLE_ORDER.indexOf(b.aisle) || a.name.localeCompare(b.name, 'de'));
     return {
       open: all.filter((r) => !r.checked && !r.staple),
       staples: all.filter((r) => !r.checked && r.staple),
@@ -148,9 +151,23 @@ export function ShoppingPage() {
 
       {open.length > 0 && (
         <Section title="Einkaufen" count={open.length}>
-          {open.map((r) => (
-            <Item key={r.id} row={r} onToggle={toggle} />
-          ))}
+          {AISLE_ORDER.map((aisle) => {
+            const rows = open.filter((r) => r.aisle === aisle);
+            if (!rows.length) return null;
+            return (
+              <li key={aisle} className="contents">
+                <h3 className="col-span-full mt-3 flex items-center gap-2 text-sm font-semibold first:mt-0">
+                  {AISLES[aisle]}
+                  <span className="h-px flex-1 bg-border" aria-hidden />
+                </h3>
+                <ul className="col-span-full grid gap-1 lg:grid-cols-2">
+                  {rows.map((r) => (
+                    <Item key={r.id} row={r} onToggle={toggle} />
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
         </Section>
       )}
       {staples.length > 0 && (

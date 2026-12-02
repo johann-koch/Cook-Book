@@ -20,6 +20,7 @@ import { TagPicker } from '../tags/TagPicker';
 import { NutritionFields } from '../nutrition/NutritionFields';
 import { PhotoField } from '../photos/PhotoViews';
 import { savePhoto, type PhotoData } from '../photos/photos';
+import { knownIngredientNames } from '../ingredients/known';
 
 /** Same look as fieldClass, but the width is set per field. */
 const rowField = `${fieldClass.replace('w-full ', '')} bg-bg px-3`;
@@ -49,6 +50,7 @@ export function RecipeEditorPage() {
 function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: number | 'none' | 'new' }) {
   const navigate = useNavigate();
   const [draft, setDraft] = useState<Draft>(() => (recipe ? toDraft(recipe) : emptyDraft()));
+  const ingredientNames = useLiveQuery(knownIngredientNames, []);
   const [book, setBook] = useState<CookbookChoice>({ value: initialBook, newTitle: '' });
   const [problems, setProblems] = useState<string[]>([]);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -173,6 +175,11 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
               <option key={u} value={unitLabel(u)} />
             ))}
           </datalist>
+          <datalist id="ingredient-names">
+            {ingredientNames?.map((n) => (
+              <option key={n} value={n} />
+            ))}
+          </datalist>
           <ul className="flex flex-col gap-3">
             {draft.ingredients.map((ing, i) => (
               // Narrow: name on its own line, then amount/unit/note, then group/actions. lg: one line.
@@ -199,6 +206,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
                 <input
                   aria-label={`Zutat ${i + 1}`}
                   placeholder="Zutat"
+                  list="ingredient-names"
                   value={ing.name}
                   onChange={(e) => updateList('ingredients', i, { name: e.target.value })}
                   className={`${rowField} col-span-3 row-start-1 w-full min-w-0 lg:col-span-1 lg:row-start-auto`}

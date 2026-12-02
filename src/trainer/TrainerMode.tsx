@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, Check, ChevronLeft, ChevronRight, Eye, Gauge, Hand, ListChecks, Pause, Play, Rocket, Target, Trophy, X, Zap } from 'lucide-react';
 import { db, type CookSession, type Recipe, type Step } from '../db/db';
-import { formatMinutes, formatQuantity } from '../recipes/format';
+import { formatMinutes, formatQuantity, ingredientLabel } from '../recipes/format';
 import { Ingredients } from '../recipes/RecipePage';
 import { useWakeLock } from '../timers/wakeLock';
 import { useSettings } from '../settings/settings';
@@ -117,7 +117,7 @@ function Briefing({
   const t = recipe.trainer;
   const best = sessions.length ? Math.min(...sessions.map((s) => s.totalSeconds)) : undefined;
   const last = [...sessions].sort((a, b) => b.startedAt - a.startedAt)[0];
-  const prep = t?.miseEnPlace.length ? t.miseEnPlace : recipe.ingredients.map((i) => [formatQuantity(i, servings / recipe.servings), i.name].filter(Boolean).join(' '));
+  const prep = t?.miseEnPlace.length ? t.miseEnPlace : recipe.ingredients.map((i) => [formatQuantity(i, servings / recipe.servings), ingredientLabel(i, servings / recipe.servings)].filter(Boolean).join(' '));
   const [done, setDone] = useState<Set<number>>(new Set());
   const toggle = (i: number) => setDone((d) => new Set(d.has(i) ? [...d].filter((x) => x !== i) : [...d, i]));
 

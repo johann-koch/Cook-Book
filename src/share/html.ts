@@ -1,5 +1,5 @@
 import { CATEGORY_LABEL, DAY_LONG, MEAL_LABEL, MEALS } from '../db/db';
-import { formatMinutes, formatQuantity } from '../recipes/format';
+import { formatMinutes, formatQuantity, ingredientLabel } from '../recipes/format';
 import { buildShoppingList } from '../shopping/list';
 import { formatNutrient } from '../nutrition/nutrition';
 import type { PackageRecipe, SharePackage } from './package';
@@ -16,7 +16,7 @@ const KIND_LABEL: Record<SharePackage['kind'], string> = {
 
 function recipeHtml(r: PackageRecipe): string {
   const meta = [CATEGORY_LABEL[r.category], formatMinutes(r.prepMinutes + r.cookMinutes), `${r.servings} Portionen`].join(' · ');
-  const ingredients = r.ingredients.map((i) => `<li>${esc([formatQuantity(i), i.name].filter(Boolean).join(' '))}${i.note ? ` <small>(${esc(i.note)})</small>` : ''}</li>`).join('');
+  const ingredients = r.ingredients.map((i) => `<li>${esc([formatQuantity(i), ingredientLabel(i)].filter(Boolean).join(' '))}${i.note ? ` <small>(${esc(i.note)})</small>` : ''}</li>`).join('');
   const steps = r.steps.map((s) => `<li>${esc(s.text)}${s.tip ? `<br><small>Tipp: ${esc(s.tip)}</small>` : ''}</li>`).join('');
   const n = r.nutrition;
   const nutrition = n ? `<p class="meta">Pro Portion (geschätzt): ${n.kcal} kcal · Eiweiß ${formatNutrient(n.protein)} g · Kohlenhydrate ${formatNutrient(n.carbs)} g · Fett ${formatNutrient(n.fat)} g</p>` : '';

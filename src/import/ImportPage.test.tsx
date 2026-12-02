@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { db } from '../db/db';
 import { seedIfEmpty } from '../db/seed';
-import { IMPORT_PROMPT } from './prompt';
+import { importPrompt } from './prompt';
+import { knownIngredientNames } from '../ingredients/known';
 
 const answer = `Klar, hier ist das Rezept:
 \`\`\`json
@@ -20,8 +21,14 @@ describe('ImportPage', () => {
     vi.stubGlobal('isSecureContext', true);
     render(<App />);
 
+    // The prompt lists the ingredient names of the recipes on this device once they are loaded.
+    await waitFor(() => expect(document.querySelector('pre')?.textContent).toContain('Parmesanrinde'));
     await user.click(await screen.findByRole('button', { name: 'Prompt kopieren' }));
-    expect(writeText).toHaveBeenCalledWith(IMPORT_PROMPT);
+    const prompt = importPrompt(await knownIngredientNames());
+    expect(writeText).toHaveBeenCalledWith(prompt);
+    // The names the app already uses are in the prompt, so new recipes use the same ones.
+    expect(prompt).toContain('Ei, Eigelb, Eiweiß');
+    expect(prompt).toContain('Parmesanrinde');
     expect(await screen.findByRole('button', { name: 'Kopiert' })).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Antwort der KI'), { target: { value: answer } });

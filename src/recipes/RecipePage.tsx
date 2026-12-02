@@ -13,7 +13,7 @@ import { AddToCookbook } from '../library/AddToCookbook';
 import { RecipePhoto } from '../photos/PhotoViews';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
-import { formatMinutes, formatQuantity, groupIngredients } from './format';
+import { formatMinutes, formatQuantity, groupIngredients, ingredientLabel } from './format';
 
 export function RecipePage() {
   const id = Number(useParams().id);
@@ -231,7 +231,7 @@ export function Ingredients({ recipe, factor }: { recipe: Recipe; factor: number
               <li key={i} className="grid grid-cols-[5.5rem_1fr] gap-3 py-2.5">
                 <span className="text-right font-medium tabular-nums">{formatQuantity(ing, factor)}</span>
                 <span>
-                  {ing.name}
+                  {ingredientLabel(ing, factor)}
                   {ing.note && <span className="text-muted">, {ing.note}</span>}
                 </span>
               </li>

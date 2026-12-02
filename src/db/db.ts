@@ -4,6 +4,7 @@ import { CATEGORIES, MEALS, type Category, type Meal } from '../i18n/labels';
 import type { Lang } from '../i18n/i18n';
 import { categoryFromText } from '../recipes/categories';
 import { normalizeUnit } from '../recipes/units';
+import { normalizeIngredients } from '../ingredients/ingredients';
 
 export { CATEGORIES, MEALS, type Category, type Meal };
 export { CATEGORY_LABEL, DAY_LONG, DAY_SHORT, DIFFICULTY_LABEL, MEAL_LABEL } from '../i18n/labels';
@@ -232,5 +233,15 @@ db.version(4)
 
 // v5: recipe photos in their own table.
 db.version(5).stores({ photos: 'recipeId' });
+
+// v6: one product per ingredient in the catalog's spelling, descriptions in the note ("Eier, zimmerwarm" > Ei, zimmerwarm).
+db.version(6).upgrade(async (tx) => {
+  await tx
+    .table('recipes')
+    .toCollection()
+    .modify((r: Recipe) => {
+      if (Array.isArray(r.ingredients)) r.ingredients = normalizeIngredients(r.ingredients);
+    });
+});
 
 export const totalMinutes = (r: Pick<Recipe, 'prepMinutes' | 'cookMinutes'>) => r.prepMinutes + r.cookMinutes;

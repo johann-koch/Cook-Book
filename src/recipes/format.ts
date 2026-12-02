@@ -1,6 +1,7 @@
 import type { Ingredient } from '../db/db';
 import { unitLabel } from '../i18n/labels';
 import { COUNT_UNITS } from './units';
+import { ingredientName } from '../ingredients/ingredients';
 
 const FRACTIONS: [number, string][] = [
   [0.25, '¼'],
@@ -26,6 +27,10 @@ export function formatAmount(amount: number, unit = ''): string {
   if (amount >= 10) return String(Math.round(amount));
   return decimal(amount);
 }
+
+/** Ingredient name in the form that fits the scaled amount: "1 Stk Ei", "3 Stk Eier". */
+export const ingredientLabel = (ing: Pick<Ingredient, 'name' | 'amount' | 'unit'>, factor = 1) =>
+  ingredientName(ing.name, ing.amount === undefined ? undefined : ing.amount * factor, ing.unit);
 
 /** "200 g", "½ TL", "" when no amount is given. */
 export function formatQuantity(ing: Pick<Ingredient, 'amount' | 'unit'>, factor = 1): string {

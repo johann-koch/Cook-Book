@@ -118,7 +118,7 @@ describe('real AI answer', () => {
     expect(r.warnings).toEqual([]);
     expect(r.recipes[0]).toMatchObject({ title: 'Rindergulasch', servings: 4, cookMinutes: 150, source: 'Testkochbuch, S. 112' });
     expect(r.recipes[0]!.ingredients).toHaveLength(10);
-    expect(r.recipes[0]!.ingredients[6]).toEqual({ name: 'Rinderbrühe', amount: 0.5, unit: 'l' });
+    expect(r.recipes[0]!.ingredients[6]).toEqual({ name: 'Rindsuppe', amount: 0.5, unit: 'l' });
     expect(r.recipes[0]!.steps.filter((s) => s.tip)).toHaveLength(4);
   });
 });
