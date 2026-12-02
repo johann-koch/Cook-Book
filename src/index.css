@@ -42,7 +42,8 @@
   color-scheme: dark;
 }
 
-/* Accent and status colors: bright shades on dark themes, darker ones on light themes for contrast. */
+/* Status colors: bright shades on dark themes, darker ones on light themes for contrast.
+   The accent below is only the fallback; settings.ts sets it from the chosen color. */
 :root,
 [data-mode='dark'] {
   --c-accent: #ff8a4c;
@@ -51,22 +52,6 @@
   --c-warn: #fcd34d;
   --c-ok: #86efac;
 }
-[data-mode='dark'][data-accent='green'] {
-  --c-accent: #6fcf8a;
-  --c-accent-contrast: #0b1a10;
-}
-[data-mode='dark'][data-accent='blue'] {
-  --c-accent: #7ab8ff;
-  --c-accent-contrast: #07121f;
-}
-[data-mode='dark'][data-accent='rose'] {
-  --c-accent: #ff85ad;
-  --c-accent-contrast: #1f0a12;
-}
-[data-mode='dark'][data-accent='violet'] {
-  --c-accent: #b9a1ff;
-  --c-accent-contrast: #140d26;
-}
 
 [data-mode='light'] {
   --c-accent: #b0441a;
@@ -74,18 +59,6 @@
   --c-danger: #b42318;
   --c-warn: #8a4b00;
   --c-ok: #1d7a3d;
-}
-[data-mode='light'][data-accent='green'] {
-  --c-accent: #2b7440;
-}
-[data-mode='light'][data-accent='blue'] {
-  --c-accent: #1d5fb4;
-}
-[data-mode='light'][data-accent='rose'] {
-  --c-accent: #ad2d5c;
-}
-[data-mode='light'][data-accent='violet'] {
-  --c-accent: #6643bd;
 }
 
 @theme inline {

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, FolderMinus, Trash2 } from 'lucide-react';
+import { FolderMinus, Trash2 } from 'lucide-react';
 import type { Cookbook } from '../db/db';
-import { COVER_COLORS, deleteCookbook, onlyInCookbook, updateCookbook } from '../db/actions';
+import { ColorPicker } from '../ui/ColorPicker';
+import { deleteCookbook, onlyInCookbook, updateCookbook } from '../db/actions';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { fieldClass } from '../ui/CookbookPicker';
 import { ConfirmButton, Sheet } from '../ui/Sheet';
 
-const COLOR_NAMES = ['Rot', 'Gelb', 'Grün', 'Blau', 'Rosa', 'Braun', 'Türkis', 'Lila'];
 
 export function CookbookSettings({ book, recipeCount, onClose, isNew = false }: { book: Cookbook; recipeCount: number; onClose: () => void; isNew?: boolean }) {
   const navigate = useNavigate();
@@ -59,22 +59,7 @@ export function CookbookSettings({ book, recipeCount, onClose, isNew = false }: 
         </label>
         <div className="flex flex-col gap-1">
           <span className="text-sm text-muted">Farbe</span>
-          <div role="radiogroup" aria-label="Farbe" className="grid grid-cols-4 gap-2 sm:grid-cols-8">
-            {COVER_COLORS.map((c, i) => (
-              <button
-                key={c}
-                type="button"
-                role="radio"
-                aria-checked={book.color === c}
-                aria-label={COLOR_NAMES[i] ?? c}
-                onClick={() => void updateCookbook(book.id, { color: c })}
-                className="grid h-11 place-items-center rounded-xl"
-                style={{ background: c }}
-              >
-                {book.color === c && <Check size={20} strokeWidth={3} className="text-black/70" aria-hidden />}
-              </button>
-            ))}
-          </div>
+          <ColorPicker label="Farbe" value={book.color} onChange={(color) => void updateCookbook(book.id, { color })} />
         </div>
 
         <div className="flex flex-col gap-1 border-t border-border pt-3">

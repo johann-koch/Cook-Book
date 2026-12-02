@@ -62,7 +62,16 @@ for (const vp of VIEWPORTS) {
           .map((el) => el.scrollWidth - el.clientWidth),
       ),
     );
-    check(`no horizontal overflow (${label})`, overflow <= 0, `${overflow}px`);
+    // Name the widest element sticking out on the right, so a failure says where to look.
+    const culprit = overflow > 0 ? await page.evaluate(() => {
+      const w = window.innerWidth;
+      const out = [...document.querySelectorAll('body *')].filter((el) => !el.closest('[data-scroll-x]') && el.getBoundingClientRect().right > w + 0.5);
+      const el = out.sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).pop();
+      const box = [...document.querySelectorAll('main, form, section, ul, ol, [role=dialog]')].find((b) => !b.closest('[data-scroll-x]') && b.scrollWidth > b.clientWidth);
+      if (!el && box) return 'inside ' + box.tagName.toLowerCase() + '#' + box.id + '.' + String(box.className).slice(0, 60) + ' "' + (box.textContent ?? '').slice(0, 40) + '"';
+      return el ? el.tagName.toLowerCase() + '.' + String(el.className).slice(0, 60) + ' "' + (el.textContent ?? '').slice(0, 30) + '"' : '';
+    }) : '';
+    check(`no horizontal overflow (${label})`, overflow <= 0, `${overflow}px ${culprit}`);
   };
   const smallTargets = () =>
     page.evaluate(() =>
@@ -300,8 +309,25 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-settings.png` });
   await page.locator('button[role=radio] ::-p-text(Hell)').click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  const lightAccent = await page.evaluate(() => document.documentElement.style.getPropertyValue('--c-accent'));
+  check('light accent keeps its hue', !['#000000', '#ffffff', ''].includes(lightAccent), lightAccent);
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-settings-light.png` });
+  // An own, very dark accent: stored in the custom list and lightened enough to read on the dark theme.
+  await page.locator('button[role=radio] ::-p-text(Dunkel)').click();
+  await page.type('input[placeholder="#3a7bd5"]', '#1e3a8a');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('[aria-label="Akzentfarbe: Eigene Farben"] [aria-checked=true]');
+  const accent = await page.evaluate(() => document.documentElement.style.getPropertyValue('--c-accent'));
+  check('own dark accent is lightened on dark theme', accent !== '#1e3a8a', accent);
+  await noOverflow('settings custom color');
+  const smallColor = await smallTargets();
+  check('color picker touch targets >= 44px', smallColor.length === 0, smallColor.join(', '));
+  await page.evaluate(() => document.querySelector('[aria-label="Akzentfarbe: Eigene Farben"]')?.scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-settings-color.png` });
   await page.evaluate(() => localStorage.setItem('settings', JSON.stringify({ theme: 'warm', fontSize: 'xlarge' })));
+  // A hash change does not reload; the stored settings only apply after a reload.
+  await page.reload({ waitUntil: 'networkidle0' });
+  check('warm theme applied', await page.evaluate(() => document.documentElement.dataset.theme === 'warm'));
   for (const [name, hash, text] of [
     ['start', '', 'Favoriten'],
     ['library', 'bibliothek', 'Kochbücher'],

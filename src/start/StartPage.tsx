@@ -58,7 +58,7 @@ export function StartPage() {
       </section>
 
       <section aria-labelledby="h-favorites" className="mb-10">
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 id="h-favorites" className="flex items-center gap-2 text-xl font-semibold">
             <Heart size={20} aria-hidden className="text-accent" />
             Favoriten
@@ -70,7 +70,7 @@ export function StartPage() {
       </section>
 
       <section aria-labelledby="h-pinned">
-        <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 id="h-pinned" className="flex items-center gap-2 text-xl font-semibold">
             <Pin size={20} aria-hidden className="text-accent" />
             Angepinnte Kochbücher

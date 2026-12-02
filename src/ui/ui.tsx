@@ -52,7 +52,8 @@ export function RecipeMeta({ recipe }: { recipe: Recipe }) {
 
 export function RecipeRow({ recipe }: { recipe: Recipe }) {
   return (
-    <li>
+    // min-w-0: in a grid, a long title would otherwise widen the column past the screen.
+    <li className="min-w-0">
       <Link to={`/rezept/${recipe.id}`} className="flex min-h-16 items-center gap-4 rounded-xl px-2 py-2 hover:bg-surface">
         <span
           aria-hidden

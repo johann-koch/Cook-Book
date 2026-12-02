@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { MAX_CUSTOM_COLORS, STANDARD_COLORS, normalizeHex, readableAccent, textOn } from '../ui/colors';
 
 export const THEMES = [
   { id: 'system', label: 'Wie das Gerät' },
@@ -9,15 +10,8 @@ export const THEMES = [
 ] as const;
 export type ThemeId = (typeof THEMES)[number]['id'];
 
-/** Swatch colors for the picker; the shades used in the app are in index.css per light/dark. */
-export const ACCENTS = [
-  { id: 'orange', label: 'Orange', swatch: '#ff8a4c' },
-  { id: 'green', label: 'Grün', swatch: '#4caf6e' },
-  { id: 'blue', label: 'Blau', swatch: '#4a90e2' },
-  { id: 'rose', label: 'Rosa', swatch: '#e05a8a' },
-  { id: 'violet', label: 'Lila', swatch: '#8e6ce0' },
-] as const;
-export type AccentId = (typeof ACCENTS)[number]['id'];
+/** Accent ids of older versions, mapped to the nearest standard color. */
+const LEGACY_ACCENTS: Record<string, string> = { orange: '#c8553d', green: '#5fa36a', blue: '#6c9ab8', rose: '#c97b9b', violet: '#9b7bc9' };
 
 /** Root font size; Tailwind sizes are in rem, so everything scales. */
 export const FONT_SIZES = [
@@ -41,7 +35,10 @@ export const RING_INTERVALS = [15, 30, 60] as const;
 
 export interface Settings {
   theme: ThemeId;
-  accent: AccentId;
+  /** Any color as #rrggbb; the shade shown is adjusted per theme for contrast. */
+  accent: string;
+  /** Own colors, offered for the accent and cookbook covers. */
+  customColors: string[];
   fontSize: FontSizeId;
   tone: ToneId;
   /** Seconds between repeats of a finished timer. */
@@ -56,7 +53,8 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'dark',
-  accent: 'orange',
+  accent: STANDARD_COLORS[0].hex,
+  customColors: [],
   fontSize: 'normal',
   tone: 'beep',
   ringEvery: 15,
@@ -78,7 +76,10 @@ function sanitize(raw: unknown): Settings {
   const servings = Number(o.planServings);
   return {
     theme: oneOf(THEMES, o.theme, d.theme),
-    accent: oneOf(ACCENTS, o.accent, d.accent),
+    accent: normalizeHex(LEGACY_ACCENTS[String(o.accent)] ?? String(o.accent ?? '')) ?? d.accent,
+    customColors: Array.isArray(o.customColors)
+      ? [...new Set(o.customColors.map((c) => normalizeHex(String(c))).filter((c): c is string => !!c))].slice(0, MAX_CUSTOM_COLORS)
+      : d.customColors,
     fontSize: oneOf(FONT_SIZES, o.fontSize, d.fontSize),
     tone: oneOf(TONES, o.tone, d.tone),
     ringEvery: (RING_INTERVALS as readonly number[]).includes(o.ringEvery as number) ? (o.ringEvery as Settings['ringEvery']) : d.ringEvery,
@@ -147,10 +148,16 @@ export function applyAppearance(): void {
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.dataset.mode = theme === 'light' || theme === 'warm' ? 'light' : 'dark';
-  root.dataset.accent = s.accent;
   root.style.fontSize = FONT_SIZES.find((f) => f.id === s.fontSize)!.scale;
+  const css = getComputedStyle(root);
+  const dark = root.dataset.mode === 'dark';
+  const bg = css.getPropertyValue('--c-bg').trim();
+  // Normalized: the build shortens colors (#ffffff -> #fff).
+  const surfaces = [bg, css.getPropertyValue('--c-surface').trim()].map((c) => normalizeHex(c)).filter((c): c is string => !!c);
+  const accent = readableAccent(s.accent, surfaces.length ? surfaces : [dark ? '#1d1d1d' : '#ffffff'], dark);
+  root.style.setProperty('--c-accent', accent);
+  root.style.setProperty('--c-accent-contrast', textOn(accent));
   // Browser and system bars follow the background.
-  const bg = getComputedStyle(root).getPropertyValue('--c-bg').trim();
   if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
 }
 

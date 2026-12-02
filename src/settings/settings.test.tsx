@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../App';
 import { db } from '../db/db';
@@ -11,9 +11,12 @@ const html = document.documentElement;
 
 describe('settings storage', () => {
   it('falls back to defaults for unknown or broken values', () => {
-    localStorage.setItem('settings', JSON.stringify({ theme: 'neon', accent: 'blue', ringEvery: 7, planServings: 99, tipsOpen: 'ja' }));
+    localStorage.setItem('settings', JSON.stringify({ theme: 'neon', accent: 'blue', ringEvery: 7, planServings: 99, tipsOpen: 'ja', customColors: ['#ABC', 'rot', '#aabbcc'] }));
     reloadSettings();
-    expect(getSettings()).toMatchObject({ theme: 'dark', accent: 'blue', ringEvery: 15, planServings: 2, tipsOpen: false });
+    // Old accent ids become the nearest standard color; own colors are cleaned and deduplicated.
+    expect(getSettings()).toMatchObject({ theme: 'dark', accent: '#6c9ab8', ringEvery: 15, planServings: 2, tipsOpen: false, customColors: ['#aabbcc'] });
+    updateSettings({ accent: 'kein Code' });
+    expect(getSettings().accent).toBe('#c8553d');
     localStorage.setItem('settings', '{kaputt');
     reloadSettings();
     expect(getSettings().theme).toBe('dark');
@@ -36,10 +39,34 @@ describe('SettingsPage', () => {
     await user.click(scheme.getByRole('radio', { name: 'Hoher Kontrast' }));
     expect(html.dataset).toMatchObject({ theme: 'contrast', mode: 'dark' });
     await user.click(screen.getByRole('radio', { name: 'Grün' }));
-    expect(html.dataset.accent).toBe('green');
+    expect(html.style.getPropertyValue('--c-accent')).not.toBe('');
     await user.click(screen.getByRole('radio', { name: 'Sehr groß' }));
     expect(html.style.fontSize).toBe('125%');
-    expect(JSON.parse(localStorage.getItem('settings')!)).toMatchObject({ theme: 'contrast', accent: 'green', fontSize: 'xlarge' });
+    expect(JSON.parse(localStorage.getItem('settings')!)).toMatchObject({ theme: 'contrast', accent: '#5fa36a', fontSize: 'xlarge' });
+  });
+
+  it('adds an own color by code, uses it and offers it for cookbooks too', async () => {
+    await seedIfEmpty();
+    window.location.hash = '#/einstellungen';
+    const user = userEvent.setup();
+    render(<App />);
+    const code = await screen.findByRole('textbox', { name: 'Farbcode für Akzentfarbe' });
+    await user.type(code, 'zz');
+    expect(code).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('button', { name: 'Hinzufügen' })).toBeDisabled();
+    await user.clear(code);
+    await user.type(code, '#1E90FF{Enter}');
+    const own = within(screen.getByRole('radiogroup', { name: 'Akzentfarbe: Eigene Farben' }));
+    expect(own.getByRole('radio', { name: '#1e90ff' })).toHaveAttribute('aria-checked', 'true');
+    expect(getSettings()).toMatchObject({ accent: '#1e90ff', customColors: ['#1e90ff'] });
+
+    const book = (await db.cookbooks.where('title').equals('Asiatisch').first())!;
+    window.location.hash = `#/kochbuch/${book.id}`;
+    await user.click(await screen.findByRole('button', { name: 'Bearbeiten' }));
+    await user.click(within(screen.getByRole('radiogroup', { name: 'Farbe: Eigene Farben' })).getByRole('radio', { name: '#1e90ff' }));
+    await waitFor(async () => expect((await db.cookbooks.get(book.id))!.color).toBe('#1e90ff'));
+    await user.click(screen.getByRole('button', { name: '#1e90ff aus eigenen Farben entfernen' }));
+    expect(getSettings().customColors).toEqual([]);
   });
 
   it('picks an alarm tone, the repeat interval and the people for new plans', async () => {

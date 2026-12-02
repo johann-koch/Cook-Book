@@ -5,7 +5,8 @@ import { previewTone } from '../timers/alarm';
 import { askNotificationPermission, notificationsSupported } from '../timers/notify';
 import { INSTALL_HINT_DISMISSED } from '../pwa/InstallHint';
 import { Page } from '../ui/ui';
-import { ACCENTS, FONT_SIZES, RING_INTERVALS, THEMES, TONES, updateSettings, useSettings } from './settings';
+import { ColorPicker } from '../ui/ColorPicker';
+import { FONT_SIZES, RING_INTERVALS, THEMES, TONES, updateSettings, useSettings } from './settings';
 
 export function SettingsPage() {
   const s = useSettings();
@@ -16,26 +17,8 @@ export function SettingsPage() {
         <Group title="Darstellung">
           <Choice label="Farbschema" options={THEMES} value={s.theme} onChange={(theme) => updateSettings({ theme })} />
           <div>
-            <p id="accent-label" className="mb-2 text-sm text-muted">
-              Akzentfarbe
-            </p>
-            <div role="radiogroup" aria-labelledby="accent-label" className="flex flex-wrap gap-3">
-              {ACCENTS.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={s.accent === a.id}
-                  aria-label={a.label}
-                  title={a.label}
-                  onClick={() => updateSettings({ accent: a.id })}
-                  className={`grid size-12 place-items-center rounded-full ${s.accent === a.id ? 'ring-2 ring-text ring-offset-2 ring-offset-bg' : ''}`}
-                  style={{ background: a.swatch }}
-                >
-                  {s.accent === a.id && <Check size={22} strokeWidth={3} className="text-black/70" aria-hidden />}
-                </button>
-              ))}
-            </div>
+            <p className="mb-2 text-sm text-muted">Akzentfarbe</p>
+            <ColorPicker label="Akzentfarbe" value={s.accent} onChange={(accent) => updateSettings({ accent })} />
           </div>
           <Choice label="Schriftgröße" options={FONT_SIZES} value={s.fontSize} onChange={(fontSize) => updateSettings({ fontSize })} />
         </Group>

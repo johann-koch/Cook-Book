@@ -2,16 +2,18 @@ import { Link } from 'react-router-dom';
 import { Heart, Pin } from 'lucide-react';
 import type { Cookbook } from '../db/db';
 import { recipeCount } from '../ui/ui';
+import { textOn } from '../ui/colors';
 
 /** Album-style cover with title and recipe count, used in the library and on the start page. */
 export function CookbookTile({ book, count }: { book: Cookbook; count: number }) {
   return (
     <Link to={`/kochbuch/${book.id}`} className="group flex flex-col gap-2 rounded-xl">
       <span
-        className="relative flex aspect-square items-end rounded-xl p-3 text-lg leading-tight font-bold text-black/80 shadow-lg transition-transform group-hover:scale-[1.02]"
-        style={{ background: `linear-gradient(140deg, ${book.color}, ${book.color}99)` }}
+        className="relative flex aspect-square items-end rounded-xl p-3 text-lg leading-tight font-bold shadow-lg transition-transform group-hover:scale-[1.02]"
+        // Title color follows the cover, so dark and light own colors stay readable.
+        style={{ background: `linear-gradient(140deg, ${book.color}, ${book.color}99)`, color: textOn(book.color) }}
       >
-        {book.pinned && <Pin size={18} aria-label="angepinnt" fill="currentColor" className="absolute top-3 right-3 text-black/60" />}
+        {book.pinned && <Pin size={18} aria-label="angepinnt" fill="currentColor" className="absolute top-3 right-3 opacity-70" />}
         {book.title}
       </span>
       <span className="flex flex-col">
