@@ -68,6 +68,8 @@ export interface Cookbook {
   author?: string;
   description?: string;
   color: string;
+  /** Shown on the start page. */
+  pinned?: boolean;
   createdAt: number;
 }
 
@@ -88,6 +90,8 @@ export interface Recipe {
   trainer?: Trainer;
   /** Per serving, estimated. */
   nutrition?: Nutrition;
+  /** Personal: shown on the start page, not sent to friends. */
+  favorite?: boolean;
   /** Language the recipe text is written in. */
   language?: Lang;
   createdAt: number;

@@ -6,7 +6,7 @@ import { seedIfEmpty } from './db/seed';
 
 describe('App', () => {
   it('opens a recipe from the library, scales servings and cooks step by step', async () => {
-    window.location.hash = '#/';
+    window.location.hash = '#/bibliothek';
     await seedIfEmpty();
     const user = userEvent.setup();
     render(<App />);

@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { BookOpen, CalendarDays, PlusCircle, Search, Settings, type LucideIcon, ShoppingCart } from 'lucide-react';
+import { BookOpen, CalendarDays, Home, PlusCircle, Search, Settings, type LucideIcon, ShoppingCart } from 'lucide-react';
 import { UpdatePrompt } from '../pwa/UpdatePrompt';
 import { TimerBar } from '../timers/TimerBar';
 
@@ -7,14 +7,17 @@ interface NavItem {
   to: string;
   label: string;
   icon: LucideIcon;
+  /** Only in the side rail; on phones it sits in the page headers, five tabs is the most that fits at 280 px. */
+  railOnly?: boolean;
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Bibliothek', icon: BookOpen },
+  { to: '/', label: 'Start', icon: Home },
+  { to: '/bibliothek', label: 'Bibliothek', icon: BookOpen },
   { to: '/rezepte', label: 'Rezepte', icon: Search },
   { to: '/plaene', label: 'Wochenplan', icon: CalendarDays },
   { to: '/einkauf', label: 'Einkauf', icon: ShoppingCart },
-  { to: '/neu', label: 'Hinzufügen', icon: PlusCircle },
+  { to: '/neu', label: 'Hinzufügen', icon: PlusCircle, railOnly: true },
 ];
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -61,7 +64,7 @@ export function AppShell() {
         className="flex shrink-0 justify-around border-t border-border bg-bg md:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
       >
-        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+        {NAV_ITEMS.filter((i) => !i.railOnly).map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}

@@ -1,5 +1,6 @@
 import { daysSummary, pickDay } from './days';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { rememberPlan } from './current';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowUp, BookOpen, MoreVertical, Plus, Settings2, ShoppingCart, Sparkles, Trash2 } from 'lucide-react';
@@ -17,6 +18,9 @@ type Slot = { day: number; meal: Meal };
 export function PlanPage() {
   const id = Number(useParams().id);
   const plan = useLiveQuery(async () => (await db.plans.get(id)) ?? null, [id]);
+  useEffect(() => {
+    if (plan) rememberPlan(plan.id);
+  }, [plan]);
   const entries = useLiveQuery(() => db.planEntries.where('planId').equals(id).toArray(), [id]);
   const recipes = useLiveQuery(async () => new Map((await db.recipes.toArray()).map((r) => [r.id, r])), []);
 

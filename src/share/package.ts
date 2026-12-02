@@ -16,6 +16,7 @@ export interface PackageCookbook {
   description?: string;
   author?: string;
   color: string;
+  pinned?: boolean;
 }
 export type PackageRecipe = RecipeData & { ref: number; cookbookRef?: number };
 export interface PackagePlan {
@@ -149,7 +150,15 @@ export function readPackage(content: string): SharePackage {
     if (recipe && ref !== undefined) {
       const cookbookRef = num((raw as Obj).cookbookRef);
       const language = (raw as Obj).language;
-      recipes.push({ ...recipe, ref, ...(cookbookRef !== undefined ? { cookbookRef } : {}), ...(language === 'de' || language === 'en' ? { language } : {}) });
+      // Favorites are personal: only a backup brings them back.
+      const favorite = kind === 'backup' && (raw as Obj).favorite === true;
+      recipes.push({
+        ...recipe,
+        ref,
+        ...(cookbookRef !== undefined ? { cookbookRef } : {}),
+        ...(language === 'de' || language === 'en' ? { language } : {}),
+        ...(favorite ? { favorite } : {}),
+      });
     }
   }
   const recipeRefs = new Set(recipes.map((r) => r.ref));
@@ -159,6 +168,7 @@ export function readPackage(content: string): SharePackage {
     const book: PackageCookbook = { ref: num(b.ref)!, title: text(b.title, 120)!, color: typeof b.color === 'string' && COLOR.test(b.color) ? b.color : '#c8553d' };
     if (text(b.description)) book.description = text(b.description);
     if (text(b.author, 120)) book.author = text(b.author, 120);
+    if (kind === 'backup' && b.pinned === true) book.pinned = true;
     return [book];
   });
 

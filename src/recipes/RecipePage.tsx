@@ -3,7 +3,8 @@ import { exportRecipe } from '../share/package';
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { CalendarPlus, ChefHat, Clock, Dumbbell, Gauge, Lightbulb, Minus, Pencil, Plus, Trophy } from 'lucide-react';
+import { CalendarPlus, ChefHat, Clock, Dumbbell, Gauge, Heart, Lightbulb, Minus, Pencil, Plus, Trophy } from 'lucide-react';
+import { setFavorite } from '../db/actions';
 import { formatClock } from '../timers/timers';
 import { NutritionCard } from '../nutrition/NutritionCard';
 import { useSettings } from '../settings/settings';
@@ -40,13 +41,25 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
     <Page wide>
       <div className="flex items-center justify-between gap-2">
         <BackButton fallback="/rezepte" />
-        <Link
-          to={`/rezept/${recipe.id}/bearbeiten`}
-          className="flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-muted hover:bg-surface hover:text-text"
-        >
-          <Pencil size={16} aria-hidden />
-          Bearbeiten
-        </Link>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-pressed={!!recipe.favorite}
+            aria-label="Favorit"
+            title={recipe.favorite ? 'Aus den Favoriten nehmen' : 'Als Favorit merken'}
+            onClick={() => void setFavorite(recipe.id, !recipe.favorite)}
+            className={`grid size-11 place-items-center rounded-full hover:bg-surface ${recipe.favorite ? 'text-accent' : 'text-muted hover:text-text'}`}
+          >
+            <Heart size={20} aria-hidden fill={recipe.favorite ? 'currentColor' : 'none'} />
+          </button>
+          <Link
+            to={`/rezept/${recipe.id}/bearbeiten`}
+            className="flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-muted hover:bg-surface hover:text-text"
+          >
+            <Pencil size={16} aria-hidden />
+            Bearbeiten
+          </Link>
+        </div>
       </div>
       <header className="mt-2 mb-6">
         <p className="text-sm font-medium" style={{ color: categoryColor(recipe.category) }}>

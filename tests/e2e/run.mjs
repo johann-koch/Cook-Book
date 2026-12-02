@@ -74,6 +74,12 @@ for (const vp of VIEWPORTS) {
         .map((el) => el.textContent.trim().slice(0, 20) || el.getAttribute('aria-label')),
     );
 
+  // Start page (empty: no plan, favorites or pins yet), then the library.
+  await page.waitForFunction(() => document.body.innerText.includes('Favoriten'));
+  await noOverflow('start');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-start-empty.png` });
+  await page.goto(`${base}#/bibliothek`, { waitUntil: 'networkidle0' });
+
   // Main flow: library -> cookbook -> recipe -> cook mode.
   await page.waitForFunction(() => document.body.innerText.includes('Gemüseküche'));
   await noOverflow('library');
@@ -83,6 +89,7 @@ for (const vp of VIEWPORTS) {
   await page.waitForFunction(() => document.body.innerText.includes('Kürbissuppe'));
   await noOverflow('cookbook');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cookbook.png` });
+  await page.locator('button[aria-label="Auf Startseite anpinnen"]').click();
   await page.locator('button ::-p-text(Bearbeiten)').click();
   await page.waitForSelector('[role=dialog]');
   await noOverflow('cookbook settings');
@@ -97,6 +104,7 @@ for (const vp of VIEWPORTS) {
   const small = await smallTargets();
   check('touch targets >= 44px', small.length === 0, small.join(', '));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe.png` });
+  await page.locator('button[aria-label="Favorit"]').click();
   check('recipe shows nutrition', await page.evaluate(() => document.body.innerText.includes('Nährwerte pro Portion')));
   await page.evaluate(() => document.getElementById('h-nutrition')?.scrollIntoView({ block: 'center' }));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipe-nutrition.png` });
@@ -126,7 +134,7 @@ for (const vp of VIEWPORTS) {
   await page.keyboard.press('Escape');
 
   // Cooking trainer: briefing -> training -> debrief -> save.
-  await page.goto(base, { waitUntil: 'networkidle0' });
+  await page.goto(`${base}#/bibliothek`, { waitUntil: 'networkidle0' });
   await page.locator('a ::-p-text(Italienisch)').click();
   await page.locator('a ::-p-text(Spaghetti Carbonara)').click();
   await page.locator('a ::-p-text(Kochtrainer)').click();
@@ -149,7 +157,7 @@ for (const vp of VIEWPORTS) {
   await page.waitForFunction(() => document.body.innerText.includes('Bestzeit'));
   check('trainer session saved', true);
 
-  await page.goto(base, { waitUntil: 'networkidle0' });
+  await page.goto(`${base}#/bibliothek`, { waitUntil: 'networkidle0' });
   // Week plan: create from the library, fill automatically, look at it and at the dialog.
   await page.locator('button ::-p-text(Neuer Wochenplan)').click();
   await page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Mein Wochenplan');
@@ -238,6 +246,14 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor.png` });
   await page.goto(base, { waitUntil: 'networkidle0' });
 
+  // Start page with plan, favorite and pinned cookbook from the steps above.
+  await page.goto(base, { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => document.body.innerText.includes('Kürbissuppe') && document.body.innerText.includes('Gemüseküche'));
+  await noOverflow('start filled');
+  const smallStart = await smallTargets();
+  check('start touch targets >= 44px', smallStart.length === 0, smallStart.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-start.png`, fullPage: true });
+
   // Settings page, then a light theme with the largest font size on the main screens.
   await page.goto(`${base}#/einstellungen`, { waitUntil: 'networkidle0' });
   await page.waitForFunction(() => document.body.innerText.includes('Weckerton'));
@@ -250,7 +266,8 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-settings-light.png` });
   await page.evaluate(() => localStorage.setItem('settings', JSON.stringify({ theme: 'warm', fontSize: 'xlarge' })));
   for (const [name, hash, text] of [
-    ['library', '', 'Kochbücher'],
+    ['start', '', 'Favoriten'],
+    ['library', 'bibliothek', 'Kochbücher'],
     ['recipes', 'rezepte', 'Rezepte'],
     ['plans', 'plaene', 'Wochenpl'],
   ]) {

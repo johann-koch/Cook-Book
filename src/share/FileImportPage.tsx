@@ -212,7 +212,7 @@ function Done({ result, pkg }: { result: ImportResult; pkg: SharePackage }) {
           </Link>
         )}
         {pkg.kind === 'backup' && (
-          <Link to="/" className={link}>
+          <Link to="/bibliothek" className={link}>
             <BookOpen size={20} aria-hidden />
             Zur Bibliothek
           </Link>

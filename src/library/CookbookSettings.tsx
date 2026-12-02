@@ -27,7 +27,7 @@ export function CookbookSettings({ book, recipeCount, onClose }: { book: Cookboo
   const remove = async (withRecipes: boolean) => {
     await deleteCookbook(book.id, withRecipes);
     onClose();
-    navigate('/', { replace: true });
+    navigate('/bibliothek', { replace: true });
   };
 
   return (

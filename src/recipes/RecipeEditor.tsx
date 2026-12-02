@@ -61,7 +61,9 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
     const cookbookId = await resolveCookbook(book);
     if (recipe) {
       await rememberTags(data.tags);
-      await db.recipes.put({ ...data, id: recipe.id, cookbookId, createdAt: recipe.createdAt });
+      // Fields the form does not show stay as they were.
+      const keep = { language: recipe.language, favorite: recipe.favorite };
+      await db.recipes.put({ ...data, ...keep, id: recipe.id, cookbookId, createdAt: recipe.createdAt });
       navigate(`/rezept/${recipe.id}`, { replace: true });
     } else {
       const [newId] = await addRecipes([data], cookbookId);

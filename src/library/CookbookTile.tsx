@@ -1,0 +1,24 @@
+import { Link } from 'react-router-dom';
+import { Pin } from 'lucide-react';
+import type { Cookbook } from '../db/db';
+
+/** Album-style cover with title and recipe count, used in the library and on the start page. */
+export function CookbookTile({ book, count }: { book: Cookbook; count: number }) {
+  return (
+    <Link to={`/kochbuch/${book.id}`} className="group flex flex-col gap-2 rounded-xl">
+      <span
+        className="relative flex aspect-square items-end rounded-xl p-3 text-lg leading-tight font-bold text-black/80 shadow-lg transition-transform group-hover:scale-[1.02]"
+        style={{ background: `linear-gradient(140deg, ${book.color}, ${book.color}99)` }}
+      >
+        {book.pinned && <Pin size={18} aria-label="angepinnt" fill="currentColor" className="absolute top-3 right-3 text-black/60" />}
+        {book.title}
+      </span>
+      <span className="flex flex-col">
+        <span className="truncate font-medium">{book.title}</span>
+        <span className="text-sm text-muted">{count} Rezepte</span>
+      </span>
+    </Link>
+  );
+}
+
+export const TILE_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]';

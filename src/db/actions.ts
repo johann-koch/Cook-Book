@@ -19,6 +19,14 @@ export async function addRecipes(recipes: RecipeData[], cookbookId?: number): Pr
   ) as Promise<number[]>;
 }
 
+export async function setFavorite(id: number, favorite: boolean): Promise<void> {
+  await db.recipes.update(id, { favorite: favorite || undefined });
+}
+
+export async function setPinned(id: number, pinned: boolean): Promise<void> {
+  await db.cookbooks.update(id, { pinned: pinned || undefined });
+}
+
 /** Removes the recipe and every place it is used in week plans. */
 export async function deleteRecipe(id: number): Promise<void> {
   await db.transaction('rw', db.recipes, db.planEntries, async () => {

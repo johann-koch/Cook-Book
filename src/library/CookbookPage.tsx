@@ -4,7 +4,8 @@ import { ShareButton } from '../share/ShareButton';
 import { exportCookbook } from '../share/package';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
-import { Plus, Settings2 } from 'lucide-react';
+import { Pin, Plus, Settings2 } from 'lucide-react';
+import { setPinned } from '../db/actions';
 import { CATEGORIES, CATEGORY_LABEL, db } from '../db/db';
 import { BackButton, Empty, Page, RecipeRow } from '../ui/ui';
 
@@ -22,7 +23,7 @@ export function CookbookPage() {
   if (book === undefined && recipes !== undefined) {
     return (
       <Page>
-        <BackButton />
+        <BackButton fallback="/bibliothek" />
         <Empty>Kochbuch nicht gefunden.</Empty>
       </Page>
     );
@@ -30,7 +31,7 @@ export function CookbookPage() {
 
   return (
     <Page>
-      <BackButton />
+      <BackButton fallback="/bibliothek" />
       {book && (
         <header className="mt-2 mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
           <div
@@ -53,6 +54,18 @@ export function CookbookPage() {
                 <Plus size={18} aria-hidden />
                 Rezept hinzufügen
               </Link>
+              <button
+                type="button"
+                aria-pressed={!!book.pinned}
+                aria-label="Auf Startseite anpinnen"
+                onClick={() => void setPinned(book.id, !book.pinned)}
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium ${
+                  book.pinned ? 'bg-accent text-accent-contrast' : 'bg-surface-2 hover:bg-border'
+                }`}
+              >
+                <Pin size={18} aria-hidden fill={book.pinned ? 'currentColor' : 'none'} />
+                {book.pinned ? 'Angepinnt' : 'Auf Startseite anpinnen'}
+              </button>
               <button
                 type="button"
                 onClick={() => setEditing(true)}

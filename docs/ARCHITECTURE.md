@@ -10,7 +10,7 @@
 - Teilen und Sichern fertig: Rezept, Kochbuch, Wochenplan, Einkaufsliste als Datei teilen; Datei importieren (`/datei`); Sicherung erstellen/einspielen (`/daten`).
 - Phase 5 fertig bis auf die Veröffentlichung: Kochbuch bearbeiten/löschen, Installationshinweis (`src/pwa/InstallHint.tsx`), Test unter Unterpfad `/Cook-Book/`.
 - Phase 5 veröffentlicht (GitHub Pages).
-- Phase 6 läuft: Tags fertig (Auswahl-Chips im Editor, Stichworte im Rezept verlinkt, Filter in der Rezeptliste, Vorgaben in der Prompt). Nährwerte fertig. Einstellungen fertig (`/einstellungen`). Weiter: Startseite.
+- Phase 6 läuft: Tags fertig (Auswahl-Chips im Editor, Stichworte im Rezept verlinkt, Filter in der Rezeptliste, Vorgaben in der Prompt). Nährwerte fertig. Einstellungen fertig (`/einstellungen`). Startseite fertig (`/`, Bibliothek jetzt `/bibliothek`). Weitere Ideen in `docs/IDEEN.md`.
 - Danach Phase 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
@@ -23,6 +23,7 @@
 - `src/tags/` – Stichworte: Vorgaben je Sprache und Schreibweise (`presets.ts`, ohne DB, für Prompt und Parser), datenbankweite Liste (`tags.ts`: Vorgaben + gemerkte + in Rezepten benutzte), Auswahl im Editor (`TagPicker.tsx`)
 - `src/nutrition/` – Nährwerte pro Portion: Plausibilitätsprüfung und Anzeige-Liste (`nutrition.ts`), Karte im Rezept, Felder im Editor
 - `src/settings/` – Einstellungen (localStorage `settings`, ungültige Werte fallen auf Standard zurück, `useSettings`), Farbschema/Akzent/Schriftgröße als `data-theme`, `data-mode`, `data-accent` und font-size an `<html>` (Farben in `index.css`), Einstellungsseite
+- `src/start/` – Startseite: aktueller Wochenplan (zuletzt geöffneter Plan, sonst der neueste; `src/plans/current.ts`) mit heute zuerst und "Kochen"-Knopf, Favoriten, angepinnte Kochbücher
 - `src/trainer/` – Kochtrainer: Zeitmessung pro Schritt (`stats.ts`, reine Funktionen), Ansicht Vorbereitung/Training/Auswertung (`TrainerMode.tsx`)
 - `src/import/` – KI-Prompt (`prompt.ts`), toleranter Parser (`parse.ts`), Import-Seite; Testantwort einer KI in `fixtures/`
 - `src/app/AppShell.tsx` – Layout: Tab-Leiste unten (< md), Seitenleiste (≥ md, ab lg mit Text)
@@ -57,11 +58,13 @@
 - Startdaten: `SEED_VERSION` in `seed.ts`. Neue Rezepte in `seed/de.json` ergänzen und Version erhöhen; bestehende Datenbanken bekommen nur fehlende Kochbücher/Rezepte (Abgleich über Titel), vom Nutzer geleerte Datenbanken werden nicht neu befüllt.
 - Timer laufen unabhängig vom Schritt weiter; fertige Timer klingeln alle 15 s, bis man sie beendet. Solange ein Timer läuft oder klingelt, bleibt der Bildschirm an (Wake Lock). Endet ein Timer, während die App verdeckt ist, kommt eine Systemmitteilung (Erlaubnis wird beim ersten Timerstart erfragt; `public/sw-notify.js` holt die App beim Antippen nach vorn). Gesperrte oder pausierte Web-Apps können grundsätzlich keinen Ton ausgeben.
 - Kochtrainer misst die Zeit je Schritt über Zeitstempel (Pause zählt nicht). "Meiste Zeit" zieht die angegebene Wartezeit des Schritts ab und erscheint erst ab 30 s Mehrzeit.
-- Kochbuch-Ansicht: Kapitel in Menüreihenfolge (`CATEGORIES`), darin alphabetisch. Bibliothek: Kochbücher alphabetisch.
+- Kochbuch-Ansicht: Kapitel in Menüreihenfolge (`CATEGORIES`), darin alphabetisch. Bibliothek: angepinnte Kochbücher zuerst, sonst alphabetisch.
 - Teilen: Dateien sind `.html` (lesbar ohne App, Daten im `<script id="kochbuch-data">`), weil Messenger und die Web-Share-API `.json` oft ablehnen. Ids werden zu `ref`s; Rezepte durchlaufen beim Import den KI-Parser (fremde Dateien sind nicht vertrauenswürdig). Gleiche Rezepte (Titel + Schritte) werden nicht doppelt angelegt, Kochbücher mit gleichem Titel zusammengeführt. Format ändern: `format` erhöhen und alte Dateien weiter lesen (Test mit `src/import/fixtures/share-recipe.html`).
 - Stichworte: klein geschrieben, Leerzeichen zusammengefasst, max. 30 Zeichen. Jedes Speichern (Editor, KI-Import, Datei-Import) merkt neue Stichworte in `meta.tags`, damit sie nach dem Löschen des letzten Rezepts bleiben. Filter in der Rezeptliste per `?tag=` (mehrere = alle müssen passen).
 - Nährwerte: immer pro Portion gespeichert und angezeigt; der Portionen-Regler ändert nur die Gesamtsumme. Prüfung: kcal ≈ 4·Eiweiß + 4·KH + 9·Fett (Abweichung > 20 % bzw. 50 kcal), unrealistische Werte. KI-Import verlangt den Haken "Nährwerte geprüft". Startrezepte: berechnet aus den Zutatenmengen mit Werten je 100 g (Seed-Version 3 ergänzt sie in bestehenden Datenbanken, eigene Werte bleiben).
 - Farben nur über Variablen: `bg`, `surface`, `text`, `muted`, `accent`, dazu `danger`, `warn`, `ok` für Hinweise. Keine festen Textfarben wie `text-red-300`, sonst sind helle Themes unlesbar. Weckertöne werden per Web Audio erzeugt (offline, keine Dateien).
+- Favoriten (`recipe.favorite`) und Anpinnen (`cookbook.pinned`) sind persönlich: nur eine Sicherung bringt sie zurück, geteilte Dateien übernehmen sie nicht. Der Editor behält beim Speichern Felder, die er nicht zeigt (Favorit, Sprache).
+- Navigation: Handy unten 5 Reiter (Start, Bibliothek, Rezepte, Wochenplan, Einkauf); "Hinzufügen" und Einstellungen als Knöpfe im Kopf von Start und Bibliothek, ab md in der Seitenleiste.
 - Sicherung "Alles ersetzen" setzt `seedVersion`, damit die Startkochbücher nicht zurückkommen.
 - Englisch: am Ende UI-Texte auslagern, `'en'` in `ENABLED_LANGUAGES`, Startrezepte als `seed/en.json`.
 - Installation: `beforeinstallprompt` wird in `src/pwa/install.ts` früh abgefangen (Knopf "Installieren"); iPhone/iPad bekommen die Schritte "Teilen → Zum Home-Bildschirm". Hinweis in der Bibliothek ausblendbar, auf "Daten & Sicherung" immer sichtbar, solange nicht installiert.

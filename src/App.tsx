@@ -7,6 +7,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './app/AppShell';
 import { CookbookPage } from './library/CookbookPage';
 import { LibraryPage } from './library/LibraryPage';
+import { StartPage } from './start/StartPage';
 import { ImportPage } from './import/ImportPage';
 import { PlanPage } from './plans/PlanPage';
 import { PlansPage } from './plans/PlansPage';
@@ -26,7 +27,8 @@ export function App() {
           <Route path="/rezept/:id/kochen" element={<CookMode />} />
           <Route path="/rezept/:id/trainer" element={<TrainerMode />} />
           <Route element={<AppShell />}>
-            <Route index element={<LibraryPage />} />
+            <Route index element={<StartPage />} />
+            <Route path="bibliothek" element={<LibraryPage />} />
             <Route path="rezepte" element={<RecipesPage />} />
             <Route path="kochbuch/:id" element={<CookbookPage />} />
             <Route path="rezept/:id" element={<RecipePage />} />

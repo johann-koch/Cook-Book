@@ -2,11 +2,6 @@
 
 Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C) = Vorschlag von Claude.
 
-## Startseite
-- (N) Startseite mit aktuellem Wochenplan (heute zuerst), Lieblingsrezepten und angepinnten Kochbüchern. Bibliothek bleibt als eigener Bereich.
-- (N) Rezepte als Favorit markieren, Kochbücher anpinnen (beides auch als Filter in der Rezeptliste).
-- (C) "Heute kochen": nächste geplante Mahlzeit mit einem Tipp direkt in Kochmodus/Kochtrainer.
-
 ## Tags
 - (C) Tag-Filter im Generator ("nur high protein", "keine Aufläufe").
 - (C) Tags umbenennen/zusammenführen (siehe Einstellungen).
@@ -47,6 +42,7 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 - Android: App als Teilen-Ziel registrieren (Web Share Target), damit "Teilen an Kochbuch" aus WhatsApp direkt importiert. iOS unterstützt das für Web-Apps nicht.
 
 ## Erledigt
+- Startseite: aktueller Wochenplan mit heute zuerst und direktem Kochen, Favoriten (Herz im Rezept, Filter in der Rezeptliste), angepinnte Kochbücher.
 - Einstellungsseite: Farbschema (Gerät, Hell, Dunkel, Warm, Hoher Kontrast), Akzentfarbe, Schriftgröße, 5 Weckertöne mit Probehören, Timer-Wiederholung, Mitteilungen, Tipps immer aufgeklappt, Bildschirm anlassen, Personen für neue Pläne, Hinweise zurücksetzen.
 - Nährwerte pro Portion: in allen Startrezepten (aus Zutatenmengen berechnet), in der Prompt mit Rechenweg, Plausibilitätsprüfung, Bestätigung beim Import, Editor-Felder. Startrezepte haben jetzt auch die Vorgabe-Tags.
 - Tags: Vorgaben plus eigene, gelten datenbankweit (auch aus Importen), Auswahl-Chips im Editor, Filter in der Rezeptliste, Vorgaben in der Prompt.

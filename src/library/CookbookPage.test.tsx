@@ -7,7 +7,7 @@ import { seedIfEmpty } from '../db/seed';
 describe('Library and cookbook', () => {
   it('lists cookbooks alphabetically and recipes in chapters by course', async () => {
     await seedIfEmpty();
-    window.location.hash = '#/';
+    window.location.hash = '#/bibliothek';
     const { unmount } = render(<App />);
     const books = within((await screen.findByRole('heading', { name: 'Kochbücher' })).closest('section')!);
     await screen.findAllByText(/Rezepte$/);
