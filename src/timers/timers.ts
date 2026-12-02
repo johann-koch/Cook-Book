@@ -57,7 +57,8 @@ export function restart(t: KitchenTimer, now: number): KitchenTimer {
   return { ...t, endsAt: now + t.totalSeconds * 1000, pausedRemaining: undefined };
 }
 
-export function formatClock(seconds: number): string {
+export function formatClock(value: number): string {
+  const seconds = Math.max(0, Math.round(value));
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const s = seconds % 60;

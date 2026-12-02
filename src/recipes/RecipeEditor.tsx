@@ -1,12 +1,19 @@
 import { useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowUp, Plus, Trash2 } from 'lucide-react';
+import { ArrowUp, Dumbbell, Plus, Trash2 } from 'lucide-react';
 import { CATEGORIES, CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Category, type Difficulty, type Recipe } from '../db/db';
 import { addRecipes, deleteRecipe } from '../db/actions';
 import { CookbookPicker, fieldClass, isChoiceValid, resolveCookbook, type CookbookChoice } from '../ui/CookbookPicker';
 import { BackButton, Empty, Page } from '../ui/ui';
-import { emptyDraft, emptyIngredient, emptyStep, fromDraft, toDraft, type Draft } from './draft';
+import { COACH_FIELDS, emptyDraft, emptyIngredient, emptyStep, fromDraft, toDraft, type CoachField, type Draft } from './draft';
+
+const COACH_LABEL: Record<CoachField, string> = {
+  technique: 'Technik',
+  mistake: 'Häufiger Fehler',
+  speed: 'Schneller werden',
+  check: 'Woran man es erkennt',
+};
 import { UNITS, unitLabel } from '../i18n/labels';
 
 /** Same look as fieldClass, but the width is set per field. */
@@ -41,6 +48,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
   const [problems, setProblems] = useState<string[]>([]);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
+  const setTrainer = (patch: Partial<Draft['trainer']>) => setDraft((d) => ({ ...d, trainer: { ...d.trainer, ...patch } }));
 
   const save = async () => {
     const { recipe: data, problems } = fromDraft(draft);
@@ -234,16 +242,66 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
                   />
                   <input
                     aria-label={`Tipp Schritt ${i + 1}`}
-                    placeholder="Tipp (optional)"
+                    placeholder="Tipp für Anfänger (optional)"
                     value={step.tip}
                     onChange={(e) => updateList('steps', i, { tip: e.target.value })}
                     className={`${fieldClass} bg-bg px-3`}
                   />
                 </div>
+                <details className="group" open={COACH_FIELDS.some((f) => step[f])}>
+                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-accent">
+                    <Dumbbell size={16} aria-hidden />
+                    Kochtrainer-Tipps
+                    {COACH_FIELDS.filter((f) => step[f]).length > 0 && (
+                      <span className="text-muted">({COACH_FIELDS.filter((f) => step[f]).length})</span>
+                    )}
+                  </summary>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {COACH_FIELDS.map((f) => (
+                      <textarea
+                        key={f}
+                        aria-label={`${COACH_LABEL[f]} Schritt ${i + 1}`}
+                        placeholder={COACH_LABEL[f]}
+                        value={step[f]}
+                        onChange={(e) => updateList('steps', i, { [f]: e.target.value })}
+                        rows={2}
+                        className={`${fieldClass} bg-bg px-3 py-2`}
+                      />
+                    ))}
+                  </div>
+                </details>
               </li>
             ))}
           </ol>
           <AddButton onClick={() => set({ steps: [...draft.steps, emptyStep()] })}>Schritt hinzufügen</AddButton>
+        </Section>
+
+        <Section title="Kochtrainer">
+          <p className="-mt-2 text-sm text-muted">Für den Kochtrainer: Zielzeit, Vorbereitung und wie man schneller und besser wird. Listen: ein Eintrag pro Zeile.</p>
+          <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
+            <Field label="Zielzeit (Min.)">
+              <input
+                value={draft.trainer.targetMinutes}
+                onChange={(e) => setTrainer({ targetMinutes: e.target.value })}
+                inputMode="numeric"
+                className={fieldClass}
+              />
+            </Field>
+            <Field label="Trainierte Techniken, mit Komma getrennt">
+              <input value={draft.trainer.skills} onChange={(e) => setTrainer({ skills: e.target.value })} placeholder="Anbraten, Emulsion" className={fieldClass} />
+            </Field>
+          </div>
+          {(
+            [
+              ['miseEnPlace', 'Mise en place: was vor dem Kochen vorbereitet wird'],
+              ['workflow', 'Ablauf: Reihenfolge und paralleles Arbeiten'],
+              ['progression', 'Nächste Stufe: so steigerst du dich'],
+            ] as const
+          ).map(([key, label]) => (
+            <Field key={key} label={label}>
+              <textarea value={draft.trainer[key]} onChange={(e) => setTrainer({ [key]: e.target.value })} rows={3} className={`${fieldClass} py-3`} />
+            </Field>
+          ))}
         </Section>
 
         <div className="sticky bottom-2 flex flex-col gap-3 rounded-2xl border border-border bg-bg/95 px-3 py-3 backdrop-blur sm:px-4">

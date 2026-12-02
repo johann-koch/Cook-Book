@@ -6,6 +6,7 @@ import { ImportPage } from './import/ImportPage';
 import { PlanPage } from './plans/PlanPage';
 import { PlansPage } from './plans/PlansPage';
 import { CookMode } from './recipes/CookMode';
+import { TrainerMode } from './trainer/TrainerMode';
 import { RecipeEditorPage } from './recipes/RecipeEditor';
 import { RecipePage } from './recipes/RecipePage';
 import { RecipesPage } from './recipes/RecipesPage';
@@ -18,6 +19,7 @@ export function App() {
       <TimerProvider>
         <Routes>
           <Route path="/rezept/:id/kochen" element={<CookMode />} />
+          <Route path="/rezept/:id/trainer" element={<TrainerMode />} />
           <Route element={<AppShell />}>
             <Route index element={<LibraryPage />} />
             <Route path="rezepte" element={<RecipesPage />} />

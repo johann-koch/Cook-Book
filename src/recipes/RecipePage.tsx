@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { CalendarPlus, ChefHat, Clock, Gauge, Lightbulb, Minus, Pencil, Plus } from 'lucide-react';
+import { CalendarPlus, ChefHat, Clock, Dumbbell, Gauge, Lightbulb, Minus, Pencil, Plus, Trophy } from 'lucide-react';
+import { formatClock } from '../timers/timers';
 import { AddToPlan } from '../plans/AddToPlan';
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
@@ -28,6 +29,8 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
   const [servings, setServings] = useState(() => Number(params.get('portionen')) || recipe.servings);
   const factor = servings / recipe.servings;
   const [planning, setPlanning] = useState(false);
+  const sessions = useLiveQuery(() => db.sessions.where('recipeId').equals(recipe.id).toArray(), [recipe.id]);
+  const best = sessions?.length ? Math.min(...sessions.map((s) => s.totalSeconds)) : undefined;
 
   return (
     <Page wide>
@@ -61,6 +64,12 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
             <Gauge size={18} aria-hidden className="text-muted" />
             {DIFFICULTY_LABEL[recipe.difficulty]}
           </li>
+          {best !== undefined && (
+            <li className="flex items-center gap-2">
+              <Trophy size={18} aria-hidden className="text-muted" />
+              Bestzeit {formatClock(best)} · {sessions!.length}× trainiert
+            </li>
+          )}
           {recipe.source && <li className="text-muted">Quelle: {recipe.source}</li>}
         </ul>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -70,6 +79,13 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
           >
             <ChefHat size={20} aria-hidden />
             Kochmodus starten
+          </Link>
+          <Link
+            to={`/rezept/${recipe.id}/trainer?portionen=${servings}`}
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
+          >
+            <Dumbbell size={20} aria-hidden />
+            Kochtrainer
           </Link>
           <button
             type="button"

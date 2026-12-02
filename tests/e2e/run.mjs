@@ -112,6 +112,27 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-timer.png` });
   await page.keyboard.press('Escape');
 
+  // Cooking trainer: briefing -> training -> debrief -> save.
+  await page.goto(`${base}#/rezept/3/trainer`, { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => document.body.innerText.includes('Training starten'));
+  await noOverflow('trainer briefing');
+  const smallBrief = await smallTargets();
+  check('trainer touch targets >= 44px', smallBrief.length === 0, smallBrief.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-trainer-brief.png` });
+  await page.locator('button ::-p-text(Training starten)').click();
+  await page.locator('button ::-p-text(Weiter)').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Schritt 2'));
+  await noOverflow('trainer step');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-trainer-step.png` });
+  while (!(await page.$('xpath/.//button[normalize-space()="Fertig"]'))) await page.locator('button ::-p-text(Weiter)').click();
+  await page.locator('button ::-p-text(Fertig)').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Auswertung'));
+  await noOverflow('trainer debrief');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-trainer-debrief.png`, fullPage: true });
+  await page.locator('button ::-p-text(Speichern)').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Bestzeit'));
+  check('trainer session saved', true);
+
   await page.goto(base, { waitUntil: 'networkidle0' });
   // Week plan: create from the library, fill automatically, look at it and at the dialog.
   await page.locator('button ::-p-text(Neuer Wochenplan)').click();

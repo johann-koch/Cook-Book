@@ -1,4 +1,4 @@
-import type { Category, Difficulty, Recipe } from '../db/db';
+import type { Category, Difficulty, Recipe, Step, Trainer } from '../db/db';
 import { parseNumber, type RecipeData } from '../import/parse';
 import { normalizeUnit } from './units';
 import { unitLabel } from '../i18n/labels';
@@ -15,11 +15,17 @@ export interface Draft {
   tags: string;
   source: string;
   ingredients: { amount: string; unit: string; name: string; note: string; group: string }[];
-  steps: { text: string; minutes: string; tip: string }[];
+  steps: DraftStep[];
+  trainer: { targetMinutes: string; skills: string; miseEnPlace: string; workflow: string; progression: string };
 }
 
+export type CoachField = 'technique' | 'mistake' | 'speed' | 'check';
+export const COACH_FIELDS: CoachField[] = ['technique', 'mistake', 'speed', 'check'];
+export type DraftStep = { text: string; minutes: string; tip: string } & Record<CoachField, string>;
+
 export const emptyIngredient = () => ({ amount: '', unit: '', name: '', note: '', group: '' });
-export const emptyStep = () => ({ text: '', minutes: '', tip: '' });
+export const emptyStep = (): DraftStep => ({ text: '', minutes: '', tip: '', technique: '', mistake: '', speed: '', check: '' });
+const emptyTrainer = () => ({ targetMinutes: '', skills: '', miseEnPlace: '', workflow: '', progression: '' });
 
 export function emptyDraft(): Draft {
   return {
@@ -34,6 +40,7 @@ export function emptyDraft(): Draft {
     source: '',
     ingredients: [emptyIngredient()],
     steps: [emptyStep()],
+    trainer: emptyTrainer(),
   };
 }
 
@@ -57,7 +64,25 @@ export function toDraft(r: Recipe): Draft {
       note: i.note ?? '',
       group: i.group ?? '',
     })),
-    steps: r.steps.map((s) => ({ text: s.text, minutes: s.minutes ? String(s.minutes) : '', tip: s.tip ?? '' })),
+    steps: r.steps.map((s) => ({
+      ...emptyStep(),
+      text: s.text,
+      minutes: s.minutes ? String(s.minutes) : '',
+      tip: s.tip ?? '',
+      technique: s.technique ?? '',
+      mistake: s.mistake ?? '',
+      speed: s.speed ?? '',
+      check: s.check ?? '',
+    })),
+    trainer: r.trainer
+      ? {
+          targetMinutes: r.trainer.targetMinutes ? String(r.trainer.targetMinutes) : '',
+          skills: r.trainer.skills.join(', '),
+          miseEnPlace: r.trainer.miseEnPlace.join('\n'),
+          workflow: r.trainer.workflow.join('\n'),
+          progression: r.trainer.progression.join('\n'),
+        }
+      : emptyTrainer(),
   };
 }
 
@@ -69,7 +94,10 @@ export function fromDraft(d: Draft): { recipe?: RecipeData; problems: string[] }
     .filter((s) => s.text.trim())
     .map((s) => {
       const minutes = parseNumber(s.minutes);
-      return { text: s.text.trim(), ...(minutes ? { minutes: Math.round(minutes) } : {}), ...(s.tip.trim() ? { tip: s.tip.trim() } : {}) };
+      const step: Step = { text: s.text.trim() };
+      if (minutes) step.minutes = Math.round(minutes);
+      for (const f of ['tip', ...COACH_FIELDS] as const) if (s[f].trim()) step[f] = s[f].trim();
+      return step;
     });
   if (!steps.length) problems.push('Mindestens ein Schritt fehlt.');
   const servings = parseNumber(d.servings);
@@ -102,5 +130,15 @@ export function fromDraft(d: Draft): { recipe?: RecipeData; problems: string[] }
   };
   if (d.description.trim()) recipe.description = d.description.trim();
   if (d.source.trim()) recipe.source = d.source.trim();
+  const lines = (t: string) => t.split('\n').map((l) => l.trim()).filter(Boolean);
+  const trainer: Trainer = {
+    skills: d.trainer.skills.split(',').map((t) => t.trim()).filter(Boolean),
+    miseEnPlace: lines(d.trainer.miseEnPlace),
+    workflow: lines(d.trainer.workflow),
+    progression: lines(d.trainer.progression),
+  };
+  const target = parseNumber(d.trainer.targetMinutes);
+  if (target) trainer.targetMinutes = Math.round(target);
+  if (target || trainer.skills.length || trainer.miseEnPlace.length || trainer.workflow.length || trainer.progression.length) recipe.trainer = trainer;
   return { recipe, problems };
 }

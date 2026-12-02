@@ -8,7 +8,7 @@ import { StepTimer } from '../timers/StepTimer';
 import { TimerBar } from '../timers/TimerBar';
 
 /** Keeps the screen on while cooking, where supported. */
-function useWakeLock() {
+export function useWakeLock() {
   useEffect(() => {
     let lock: WakeLockSentinel | undefined;
     const request = () => {
