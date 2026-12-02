@@ -8,12 +8,9 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 - (C) "Heute kochen": nächste geplante Mahlzeit mit einem Tipp direkt in Kochmodus/Kochtrainer.
 
 ## Tags
-- (N) Hauptkategorie bleibt, dazu beliebig viele Tags: vorgegebene Liste (z. B. onepot, low calorie, high protein, auflauf, vegetarisch, vegan, schnell, meal prep, glutenfrei, laktosefrei) plus eigene Tags.
-- (N) Eigene Tags gelten in der ganzen Datenbank. Kommt ein unbekannter Tag mit einem importierten oder geteilten Rezept, existiert er danach ebenfalls überall.
-- (N) Tags im Editor (manuell und beim Bearbeiten) als Auswahl-Chips ändern, neue Tags direkt eintippen.
-- (N) Prompt nennt die vorgegebenen Tags je Sprache, die KI darf eigene ergänzen.
-- (C) Tag-Filter in Rezeptliste und im Generator ("nur high protein", "keine Aufläufe").
+- (C) Tag-Filter im Generator ("nur high protein", "keine Aufläufe").
 - (C) Tags umbenennen/zusammenführen auf der Einstellungsseite (z. B. "lowcarb" und "low carb").
+- (C) Startrezepte um Vorgabe-Tags ergänzen (onepot, high protein ...), zusammen mit den Nährwerten.
 
 ## Nährwerte
 - (N) Nährwerte für alle Rezepte, auch für die Startrezepte: kcal, Eiweiß, Kohlenhydrate, Fett (optional Ballaststoffe, Zucker, Salz).
@@ -58,4 +55,5 @@ Geordnet nach Bereich, innerhalb nach Wichtigkeit. (N) = Wunsch des Nutzers, (C)
 - Android: App als Teilen-Ziel registrieren (Web Share Target), damit "Teilen an Kochbuch" aus WhatsApp direkt importiert. iOS unterstützt das für Web-Apps nicht.
 
 ## Erledigt
+- Tags: Vorgaben plus eigene, gelten datenbankweit (auch aus Importen), Auswahl-Chips im Editor, Filter in der Rezeptliste, Vorgaben in der Prompt.
 - Timer im Hintergrund: Bildschirm bleibt an, Systemmitteilung, Hinweis zu Tastensperre.

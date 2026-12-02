@@ -2,6 +2,7 @@ import type { Category, Difficulty, Recipe, Step, Trainer } from '../db/db';
 import { parseNumber, type RecipeData } from '../import/parse';
 import { normalizeUnit } from './units';
 import { unitLabel } from '../i18n/labels';
+import { normalizeTags } from '../tags/presets';
 
 /** Form state: numbers kept as text so "0,5" can be typed freely. */
 export interface Draft {
@@ -12,7 +13,7 @@ export interface Draft {
   prepMinutes: string;
   cookMinutes: string;
   difficulty: Difficulty;
-  tags: string;
+  tags: string[];
   source: string;
   ingredients: { amount: string; unit: string; name: string; note: string; group: string }[];
   steps: DraftStep[];
@@ -36,7 +37,7 @@ export function emptyDraft(): Draft {
     prepMinutes: '',
     cookMinutes: '',
     difficulty: 1,
-    tags: '',
+    tags: [],
     source: '',
     ingredients: [emptyIngredient()],
     steps: [emptyStep()],
@@ -55,7 +56,7 @@ export function toDraft(r: Recipe): Draft {
     prepMinutes: r.prepMinutes ? String(r.prepMinutes) : '',
     cookMinutes: r.cookMinutes ? String(r.cookMinutes) : '',
     difficulty: r.difficulty,
-    tags: r.tags.join(', '),
+    tags: [...r.tags],
     source: r.source ?? '',
     ingredients: r.ingredients.map((i) => ({
       amount: numText(i.amount),
@@ -124,7 +125,7 @@ export function fromDraft(d: Draft): { recipe?: RecipeData; problems: string[] }
     prepMinutes: Math.round(parseNumber(d.prepMinutes) ?? 0),
     cookMinutes: Math.round(parseNumber(d.cookMinutes) ?? 0),
     difficulty: d.difficulty,
-    tags: [...new Set(d.tags.split(',').map((t) => t.trim().toLocaleLowerCase('de-DE')).filter(Boolean))],
+    tags: normalizeTags(d.tags),
     ingredients,
     steps,
   };

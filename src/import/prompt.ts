@@ -1,5 +1,6 @@
 import { lang as appLang, type Lang } from '../i18n/i18n';
 import { CATEGORIES, LABELS, UNITS } from '../i18n/labels';
+import { TAG_PRESETS } from '../tags/presets';
 
 /*
  * One prompt per language. All prompts ask for the same JSON shape with English keys,
@@ -97,7 +98,7 @@ FELDER
 - prep_minutes: aktive Arbeitszeit in Minuten (Zahl).
 - cook_minutes: Koch-, Back-, Ruhe- und Wartezeit in Minuten (Zahl, 0 wenn keine).
 - difficulty: 1 = einfach, 2 = mittel, 3 = anspruchsvoll.
-- tags: 2 bis 5 kurze Stichworte in Kleinbuchstaben, z. B. vegetarisch, schnell, italienisch.
+- tags: 2 bis 6 kurze Stichworte in Kleinbuchstaben. Nimm zuerst alle passenden aus dieser Liste (genau so geschrieben): ${TAG_PRESETS.de.join(', ')}. Ergänze bei Bedarf eigene, z. B. Küche (italienisch) oder Hauptzutat (pilze).
 - source: Buchtitel und Seite, falls im Text genannt, sonst weglassen.
 - ingredients: Liste. Jede Zutat: amount (Zahl mit Punkt als Dezimaltrenner, z. B. 0.5; weglassen bei 'nach Geschmack'), unit (eine von: ${unitList('de')}; weglassen wenn keine), name (nur die Zutat, z. B. 'Zwiebel'), note (optional, z. B. 'fein gewürfelt'), group (optional, nur wenn das Rezept Zutaten in Abschnitte teilt, z. B. 'Für die Soße').
 - steps: Liste in der richtigen Reihenfolge. Jeder Schritt:
@@ -147,7 +148,7 @@ FIELDS
 - prep_minutes: active working time in minutes (number).
 - cook_minutes: cooking, baking, resting and waiting time in minutes (number, 0 if none).
 - difficulty: 1 = easy, 2 = medium, 3 = advanced.
-- tags: 2 to 5 short lowercase keywords, e.g. vegetarian, quick, italian.
+- tags: 2 to 6 short lowercase keywords. First take every fitting one from this list (spelled exactly like this): ${TAG_PRESETS.en.join(', ')}. Add your own if useful, e.g. cuisine (italian) or main ingredient (mushrooms).
 - source: book title and page if mentioned in the text, otherwise omit.
 - ingredients: list. Each ingredient: amount (number with a decimal point, e.g. 0.5; omit for 'to taste'), unit (one of: ${unitList('en')}; omit if none), name (just the ingredient, e.g. 'onion'), note (optional, e.g. 'finely diced'), group (optional, only if the recipe splits ingredients into sections, e.g. 'For the sauce').
 - steps: list in the correct order. Each step:

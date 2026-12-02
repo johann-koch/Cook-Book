@@ -201,6 +201,13 @@ for (const vp of VIEWPORTS) {
   await noOverflow('data');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-data.png` });
 
+  // Recipe list filtered by tag.
+  await page.goto(`${base}#/rezepte?tag=vegan`, { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => document.body.innerText.includes('Rote-Linsen-Dal'));
+  check('tag filter hides other recipes', !(await page.evaluate(() => document.body.innerText.includes('Spaghetti Carbonara'))));
+  await noOverflow('recipes by tag');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-recipes-tag.png` });
+
   // Import: paste an AI answer, check the preview, save, then open the editor.
   await page.goto(`${base}#/neu`, { waitUntil: 'networkidle0' });
   await page.waitForSelector('textarea');
@@ -220,6 +227,8 @@ for (const vp of VIEWPORTS) {
   await noOverflow('editor');
   const smallEditor = await smallTargets();
   check('editor touch targets >= 44px', smallEditor.length === 0, smallEditor.join(', '));
+  await page.evaluate(() => document.getElementById('tags-label')?.scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor-tags.png` });
   await page.evaluate(() => [...document.querySelectorAll('h2')].find((h) => h.textContent === 'Zutaten')?.scrollIntoView());
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-editor.png` });
   await page.goto(base, { waitUntil: 'networkidle0' });

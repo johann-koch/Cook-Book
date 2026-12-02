@@ -36,7 +36,7 @@ describe('draft', () => {
       { amount: '0,5', unit: 'Teelöffel', name: 'Salz', note: '', group: '' },
       { amount: '', unit: '', name: '', note: '', group: '' },
     ];
-    d.tags = 'Schnell, schnell, ';
+    d.tags = ['Schnell', 'schnell', ' '];
     const { recipe } = fromDraft(d);
     expect(recipe?.ingredients).toEqual([{ name: 'Salz', amount: 0.5, unit: 'tsp' }]);
     expect(recipe?.steps).toEqual([{ text: 'Machen', minutes: 5, speed: 'Schneller!' }]);

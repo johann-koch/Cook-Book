@@ -2,6 +2,7 @@ import { MEALS, db, type CookSession, type Meal, type Recipe, type ShoppingItem,
 import { lang, type Lang } from '../i18n/i18n';
 import { parseRecipe, type RecipeData } from '../import/parse';
 import { SEED_VERSION } from '../db/seed';
+import { rememberTags } from '../tags/tags';
 
 /**
  * Exchange format for sharing with friends and for backups. Ids are replaced by `ref`s that are only
@@ -272,6 +273,7 @@ export async function importPackage(pkg: SharePackage, options: ImportOptions = 
       bookIds.set(ref, same?.id ?? (await db.cookbooks.add({ ...data, createdAt: now + order++ } as never)));
     }
 
+    await rememberTags(pkg.recipes.flatMap((r) => r.tags));
     const byPrint = new Map((await db.recipes.toArray()).map((r) => [fingerprint(r), r.id]));
     const recipeIds = new Map<number, number>();
     let added = 0;

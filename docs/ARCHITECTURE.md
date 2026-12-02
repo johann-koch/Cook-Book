@@ -9,7 +9,9 @@
 - Phase 4 fertig: Einkaufsliste je Wochenplan (`/plan/:id/einkauf`, Navigation "Einkauf").
 - Teilen und Sichern fertig: Rezept, Kochbuch, Wochenplan, Einkaufsliste als Datei teilen; Datei importieren (`/datei`); Sicherung erstellen/einspielen (`/daten`).
 - Phase 5 fertig bis auf die Veröffentlichung: Kochbuch bearbeiten/löschen, Installationshinweis (`src/pwa/InstallHint.tsx`), Test unter Unterpfad `/Cook-Book/`.
-- Nächste Phasen: 5 Veröffentlichung (nach Freigabe), 6 Ideen aus `docs/IDEEN.md`, 7 Englisch.
+- Phase 5 veröffentlicht (GitHub Pages).
+- Phase 6 läuft: Tags fertig (Auswahl-Chips im Editor, Stichworte im Rezept verlinkt, Filter in der Rezeptliste, Vorgaben in der Prompt). Weiter: Nährwerte, Einstellungen mit Themes, Startseite.
+- Danach Phase 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
 ## Ordner
@@ -18,6 +20,7 @@
 - `src/timers/` – Küchentimer: Logik (`timers.ts`, über `endsAt`-Zeitstempel, localStorage `kitchen-timers`), `TimerProvider` auf App-Ebene, Leiste + Steuer-Popup (`TimerBar.tsx`), Ton (`alarm.ts`)
 - `src/shopping/` – Einkaufsliste: reine Logik (`list.ts`: skalieren, Namen normalisieren, g/kg und ml/l umrechnen, Vorrat erkennen, Text zum Teilen), Haken/eigene Posten (`actions.ts`), Ansicht und Einstieg aus der Navigation
 - `src/share/` – Austauschdateien: Format, Export, Prüfen beim Lesen, Import ohne Doppelte (`package.ts`), lesbare HTML-Datei mit eingebetteten Daten (`html.ts`), Teilen-Menü oder Download (`send.ts`, `ShareButton.tsx`), Seiten Datei importieren und Daten & Sicherung
+- `src/tags/` – Stichworte: Vorgaben je Sprache und Schreibweise (`presets.ts`, ohne DB, für Prompt und Parser), datenbankweite Liste (`tags.ts`: Vorgaben + gemerkte + in Rezepten benutzte), Auswahl im Editor (`TagPicker.tsx`)
 - `src/trainer/` – Kochtrainer: Zeitmessung pro Schritt (`stats.ts`, reine Funktionen), Ansicht Vorbereitung/Training/Auswertung (`TrainerMode.tsx`)
 - `src/import/` – KI-Prompt (`prompt.ts`), toleranter Parser (`parse.ts`), Import-Seite; Testantwort einer KI in `fixtures/`
 - `src/app/AppShell.tsx` – Layout: Tab-Leiste unten (< md), Seitenleiste (≥ md, ab lg mit Text)
@@ -54,9 +57,11 @@
 - Kochtrainer misst die Zeit je Schritt über Zeitstempel (Pause zählt nicht). "Meiste Zeit" zieht die angegebene Wartezeit des Schritts ab und erscheint erst ab 30 s Mehrzeit.
 - Kochbuch-Ansicht: Kapitel in Menüreihenfolge (`CATEGORIES`), darin alphabetisch. Bibliothek: Kochbücher alphabetisch.
 - Teilen: Dateien sind `.html` (lesbar ohne App, Daten im `<script id="kochbuch-data">`), weil Messenger und die Web-Share-API `.json` oft ablehnen. Ids werden zu `ref`s; Rezepte durchlaufen beim Import den KI-Parser (fremde Dateien sind nicht vertrauenswürdig). Gleiche Rezepte (Titel + Schritte) werden nicht doppelt angelegt, Kochbücher mit gleichem Titel zusammengeführt. Format ändern: `format` erhöhen und alte Dateien weiter lesen (Test mit `src/import/fixtures/share-recipe.html`).
+- Stichworte: klein geschrieben, Leerzeichen zusammengefasst, max. 30 Zeichen. Jedes Speichern (Editor, KI-Import, Datei-Import) merkt neue Stichworte in `meta.tags`, damit sie nach dem Löschen des letzten Rezepts bleiben. Filter in der Rezeptliste per `?tag=` (mehrere = alle müssen passen).
 - Sicherung "Alles ersetzen" setzt `seedVersion`, damit die Startkochbücher nicht zurückkommen.
 - Englisch: am Ende UI-Texte auslagern, `'en'` in `ENABLED_LANGUAGES`, Startrezepte als `seed/en.json`.
 - Installation: `beforeinstallprompt` wird in `src/pwa/install.ts` früh abgefangen (Knopf "Installieren"); iPhone/iPad bekommen die Schritte "Teilen → Zum Home-Bildschirm". Hinweis in der Bibliothek ausblendbar, auf "Daten & Sicherung" immer sichtbar, solange nicht installiert.
+- Unit-Tests aus PowerShell starten: in Git Bash lädt Vitest wegen der Laufwerksschreibweise (/c/ statt C:) doppelt und alle Dateien scheitern.
 - Unterpfad lokal testen: `MSYS_NO_PATHCONV=1 BASE_PATH=/Cook-Book/ npm run test:e2e` (Git Bash verbiegt sonst den Pfad).
 - Icons: `public/icon.svg` ändern, dann `npm run generate-pwa-assets`.
 - Veröffentlichung: Repo `johann-koch/Cook-Book` (öffentlich), Push auf `main` → Actions → https://johann-koch.github.io/Cook-Book/. Commits mit der noreply-Adresse des Kontos (lokal in `.git/config` gesetzt).

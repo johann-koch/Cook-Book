@@ -15,6 +15,8 @@ const COACH_LABEL: Record<CoachField, string> = {
   check: 'Woran man es erkennt',
 };
 import { UNITS, unitLabel } from '../i18n/labels';
+import { rememberTags } from '../tags/tags';
+import { TagPicker } from '../tags/TagPicker';
 
 /** Same look as fieldClass, but the width is set per field. */
 const rowField = `${fieldClass.replace('w-full ', '')} bg-bg px-3`;
@@ -57,6 +59,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
     if (!data || problems.length) return;
     const cookbookId = await resolveCookbook(book);
     if (recipe) {
+      await rememberTags(data.tags);
       await db.recipes.put({ ...data, id: recipe.id, cookbookId, createdAt: recipe.createdAt });
       navigate(`/rezept/${recipe.id}`, { replace: true });
     } else {
@@ -146,9 +149,7 @@ function RecipeEditor({ recipe, initialBook }: { recipe?: Recipe; initialBook: n
               <input value={draft.cookMinutes} onChange={(e) => set({ cookMinutes: e.target.value })} inputMode="numeric" className={fieldClass} />
             </Field>
           </div>
-          <Field label="Stichworte, mit Komma getrennt">
-            <input value={draft.tags} onChange={(e) => set({ tags: e.target.value })} placeholder="vegetarisch, schnell" className={fieldClass} />
-          </Field>
+          <TagPicker value={draft.tags} onChange={(tags) => set({ tags })} />
           <div className="grid gap-4 sm:grid-cols-2">
             <CookbookPicker choice={book} onChange={setBook} />
             <Field label="Quelle (Buch, Seite)">

@@ -1,17 +1,34 @@
 import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useSearchParams } from 'react-router-dom';
-import { Search, X } from 'lucide-react';
+import { Check, Search, X } from 'lucide-react';
 import { CATEGORIES, CATEGORY_LABEL, db, type Category } from '../db/db';
 import { Empty, Page, RecipeRow } from '../ui/ui';
 import { filterRecipes } from './search';
+import { usedTags } from '../tags/tags';
 
 export function RecipesPage() {
   const [params, setParams] = useSearchParams();
   const query = params.get('q') ?? '';
   const category = (params.get('kategorie') as Category | null) ?? undefined;
+  // Joined to a string so the memo below only changes when the tags do.
+  const tagParam = params.getAll('tag').join('\n');
+  const chosen = useMemo(() => (tagParam ? tagParam.split('\n') : []), [tagParam]);
   const all = useLiveQuery(() => db.recipes.orderBy('title').toArray(), []);
-  const recipes = useMemo(() => filterRecipes(all ?? [], query, category), [all, query, category]);
+  const tags = useLiveQuery(usedTags, []) ?? [];
+  const recipes = useMemo(() => filterRecipes(all ?? [], query, category, chosen), [all, query, category, chosen]);
+  // Chosen tags first, so they stay in view in the scrolling row.
+  const tagRow = [...chosen, ...tags.filter((t) => !chosen.includes(t))];
+  const toggleTag = (tag: string) =>
+    setParams(
+      (p) => {
+        const next = chosen.includes(tag) ? chosen.filter((t) => t !== tag) : [...chosen, tag];
+        p.delete('tag');
+        next.forEach((t) => p.append('tag', t));
+        return p;
+      },
+      { replace: true },
+    );
 
   const update = (key: string, value?: string) =>
     setParams(
@@ -67,6 +84,28 @@ export function RecipesPage() {
           );
         })}
       </div>
+
+      {tagRow.length > 0 && (
+        <div role="group" aria-label="Stichworte" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+          {tagRow.map((t) => {
+            const active = chosen.includes(t);
+            return (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={active}
+                onClick={() => toggleTag(t)}
+                className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border px-4 text-sm ${
+                  active ? 'border-accent bg-accent/15 font-semibold text-text' : 'border-border text-muted hover:text-text'
+                }`}
+              >
+                {active && <Check size={16} aria-hidden />}
+                {t}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {all && recipes.length === 0 && <Empty>Keine passenden Rezepte.</Empty>}
       <ul className="grid gap-1 lg:grid-cols-2">{recipes.map((r) => <RecipeRow key={r.id} recipe={r} />)}</ul>

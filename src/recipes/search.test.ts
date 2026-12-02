@@ -20,4 +20,8 @@ describe('filterRecipes', () => {
     expect(titles(filterRecipes(recipes, '', 'soup'))).toEqual(['Kürbissuppe mit Ingwer']);
     expect(filterRecipes(recipes, 'pasta', 'soup')).toHaveLength(0);
   });
+  it('needs every chosen tag', () => {
+    expect(titles(filterRecipes(recipes, '', undefined, ['vegetarisch']))).toEqual(['Overnight Oats mit Beeren', 'Kürbissuppe mit Ingwer']);
+    expect(titles(filterRecipes(recipes, '', undefined, ['vegetarisch', 'schnell']))).toEqual(['Overnight Oats mit Beeren']);
+  });
 });

@@ -1,6 +1,7 @@
 import { CATEGORY_LABEL, type Category, type Difficulty, type Ingredient, type Recipe, type Step, type Trainer } from '../db/db';
 import { categoryFromText } from '../recipes/categories';
 import { isUnitCode, normalizeUnit } from '../recipes/units';
+import { normalizeTags } from '../tags/presets';
 
 export type RecipeData = Omit<Recipe, 'id' | 'cookbookId' | 'createdAt'>;
 
@@ -176,9 +177,9 @@ export function parseRecipe(o: unknown, label: string, errors: string[], warning
     warnings.push(`${name}: Schwierigkeit fehlt, „Mittel“ gesetzt.`);
   }
   const rawTags = pick(o, 'tags', 'stichworte', 'schlagworte');
-  const tags = (Array.isArray(rawTags) ? rawTags : (str(rawTags) ?? '').split(','))
-    .map((t) => str(t)?.toLocaleLowerCase('de-DE'))
-    .filter((t): t is string => !!t);
+  const tags = normalizeTags(
+    (Array.isArray(rawTags) ? rawTags : (str(rawTags) ?? '').split(',')).map((t) => str(t)).filter((t): t is string => !!t),
+  );
 
   const recipe: RecipeData = {
     title: title!,
@@ -187,7 +188,7 @@ export function parseRecipe(o: unknown, label: string, errors: string[], warning
     prepMinutes: Math.round(parseNumber(pick(o, 'vorbereitung_min', 'vorbereitungszeit', 'prepminutes', 'prep_minutes', 'vorbereitung')) ?? 0),
     cookMinutes: Math.round(parseNumber(pick(o, 'kochzeit_min', 'kochzeit', 'garzeit', 'cookminutes', 'cook_minutes')) ?? 0),
     difficulty,
-    tags: [...new Set(tags)],
+    tags,
     ingredients,
     steps,
   };

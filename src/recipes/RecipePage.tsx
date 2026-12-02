@@ -52,6 +52,20 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
         </p>
         <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{recipe.title}</h1>
         {recipe.description && <p className="mt-2 max-w-2xl text-muted">{recipe.description}</p>}
+        {recipe.tags.length > 0 && (
+          <ul aria-label="Stichworte" className="mt-3 flex flex-wrap gap-2">
+            {recipe.tags.map((t) => (
+              <li key={t} className="max-w-full">
+                <Link
+                  to={`/rezepte?tag=${encodeURIComponent(t)}`}
+                  className="inline-flex min-h-11 max-w-full items-center rounded-full border border-border px-4 text-sm break-all text-muted hover:text-text"
+                >
+                  {t}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <li className="flex items-center gap-2">
             <Clock size={18} aria-hidden className="text-muted" />
