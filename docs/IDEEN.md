@@ -10,3 +10,4 @@
 - Eigene Fotos: nach dem Kochen ein Foto aus der Galerie oder Kamera zum Rezept hochladen (lokal gespeichert, vorher verkleinert, einfacher Zuschnitt).
 - Eigene Cover für Kochbücher und Wochenpläne (Foto statt Farbverlauf).
 - Timer im Hintergrund verbessern: Bildschirm anlassen, solange ein Timer läuft (auch außerhalb des Kochmodus); Systembenachrichtigung beim Ablauf, wo der Browser es erlaubt; deutlicher Hinweis, dass bei Tastensperre/anderer App kein Ton garantiert ist.
+- Einkaufsliste nach Supermarkt-Abteilungen sortieren (Obst & Gemüse, Kühlregal, Vorrat ...).
