@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
 import { db } from '../db/db';
 import { Empty, Page, RecipeRow } from '../ui/ui';
+import { NewPlanButton, PlanCard, usePlanCounts } from '../plans/PlansPage';
 
 export function LibraryPage() {
   const cookbooks = useLiveQuery(() => db.cookbooks.orderBy('createdAt').toArray(), []);
@@ -10,6 +11,8 @@ export function LibraryPage() {
     await db.recipes.each((r) => r.cookbookId !== undefined && map.set(r.cookbookId, (map.get(r.cookbookId) ?? 0) + 1));
     return map;
   }, []);
+  const plans = useLiveQuery(() => db.plans.orderBy('createdAt').reverse().toArray(), []);
+  const planCounts = usePlanCounts();
   const recent = useLiveQuery(() => db.recipes.orderBy('createdAt').reverse().limit(6).toArray(), []);
 
   return (
@@ -38,6 +41,19 @@ export function LibraryPage() {
               </Link>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="h-plans" className="mb-10">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="h-plans" className="text-xl font-semibold">
+            Wochenpläne
+          </h2>
+          <NewPlanButton />
+        </div>
+        {plans?.length === 0 && <Empty>Noch kein Wochenplan.</Empty>}
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-4 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
+          {plans?.map((p) => <PlanCard key={p.id} plan={p} count={planCounts?.get(p.id) ?? 0} />)}
         </ul>
       </section>
 

@@ -67,10 +67,17 @@ export interface Recipe {
 export interface WeekPlan {
   id: number;
   name: string;
-  /** Number of days, 1–7. */
+  /** Number of days, 1–7, labelled from Monday. */
   days: number;
+  /** Meals shown in this plan, in MEALS order. */
+  meals: Meal[];
+  /** Default servings for new entries (people eating). */
+  servings: number;
   createdAt: number;
 }
+
+export const DAY_SHORT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] as const;
+export const DAY_LONG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'] as const;
 
 export interface PlanEntry {
   id: number;

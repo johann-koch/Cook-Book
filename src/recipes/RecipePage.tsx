@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Link, useParams } from 'react-router-dom';
-import { ChefHat, Clock, Gauge, Lightbulb, Minus, Pencil, Plus } from 'lucide-react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { CalendarPlus, ChefHat, Clock, Gauge, Lightbulb, Minus, Pencil, Plus } from 'lucide-react';
+import { AddToPlan } from '../plans/AddToPlan';
 import { DIFFICULTY_LABEL, db, type Recipe } from '../db/db';
 import { BackButton, Empty, Page, categoryColor } from '../ui/ui';
 import { formatMinutes, formatQuantity, groupIngredients } from './format';
@@ -23,8 +24,10 @@ export function RecipePage() {
 }
 
 function RecipeView({ recipe }: { recipe: Recipe }) {
-  const [servings, setServings] = useState(recipe.servings);
+  const [params] = useSearchParams();
+  const [servings, setServings] = useState(() => Number(params.get('portionen')) || recipe.servings);
   const factor = servings / recipe.servings;
+  const [planning, setPlanning] = useState(false);
 
   return (
     <Page wide>
@@ -60,13 +63,24 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
           </li>
           {recipe.source && <li className="text-muted">Quelle: {recipe.source}</li>}
         </ul>
-        <Link
-          to={`/rezept/${recipe.id}/kochen?portionen=${servings}`}
-          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:brightness-110"
-        >
-          <ChefHat size={20} aria-hidden />
-          Kochmodus starten
-        </Link>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link
+            to={`/rezept/${recipe.id}/kochen?portionen=${servings}`}
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-contrast hover:brightness-110"
+          >
+            <ChefHat size={20} aria-hidden />
+            Kochmodus starten
+          </Link>
+          <button
+            type="button"
+            onClick={() => setPlanning(true)}
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface-2 px-5 font-medium hover:bg-border"
+          >
+            <CalendarPlus size={20} aria-hidden />
+            Zum Wochenplan
+          </button>
+        </div>
+        {planning && <AddToPlan recipe={recipe} servings={servings} onClose={() => setPlanning(false)} />}
       </header>
 
       <div className="grid gap-8 md:grid-cols-[minmax(15rem,19rem)_1fr] lg:gap-12">

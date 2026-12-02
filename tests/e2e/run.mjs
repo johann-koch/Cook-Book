@@ -57,7 +57,9 @@ for (const vp of VIEWPORTS) {
     const overflow = await page.evaluate(() =>
       Math.max(
         document.documentElement.scrollWidth - window.innerWidth,
-        ...[...document.querySelectorAll('main, form, section, ul, ol')].map((el) => el.scrollWidth - el.clientWidth),
+        ...[...document.querySelectorAll('main, form, section, ul, ol, [role=dialog]')]
+          .filter((el) => !el.closest('[data-scroll-x]'))
+          .map((el) => el.scrollWidth - el.clientWidth),
       ),
     );
     check(`no horizontal overflow (${label})`, overflow <= 0, `${overflow}px`);
@@ -94,6 +96,24 @@ for (const vp of VIEWPORTS) {
   check('cook mode works', true);
   await noOverflow('cook');
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-cook.png` });
+
+  await page.goto(base, { waitUntil: 'networkidle0' });
+  // Week plan: create from the library, fill automatically, look at it and at the dialog.
+  await page.locator('button ::-p-text(Neuer Wochenplan)').click();
+  await page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Mein Wochenplan');
+  await page.locator('button ::-p-text(Automatisch füllen)').click();
+  await page.locator('[role=dialog] button ::-p-text(Leere Mahlzeiten füllen)').click();
+  await page.waitForFunction(() => !document.querySelector('[role=dialog]') && document.body.innerText.includes('21 Rezepte'));
+  check('plan fills automatically', true);
+  await noOverflow('plan');
+  const smallPlan = await smallTargets();
+  check('plan touch targets >= 44px', smallPlan.length === 0, smallPlan.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-plan.png` });
+  await page.locator('button ::-p-text(Automatisch füllen)').click();
+  await page.waitForSelector('[role=dialog]');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-generate.png` });
+  await page.keyboard.press('Escape');
+
   // Import: paste an AI answer, check the preview, save, then open the editor.
   await page.goto(`${base}#/neu`, { waitUntil: 'networkidle0' });
   await page.waitForSelector('textarea');

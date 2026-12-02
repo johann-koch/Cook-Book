@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { BookOpen, PlusCircle, Search, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, PlusCircle, Search, type LucideIcon } from 'lucide-react';
 import { UpdatePrompt } from '../pwa/UpdatePrompt';
 
 interface NavItem {
@@ -11,6 +11,7 @@ interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Bibliothek', icon: BookOpen },
   { to: '/rezepte', label: 'Rezepte', icon: Search },
+  { to: '/plaene', label: 'Wochenplan', icon: CalendarDays },
   { to: '/neu', label: 'Hinzufügen', icon: PlusCircle },
 ];
 
