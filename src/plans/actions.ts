@@ -1,4 +1,5 @@
 import { MEALS, db, type Meal, type PlanEntry, type WeekPlan } from '../db/db';
+import { planColor } from '../ui/colors';
 import type { NewEntry } from './generate';
 import { getSettings } from '../settings/settings';
 
@@ -9,6 +10,7 @@ export async function createPlan(): Promise<number> {
     days: [0, 1, 2, 3, 4, 5, 6],
     meals: [...MEALS],
     servings: getSettings().planServings,
+    color: planColor({ id: count + 1 }),
     createdAt: Date.now(),
   } as WeekPlan);
 }

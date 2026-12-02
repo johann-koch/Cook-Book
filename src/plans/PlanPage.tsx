@@ -1,4 +1,5 @@
 import { daysSummary, pickDay } from './days';
+import { PlanCover } from './PlanCover';
 import { useEffect, useMemo, useState } from 'react';
 import { rememberPlan } from './current';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -73,12 +74,15 @@ function PlanView({ plan, entries, recipes }: { plan: WeekPlan; entries: PlanEnt
     <Page wide>
       <BackButton fallback="/plaene" />
       <header className="mt-2 mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
+        <div className="flex min-w-0 items-end gap-4">
+          <PlanCover plan={plan} showName={false} className="w-20 shrink-0 sm:w-28" />
+          <div className="min-w-0">
           <p className="text-sm text-muted">Wochenplan</p>
           <h1 className="text-3xl font-bold tracking-tight break-words">{plan.name}</h1>
           <p className="text-sm text-muted">
             {daysSummary(plan.days)} · {plan.servings} {plan.servings === 1 ? 'Person' : 'Personen'} · {visibleCount} Rezepte
           </p>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <button

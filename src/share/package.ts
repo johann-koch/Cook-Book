@@ -1,4 +1,5 @@
 import { MEALS, db, type CookSession, type Meal, type Recipe, type ShoppingItem, type WeekPlan } from '../db/db';
+import { planColor } from '../ui/colors';
 import { lang, type Lang } from '../i18n/i18n';
 import { parseRecipe, type RecipeData } from '../import/parse';
 import { SEED_VERSION } from '../db/seed';
@@ -29,6 +30,7 @@ export interface PackagePlan {
   days: number[];
   meals: Meal[];
   servings: number;
+  color?: string;
   entries: { day: number; meal: Meal; recipeRef: number; servings: number; order: number }[];
   shopping?: { key: string; checked: boolean; manual: boolean }[];
 }
@@ -73,6 +75,7 @@ function packPlan(plan: WeekPlan, entries: { day: number; meal: Meal; recipeId: 
     days: plan.days,
     meals: plan.meals,
     servings: plan.servings,
+    color: planColor(plan),
     entries: entries.map((e) => ({ day: e.day, meal: e.meal, recipeRef: e.recipeId, servings: e.servings, order: e.order })),
     ...(shopping ? { shopping: shopping.map((s) => ({ key: s.key, checked: s.checked, manual: s.manual })) } : {}),
   };
@@ -198,6 +201,7 @@ export function readPackage(content: string): SharePackage {
         days: days.length ? days : [0, 1, 2, 3, 4, 5, 6],
         meals: meals.length ? meals : [...MEALS],
         servings: Math.max(1, Math.round(num(p.servings) ?? 2)),
+        ...(typeof p.color === 'string' && COLOR.test(p.color) ? { color: p.color } : {}),
         entries,
         ...(arr(p.shopping).length ? { shopping } : {}),
       },
@@ -317,7 +321,7 @@ export async function importPackage(pkg: SharePackage, options: ImportOptions = 
 
     const planIds: number[] = [];
     for (const plan of pkg.plans) {
-      const planId = await db.plans.add({ name: plan.name, days: plan.days, meals: plan.meals, servings: plan.servings, createdAt: now + order++ } as WeekPlan);
+      const planId = await db.plans.add({ name: plan.name, days: plan.days, meals: plan.meals, servings: plan.servings, color: plan.color, createdAt: now + order++ } as WeekPlan);
       planIds.push(planId);
       await db.planEntries.bulkAdd(plan.entries.map((e) => ({ planId, day: e.day, meal: e.meal, recipeId: recipeIds.get(e.recipeRef)!, servings: e.servings, order: e.order })) as never[]);
       if (plan.shopping) await db.shopping.bulkAdd(plan.shopping.map((s) => ({ planId, ...s })) as never[]);

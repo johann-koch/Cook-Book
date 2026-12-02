@@ -55,3 +55,6 @@ export function readableAccent(hex: string, backgrounds: string[], dark: boolean
 
 /** Near-black or white, whichever reads better on the color. */
 export const textOn = (hex: string) => (contrast(hex, '#ffffff') >= contrast(hex, '#141414') ? '#ffffff' : '#141414');
+
+/** A plan's cover color; plans from before colors existed get one from their id (first plan: blue). */
+export const planColor = (plan: { id: number; color?: string }) => plan.color ?? STANDARD_COLORS[(plan.id + 2) % STANDARD_COLORS.length]!.hex;

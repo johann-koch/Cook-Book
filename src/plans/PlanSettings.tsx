@@ -7,6 +7,8 @@ import { Copy, Eraser, Trash2 } from 'lucide-react';
 import { DAY_LONG, DAY_SHORT, MEALS, MEAL_LABEL, type WeekPlan } from '../db/db';
 import { ServingsStepper } from '../recipes/RecipePage';
 import { fieldClass } from '../ui/CookbookPicker';
+import { ColorPicker } from '../ui/ColorPicker';
+import { planColor } from '../ui/colors';
 import { ConfirmButton, Sheet } from '../ui/Sheet';
 import { clearPlan, deletePlan, duplicatePlan, updatePlan } from './actions';
 
@@ -28,6 +30,11 @@ export function PlanSettings({ plan, onClose }: { plan: WeekPlan; onClose: () =>
           <span className="text-sm text-muted">Name</span>
           <input value={name} onChange={(e) => setName(e.target.value)} onBlur={saveName} className={`${fieldClass} bg-bg`} />
         </label>
+
+        <div className="flex flex-col gap-1">
+          <span className="text-sm text-muted">Farbe</span>
+          <ColorPicker label="Farbe" value={planColor(plan)} onChange={(color) => void updatePlan(plan.id, { color })} />
+        </div>
 
         <div className="flex flex-col gap-1">
           <span className="text-sm text-muted">Kochtage</span>

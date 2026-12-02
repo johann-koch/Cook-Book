@@ -107,6 +107,8 @@ export interface WeekPlan {
   meals: Meal[];
   /** Default servings for new entries (people eating). */
   servings: number;
+  /** Cover color (#rrggbb); older plans without one get a color from their id, see planColor. */
+  color?: string;
   createdAt: number;
 }
 

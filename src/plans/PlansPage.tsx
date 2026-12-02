@@ -1,10 +1,11 @@
 import { daysSummary } from './days';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate } from 'react-router-dom';
-import { CalendarDays, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { db, type WeekPlan } from '../db/db';
 import { Empty, Page, recipeCount } from '../ui/ui';
 import { createPlan } from './actions';
+import { PlanCover } from './PlanCover';
 
 export function usePlanCounts() {
   return useLiveQuery(async () => {
@@ -18,10 +19,7 @@ export function PlanCard({ plan, count }: { plan: WeekPlan; count: number }) {
   return (
     <li>
       <Link to={`/plan/${plan.id}`} className="group flex flex-col gap-2 rounded-xl">
-        <span className="flex aspect-square flex-col justify-between rounded-xl bg-gradient-to-br from-[#3d5a80] to-[#1f2f45] p-3 shadow-lg transition-transform group-hover:scale-[1.02]">
-          <CalendarDays size={28} aria-hidden className="text-white/80" />
-          <span className="text-lg leading-tight font-bold text-white">{plan.name}</span>
-        </span>
+        <PlanCover plan={plan} className="transition-transform group-hover:scale-[1.02]" />
         <span className="flex flex-col">
           <span className="truncate font-medium">{plan.name}</span>
           <span className="text-sm text-muted">
