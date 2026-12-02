@@ -1,7 +1,9 @@
+import { ShareButton } from '../share/ShareButton';
+import { exportPlan } from '../share/package';
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
-import { Check, Copy, Plus, RotateCcw, Share2, X } from 'lucide-react';
+import { Check, Copy, MessageSquareText, Plus, RotateCcw, X } from 'lucide-react';
 import { db } from '../db/db';
 import { daysSummary } from '../plans/days';
 import { fieldClass } from '../ui/CookbookPicker';
@@ -98,14 +100,21 @@ export function ShoppingPage() {
           </p>
         </div>
         {total > 0 && (
-          <button
-            type="button"
-            onClick={() => void share()}
-            className="flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-contrast hover:brightness-110"
-          >
-            {typeof navigator.share === 'function' ? <Share2 size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
-            {typeof navigator.share === 'function' ? 'Teilen' : 'Als Text kopieren'}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => void share()}
+              className="flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-contrast hover:brightness-110"
+            >
+              {typeof navigator.share === 'function' ? <MessageSquareText size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
+              {typeof navigator.share === 'function' ? 'Als Text teilen' : 'Als Text kopieren'}
+            </button>
+            <ShareButton
+              load={() => exportPlan(plan.id, 'shopping')}
+              label="Als Datei"
+              className="flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 font-medium hover:bg-border disabled:opacity-50"
+            />
+          </div>
         )}
       </header>
       {shared && (

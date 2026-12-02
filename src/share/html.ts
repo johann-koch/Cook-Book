@@ -85,7 +85,7 @@ li{margin:.25rem 0}
 </head>
 <body>
 <p class="meta">${KIND_LABEL[pkg.kind]}</p>
-<h1>${esc(pkg.title)}</h1>
+${pkg.kind === 'recipe' ? '' : `<h1>${esc(pkg.title)}</h1>`}
 <p class="hint">Mit der Kochbuch-App übernehmen: App öffnen, <b>Hinzufügen</b> tippen, dann <b>Datei importieren</b> und diese Datei wählen.</p>
 ${body}
 <script type="application/json" id="kochbuch-data">${data}</script>

@@ -129,3 +129,12 @@ describe('packageToHtml', () => {
     expect(packageFileName(pkg)).toBe('Rezept - Böse script img src=x onerror=alert(1).html');
   });
 });
+
+describe('compatibility', () => {
+  it('still reads files shared by earlier versions of the app', async () => {
+    const { default: html } = await import('../import/fixtures/share-recipe.html?raw');
+    const pkg = readPackage(html);
+    expect(pkg).toMatchObject({ kind: 'recipe', title: 'Hummus von Lena', exportedAt: '2026-12-02T12:00:00.000Z' });
+    expect(pkg.recipes[0]!.trainer?.skills.length).toBeGreaterThan(0);
+  });
+});

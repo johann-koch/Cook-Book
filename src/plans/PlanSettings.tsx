@@ -1,3 +1,5 @@
+import { ShareButton } from '../share/ShareButton';
+import { exportPlan } from '../share/package';
 import { ALL_DAYS, toggleDay } from './days';
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -77,6 +79,11 @@ export function PlanSettings({ plan, onClose }: { plan: WeekPlan; onClose: () =>
         </div>
 
         <div className="flex flex-col gap-1 border-t border-border pt-3">
+          <ShareButton
+            load={() => exportPlan(plan.id)}
+            label="Wochenplan teilen (mit Rezepten)"
+            className="flex min-h-12 items-center gap-3 rounded-xl px-2 text-left hover:bg-surface-2 disabled:opacity-50"
+          />
           <button
             type="button"
             onClick={async () => {

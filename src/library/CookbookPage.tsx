@@ -1,3 +1,5 @@
+import { ShareButton } from '../share/ShareButton';
+import { exportCookbook } from '../share/package';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
 import { Plus } from 'lucide-react';
@@ -40,13 +42,20 @@ export function CookbookPage() {
             <p className="mt-1 text-sm text-muted">
               {[book.author, `${recipes?.length ?? 0} Rezepte`].filter(Boolean).join(' · ')}
             </p>
-            <Link
-              to={`/neu?kochbuch=${book.id}`}
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border"
-            >
-              <Plus size={18} aria-hidden />
-              Rezept hinzufügen
-            </Link>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link
+                to={`/neu?kochbuch=${book.id}`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border"
+              >
+                <Plus size={18} aria-hidden />
+                Rezept hinzufügen
+              </Link>
+              <ShareButton
+                load={() => exportCookbook(book.id)}
+                label="Kochbuch teilen"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border disabled:opacity-50"
+              />
+            </div>
           </div>
         </header>
       )}

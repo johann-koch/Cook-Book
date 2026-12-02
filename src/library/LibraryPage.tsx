@@ -1,3 +1,4 @@
+import { HardDrive } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
 import { db } from '../db/db';
@@ -63,6 +64,11 @@ export function LibraryPage() {
         </h2>
         <ul className="grid gap-1 lg:grid-cols-2">{recent?.map((r) => <RecipeRow key={r.id} recipe={r} />)}</ul>
       </section>
+
+      <Link to="/daten" className="mt-10 flex min-h-12 items-center gap-3 rounded-xl px-3 text-muted hover:bg-surface hover:text-text">
+        <HardDrive size={20} aria-hidden />
+        Daten & Sicherung
+      </Link>
     </Page>
   );
 }

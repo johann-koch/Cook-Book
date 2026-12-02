@@ -175,6 +175,24 @@ for (const vp of VIEWPORTS) {
   check('shopping touch targets >= 44px', smallShop.length === 0, smallShop.join(', '));
   await page.screenshot({ path: `tests/e2e/shots/${vp.name}-shopping.png` });
 
+  // Sharing: a file exported by the app (fixture) comes in via "Datei importieren".
+  await page.goto(`${base}#/datei`, { waitUntil: 'networkidle0' });
+  await page.waitForSelector('input[type=file]');
+  const input = await page.$('input[type=file]');
+  await input.uploadFile('src/import/fixtures/share-recipe.html');
+  await page.waitForFunction(() => document.body.innerText.includes('Importieren'));
+  await noOverflow('file import preview');
+  const smallImport = await smallTargets();
+  check('file import touch targets >= 44px', smallImport.length === 0, smallImport.join(', '));
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-file-import.png` });
+  await page.locator('button ::-p-text(Importieren)').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Übernommen'));
+  check('shared file imports', true);
+  await page.goto(`${base}#/daten`, { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => document.body.innerText.includes('Sicherung erstellen'));
+  await noOverflow('data');
+  await page.screenshot({ path: `tests/e2e/shots/${vp.name}-data.png` });
+
   // Import: paste an AI answer, check the preview, save, then open the editor.
   await page.goto(`${base}#/neu`, { waitUntil: 'networkidle0' });
   await page.waitForSelector('textarea');

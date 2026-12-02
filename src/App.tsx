@@ -1,3 +1,5 @@
+import { DataPage } from './share/DataPage';
+import { FileImportPage } from './share/FileImportPage';
 import { ShoppingPage } from './shopping/ShoppingPage';
 import { ShoppingStart } from './shopping/ShoppingStart';
 import { HashRouter, Route, Routes } from 'react-router-dom';
@@ -34,6 +36,8 @@ export function App() {
             <Route path="plan/:id" element={<PlanPage />} />
             <Route path="plan/:id/einkauf" element={<ShoppingPage />} />
             <Route path="einkauf" element={<ShoppingStart />} />
+            <Route path="datei" element={<FileImportPage />} />
+            <Route path="daten" element={<DataPage />} />
             <Route path="*" element={<Page>Seite nicht gefunden.</Page>} />
           </Route>
         </Routes>

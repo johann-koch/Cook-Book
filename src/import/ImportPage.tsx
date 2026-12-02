@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, Check, ClipboardPaste, Copy, PencilLine, XCircle } from 'lucide-react';
+import { AlertTriangle, Check, ClipboardPaste, Copy, PencilLine, XCircle, FileUp } from 'lucide-react';
 import { CATEGORY_LABEL, db } from '../db/db';
 import { addRecipes } from '../db/actions';
 import { Ingredients } from '../recipes/RecipePage';
@@ -57,10 +57,16 @@ export function ImportPage() {
           <h1 className="text-3xl font-bold tracking-tight">Rezept hinzufügen</h1>
           <p className="mt-1 text-muted">Rezept aus einem Kochbuch mit einer beliebigen KI umwandeln.</p>
         </div>
-        <Link to={`/rezept/neu${params.get('kochbuch') ? `?kochbuch=${params.get('kochbuch')}` : ''}`} className="flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border">
-          <PencilLine size={18} aria-hidden />
-          Von Hand eingeben
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/datei" className="flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border">
+            <FileUp size={18} aria-hidden />
+            Datei importieren
+          </Link>
+          <Link to={`/rezept/neu${params.get('kochbuch') ? `?kochbuch=${params.get('kochbuch')}` : ''}`} className="flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium hover:bg-border">
+            <PencilLine size={18} aria-hidden />
+            Von Hand eingeben
+          </Link>
+        </div>
       </div>
 
       <ol className="flex flex-col gap-4">

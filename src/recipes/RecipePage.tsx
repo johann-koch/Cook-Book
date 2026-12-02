@@ -1,3 +1,5 @@
+import { ShareButton } from '../share/ShareButton';
+import { exportRecipe } from '../share/package';
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -95,6 +97,7 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
             <CalendarPlus size={20} aria-hidden />
             Zum Wochenplan
           </button>
+          <ShareButton load={() => exportRecipe(recipe.id)} />
         </div>
         {planning && <AddToPlan recipe={recipe} servings={servings} onClose={() => setPlanning(false)} />}
       </header>
