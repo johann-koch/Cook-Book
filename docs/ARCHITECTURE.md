@@ -12,6 +12,7 @@
 - Phase 5 veröffentlicht (GitHub Pages).
 - Phase 6 läuft: Tags fertig (Auswahl-Chips im Editor, Stichworte im Rezept verlinkt, Filter in der Rezeptliste, Vorgaben in der Prompt). Nährwerte fertig. Einstellungen fertig (`/einstellungen`). Startseite fertig (`/`, Bibliothek jetzt `/bibliothek`). Weitere Ideen in `docs/IDEEN.md`.
 - Spotify-Konzept fertig (DB v4): Rezepte = Songs, Kochbücher = Alben, Wochenpläne = Playlists. Ein Rezept kann in mehreren Kochbüchern stehen. Bibliothek: "Neues Kochbuch" (wie "Neuer Wochenplan"), Favoriten als eigenes Kochbuch zuerst (`/favoriten`, wie "Lieblingssongs"). Im Kochbuch "Rezepte hinzufügen" = Auswahlliste aller Rezepte (Import nur noch als Link darin). Im Rezept "Zu Kochbuch hinzufügen" (Häkchen je Kochbuch, Favoriten, neues Kochbuch).
+- Eigene Farben fertig: Akzentfarbe und Kochbuch-Cover wählen aus 8 Standardfarben (= Kochbuchfarben) oder einer gemeinsamen Liste eigener Farben (Systemfarbwähler oder Farbcode; `settings.customColors`). Gemeinsame Auswahl `src/ui/ColorPicker.tsx`, Farbrechnung `src/ui/colors.ts`: die Akzentfarbe wird je Thema so wenig wie nötig aufgehellt/abgedunkelt (Kontrast >= 4,5) und als CSS-Variable auf <html> gesetzt; Cover-Titel schwarz oder weiß je nach Farbe.
 - Danach Phase 7 Englisch.
 - Plan: siehe Abschnitt Phasen unten.
 
