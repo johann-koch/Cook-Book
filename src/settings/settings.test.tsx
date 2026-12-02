@@ -65,7 +65,7 @@ describe('SettingsPage', () => {
     await user.click(await screen.findByRole('button', { name: 'Bearbeiten' }));
     await user.click(within(screen.getByRole('radiogroup', { name: 'Farbe: Eigene Farben' })).getByRole('radio', { name: '#1e90ff' }));
     await waitFor(async () => expect((await db.cookbooks.get(book.id))!.color).toBe('#1e90ff'));
-    await user.click(screen.getByRole('button', { name: '#1e90ff aus eigenen Farben entfernen' }));
+    await user.click(await screen.findByRole('button', { name: '#1e90ff aus eigenen Farben entfernen' }));
     expect(getSettings().customColors).toEqual([]);
   });
 
